@@ -22,9 +22,16 @@ function roomMapUrl(room) {
 
 // L＝班別語言工具箱（lib/i18n.js）；en＝course.en 英文鏡像子樹。
 // 英文班的 hero 走「英文為主、繁中並列支援」；繁中班 L.c()／L.t() 原樣回中文，DOM 不變。
-export default function CourseHero({ course, section, indexEntry, sibling, enrollUrl, L, en = {} }) {
+// semesterPhase（2026-10-28 換學期工程，lib/content.js semesterPhase()）：
+//   'past'＝封存頁、'future'＝籌備中——徽章改講學期狀態，不再印「開放選課」；
+//   本學期（'current'，預設）一切照舊，DOM 一個字不變。
+export default function CourseHero({ course, section, indexEntry, sibling, enrollUrl, L, en = {}, semesterPhase = 'current' }) {
   const status = indexEntry?.status || 'open';
-  const badge = STATUS_BADGE[status] || STATUS_BADGE.open;
+  const PHASE_BADGE = {
+    past: { className: 'badge badge-gray', label: `${course?.semester || ''} 學期・已結束`.trim(), key: null },
+    future: { className: 'badge badge-cond', label: `${course?.semester || ''} 學期・籌備中`.trim(), key: null },
+  };
+  const badge = PHASE_BADGE[semesterPhase] || STATUS_BADGE[status] || STATUS_BADGE.open;
   const closed = status === 'closed';
   const isLecture = (course?.kind || indexEntry?.kind) === 'lecture-series';
 
@@ -121,8 +128,8 @@ export default function CourseHero({ course, section, indexEntry, sibling, enrol
               </a>
             </li>
           ) : null}
-          {/* 怎麼選課（site.json enrollUrl；停開班不出） */}
-          {!closed && hasText(enrollUrl) ? (
+          {/* 怎麼選課（site.json enrollUrl；停開班與封存頁不出） */}
+          {!closed && semesterPhase !== 'past' && hasText(enrollUrl) ? (
             <li className="fact-action">
               <a href={enrollUrl} target="_blank" rel="noopener noreferrer">
                 {L.c('linkEnrol', '怎麼選課 ↗')}

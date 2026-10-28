@@ -146,5 +146,25 @@
       ],
       "order": 8
     }
+  ],
+  "unlisted": [
+    {
+      "slug": "11502-ai-future",
+      "courseDir": "11502-ai-future",
+      "sectionId": null,
+      "name": "AI未來應用與趨勢探索：洄瀾的智慧未來",
+      "nameEn": "Exploring Future AI Applications and Trends: Hualien's Smart Future",
+      "sectionLabel": null,
+      "credits": 3,
+      "kind": "lecture-series",
+      "status": "open",
+      "tagline": "12 場專家演講：AI 的未來、法律的邊界、花蓮的想像",
+      "chips": [
+        "每週一位專家",
+        "AI×法律×在地",
+        "全國巡迴課程"
+      ],
+      "order": 1
+    }
   ]
 }

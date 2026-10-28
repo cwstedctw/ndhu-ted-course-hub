@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hub.ndhu-ted/schema/courses.schema.json",
-  "title": "courses.json — 課程總索引（8 班）",
+  "title": "courses.json — 課程總索引（courses＝本學期列出；unlisted＝建頁不列出）",
   "type": "object",
   "additionalProperties": false,
   "required": ["semester", "updated", "courses"],
@@ -9,36 +9,45 @@
     "semester": { "$ref": "_defs.schema.json#/$defs/semester" },
     "updated": { "$ref": "_defs.schema.json#/$defs/isoDate" },
     "courses": {
+      "$comment": "本學期、首頁與 /courses/ 卡片牆列出的班。115-1 是 8 班；換學期後數量會變，2026-10-28 起不再鎖 8（validate #21 另要求這批每門 course.json 的 semester＝本檔 semester）。",
       "type": "array",
-      "minItems": 8,
-      "maxItems": 8,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["slug", "courseDir", "sectionId", "name", "nameEn", "sectionLabel",
-                     "credits", "kind", "status", "tagline", "chips", "order"],
-        "properties": {
-          "slug": { "type": "string", "pattern": "^11501-[a-z0-9]+(-[a-z0-9]+)*$" },
-          "courseDir": { "type": "string", "pattern": "^11501-[a-z0-9]+(-[a-z0-9]+)*$" },
-          "sectionId": { "anyOf": [ { "type": "string", "pattern": "^[A-Z]{2}$" }, { "type": "null" } ] },
-          "name": { "type": "string", "minLength": 1 },
-          "nameEn": { "type": ["string", "null"] },
-          "sectionLabel": { "type": ["string", "null"] },
-          "credits": { "enum": [2, 3] },
-          "kind": { "enum": ["regular", "lecture-series"] },
-          "status": { "enum": ["open", "conditional", "closed"] },
-          "tagline": { "type": ["string", "null"] },
-          "chips": { "type": "array", "maxItems": 3, "items": { "type": "string", "minLength": 1 } },
-          "order": { "type": "integer", "minimum": 1, "maximum": 8 }
-        },
-        "allOf": [
-          {
-            "if": { "properties": { "sectionId": { "type": "null" } } },
-            "then": { "properties": { "sectionLabel": { "type": "null" } } },
-            "else": { "properties": { "sectionLabel": { "type": "string", "minLength": 1 } } }
-          }
-        ]
-      }
+      "minItems": 1,
+      "maxItems": 12,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "unlisted": {
+      "$comment": "建頁不列出（2026-10-28 換學期工程，docs/SEMESTER-SWITCH.md）：下學期籌備中的課（開學前先長出頁面與 QR）、上學期封存的課（網址與內容保留）。形狀同 entry；slug 與 courses 合併後全站唯一（validate #4）；order 在這批只是備用、不排序。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "courseDir", "sectionId", "name", "nameEn", "sectionLabel",
+                   "credits", "kind", "status", "tagline", "chips", "order"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^\\d{5}-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "courseDir": { "type": "string", "pattern": "^\\d{5}-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "sectionId": { "anyOf": [ { "type": "string", "pattern": "^[A-Z]{2}$" }, { "type": "null" } ] },
+        "name": { "type": "string", "minLength": 1 },
+        "nameEn": { "type": ["string", "null"] },
+        "sectionLabel": { "type": ["string", "null"] },
+        "credits": { "enum": [2, 3] },
+        "kind": { "enum": ["regular", "lecture-series"] },
+        "status": { "enum": ["open", "conditional", "closed"] },
+        "tagline": { "type": ["string", "null"] },
+        "chips": { "type": "array", "maxItems": 3, "items": { "type": "string", "minLength": 1 } },
+        "order": { "type": "integer", "minimum": 1, "maximum": 12 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "sectionId": { "type": "null" } } },
+          "then": { "properties": { "sectionLabel": { "type": "null" } } },
+          "else": { "properties": { "sectionLabel": { "type": "string", "minLength": 1 } } }
+        }
+      ]
     }
   }
 }

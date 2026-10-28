@@ -27,6 +27,10 @@
  *           一門課不得半套；**primary=en 的班，英文課程殼與共用 chrome 字典缺一條
  *           就 FAIL（fail-closed），不准 runtime 默默回落中文**。缺字清單逐條列印。
  *           範圍含 showcase 上學期作品（2026-08-26 陳文盛 拍板由例外改回範圍內）。
+ *       #21 學期一致（2026-10-28 換學期工程）：courses.json.semester 必須＝site.brand.semester
+ *           （首頁字標與卡片牆同一個學期，別半套切換）；courses（列出的那批）每門 course.json
+ *           的 semester 必須＝courses.json.semester。unlisted（建頁不列出：籌備中／封存）
+ *           的學期可以不同，同學期只警告。#4／#5／#6 都把 unlisted 一起算。
  *
  *   警告（印出但不擋建置）：
  *       #15 引用圖檔（/images/…）在 public/ 找不到——bootstrap 期先警告，圖檔管線
@@ -199,21 +203,30 @@ if (coursesIdx) validateAgainst(coursesPath, coursesIdx, "courses.schema.json");
 
 /* ── courses.json 跨檔規則（#4、#5）＋ course.json 逐檔驗 ─────── */
 
-const courseDirSet = new Set(); // courses.json 宣告的 courseDir
+const courseDirSet = new Set(); // courses.json 宣告的 courseDir（courses＋unlisted）
 const courseDataByDir = new Map(); // courseDir -> {data, file}
 
-if (coursesIdx && Array.isArray(coursesIdx.courses)) {
-  const slugSeen = new Map();
-  const orderSeen = new Map();
-  coursesIdx.courses.forEach((c, i) => {
+// 索引筆分兩批（2026-10-28 換學期工程）：courses＝本學期列出；unlisted＝建頁不列出（籌備中／封存）。
+// 每筆帶上 where（courses[i]／unlisted[i]）與 listed，錯誤訊息才指得到位置。
+const listedCourses = Array.isArray(coursesIdx?.courses) ? coursesIdx.courses : [];
+const unlistedCourses = Array.isArray(coursesIdx?.unlisted) ? coursesIdx.unlisted : [];
+const indexEntries = [
+  ...listedCourses.map((c, i) => ({ c, where: `courses[${i}]`, listed: true })),
+  ...unlistedCourses.map((c, i) => ({ c, where: `unlisted[${i}]`, listed: false })),
+];
+
+if (coursesIdx && indexEntries.length > 0) {
+  const slugSeen = new Map(); // slug 全站唯一（兩批合併）
+  const orderSeen = new Map(); // order 只在列出的那批要唯一（unlisted 不排序）
+  indexEntries.forEach(({ c, where, listed }) => {
     if (!c || typeof c !== "object") return;
     if (c.slug != null) {
-      if (slugSeen.has(c.slug)) fail(coursesPath, "#4 slug 唯一", `courses[${i}] slug「${c.slug}」與 courses[${slugSeen.get(c.slug)}] 重複`);
-      else slugSeen.set(c.slug, i);
+      if (slugSeen.has(c.slug)) fail(coursesPath, "#4 slug 唯一", `${where} slug「${c.slug}」與 ${slugSeen.get(c.slug)} 重複（courses 與 unlisted 合併後必須唯一）`);
+      else slugSeen.set(c.slug, where);
     }
-    if (c.order != null) {
-      if (orderSeen.has(c.order)) fail(coursesPath, "#4 order 唯一", `courses[${i}] order「${c.order}」與 courses[${orderSeen.get(c.order)}] 重複`);
-      else orderSeen.set(c.order, i);
+    if (listed && c.order != null) {
+      if (orderSeen.has(c.order)) fail(coursesPath, "#4 order 唯一", `${where} order「${c.order}」與 ${orderSeen.get(c.order)} 重複`);
+      else orderSeen.set(c.order, where);
     }
     if (typeof c.courseDir === "string") courseDirSet.add(c.courseDir);
   });
@@ -232,12 +245,12 @@ if (coursesIdx && Array.isArray(coursesIdx.courses)) {
     }
   }
 
-  coursesIdx.courses.forEach((c, i) => {
+  indexEntries.forEach(({ c, where }) => {
     if (!c || typeof c !== "object") return;
     const entry = courseDataByDir.get(c.courseDir);
     if (!entry) return; // courseDir 缺檔已在上面報過
     const sections = Array.isArray(entry.data.sections) ? entry.data.sections : [];
-    const label = `courses[${i}]（slug ${c.slug ?? "?"}）`;
+    const label = `${where}（slug ${c.slug ?? "?"}）`;
     if (c.sectionId === null) {
       if (sections.length !== 1) {
         fail(coursesPath, "#5 單班 sections 恰一筆", `${label} sectionId=null（單班課），但 ${c.courseDir}/course.json 的 sections 有 ${sections.length} 筆——loader 取 sections[0] 的前提不成立`);
@@ -267,6 +280,30 @@ if (existsSync(coursesRootDir)) {
   }
 }
 
+/* ── 規則 #21（2026-10-28 換學期工程）：學期一致，別半套切換 ────────
+ * 換學期是三個地方一起改：site.json brand.semester（頁首字標）、courses.json semester（卡片牆標題）、
+ * 列出的那批課各自的 course.json semester。只改其中一兩個，站上就會同時出現兩個學期——
+ * 這條規則把它擋在 build 前。unlisted 的課本來就是「別的學期」（籌備中／封存），同學期只警告。 */
+
+const siteSemester = site?.brand?.semester;
+const idxSemester = coursesIdx?.semester;
+if (typeof siteSemester === "string" && typeof idxSemester === "string" && siteSemester !== idxSemester) {
+  fail(coursesPath, "#21 學期一致", `courses.json semester「${idxSemester}」≠ site.json brand.semester「${siteSemester}」——換學期要兩邊一起改（docs/SEMESTER-SWITCH.md）`);
+}
+indexEntries.forEach(({ c, where, listed }) => {
+  if (!c || typeof c !== "object") return;
+  const entry = courseDataByDir.get(c.courseDir);
+  if (!entry || typeof idxSemester !== "string") return;
+  const courseSemester = entry.data?.semester;
+  if (typeof courseSemester !== "string") return; // schema 已擋缺欄
+  if (listed && courseSemester !== idxSemester) {
+    fail(coursesPath, "#21 學期一致", `${where}（${c.courseDir}）列在本學期卡片牆，但 course.json semester 是「${courseSemester}」≠ courses.json semester「${idxSemester}」——別的學期的課要搬到 unlisted`);
+  }
+  if (!listed && courseSemester === idxSemester) {
+    warn(coursesPath, "#21 unlisted 同學期", `${where}（${c.courseDir}）在 unlisted 卻是本學期「${idxSemester}」的課——確定不是漏列到 courses？`);
+  }
+});
+
 /* ── 規則 #18：grading pct 總和＝100（有真值時） ──────────────── */
 
 for (const [, { data, file }] of courseDataByDir) {
@@ -289,8 +326,10 @@ for (const [, { data, file }] of courseDataByDir) {
 
 /* ── talks.json（#5 對位、#6 t01–t12／id↔no、#19 警告） ───────── */
 
+// kind=lecture-series 的課：courses 與 unlisted 都算（籌備中的下學期演講課也要有 talks.json 才建得出頁）
 const lectureDirs = new Set(
-  (coursesIdx?.courses ?? [])
+  indexEntries
+    .map(({ c }) => c)
     .filter((c) => c && c.kind === "lecture-series" && typeof c.courseDir === "string")
     .map((c) => c.courseDir)
 );

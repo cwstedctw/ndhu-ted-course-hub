@@ -72,7 +72,14 @@ function readJson(filePath, label) {
 
 const site = readJson(path.join(CONTENT_DIR, "site.json"), "site.json");
 const coursesIdx = readJson(path.join(CONTENT_DIR, "courses.json"), "courses.json");
-const courses = Array.isArray(coursesIdx?.courses) ? coursesIdx.courses : [];
+// courses（本學期列出）＋ unlisted（建頁不列出：籌備中／封存，2026-10-28 換學期工程）——
+// 頁面建在哪、.ics 就跟到哪。實務上同一時間只會有一門演講課有「尚未結束的 confirmed 場次」
+// （上學期的全過期、下學期的還是 tba），檔名 {id}.ics 不帶課程資料夾因此還撞不到；
+// 真撞到時下面的守門會讓 build 掛掉，到時再改檔名規則（見 docs/SEMESTER-SWITCH.md）。
+const courses = [
+  ...(Array.isArray(coursesIdx?.courses) ? coursesIdx.courses : []),
+  ...(Array.isArray(coursesIdx?.unlisted) ? coursesIdx.unlisted : []),
+];
 const lectureSeriesCourses = courses.filter((c) => c && c.kind === "lecture-series" && typeof c.courseDir === "string");
 
 if (lectureSeriesCourses.length === 0) {
@@ -217,6 +224,10 @@ mkdirSync(PUBLIC_ICS_DIR, { recursive: true });
 const written = [];
 const skipped = []; // {id, reason}
 const keepFilenames = new Set();
+// 不產出的場次若已有舊檔，先記下來、等「所有課」跑完再刪——檔名 {id}.ics 不帶課程資料夾，
+// 115-2 的 t05 還是 tba 時，115-1 的 t05 可能這一輪剛寫好；當場刪會把別人的檔刪掉
+// （2026-10-28 換學期工程實測：out/ics/ 少了 t05–t12 才抓到）。
+const stale = new Map(); // filename -> reason
 
 for (const course of lectureSeriesCourses) {
   const talksPath = path.join(CONTENT_DIR, "courses", course.courseDir, "talks.json");
@@ -236,19 +247,30 @@ for (const course of lectureSeriesCourses) {
     if (!eligible) {
       const reason = talk.status !== "confirmed" ? `status=${talk.status}` : "已過 11:30 結束線";
       skipped.push({ id: talk.id, reason });
-      if (existsSync(filePath)) {
-        unlinkSync(filePath);
-        console.log(`[刪除] ${filename}｜${reason}，不再產出，移除舊檔`);
-      }
+      if (existsSync(filePath) && !stale.has(filename)) stale.set(filename, reason);
       continue;
     }
 
+    if (keepFilenames.has(filename)) {
+      console.error(
+        `[FAIL] ${filename} 這一輪已由另一門演講課寫過——兩門課同時有「尚未結束的 confirmed」同號場次，` +
+          `檔名 {id}.ics 不帶課程資料夾會互相覆蓋。要支援就得改檔名與 UID 規則（docs/SEMESTER-SWITCH.md 列為已知限制）。`
+      );
+      process.exit(1);
+    }
     const ics = buildIcsFile(talk, course.slug);
     writeFileSync(filePath, ics, "utf8");
     keepFilenames.add(filename);
     written.push(talk.id);
     console.log(`[寫入] ${filename}｜${buildSummary(talk)}`);
   }
+}
+
+// 不產出的場次的舊檔：確定這一輪沒有別的課寫同名檔，才刪
+for (const [filename, reason] of stale) {
+  if (keepFilenames.has(filename)) continue; // 另一門演講課這一輪正寫了同名檔，留著
+  unlinkSync(path.join(PUBLIC_ICS_DIR, filename));
+  console.log(`[刪除] ${filename}｜${reason}，不再產出，移除舊檔`);
 }
 
 // 清掃：public/ics/ 底下任何不在這次「應該存在」名單裡的 .ics 都算孤兒檔（例如場次
