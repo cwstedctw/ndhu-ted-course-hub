@@ -380,7 +380,7 @@
         <div class="step-grid">
           <div class="step-field" data-field="做">
             <h4 class="field-label">做什麼</h4>
-            <p>Issue 是一張公開的便條，告訴大家你打算改什麼。先開 Issue 再動手，老師和同學才看得到；兩個人想改同一件事也沒關係，各做各的。</p>
+            <p>Issue 是一張公開的便條，告訴大家你打算改什麼。先開 Issue 再動手，老師和同學才看得到；兩個人想改同一件事也沒關係，各做各的。Issue 人人都看得到，不要寫學號、信箱這類個人資料。</p>
           </div>
           <div class="step-field" data-field="說">
             <h4 class="field-label">說什麼、按什麼</h4>
@@ -411,7 +411,7 @@
     </section>
     <section id="s4" class="panel" aria-labelledby="s4-title">
       <h2 id="s4-title"><span class="step-num">4</span><span class="step-sep">｜</span>改、測、送</h2>
-      <aside class="note"><strong>老師的示範</strong><p>老師會先在講台上走一遍。示範改的是這一件：點名進行中，老師頁的簽到人數下面加一行提醒「這一頁要開著，簽到才會即時寫進成績簿。」加一條測試、改一行網頁。你做的是你自己在第 3 節挑的那一件，不要做跟老師一樣的。</p></aside>
+      <aside class="note"><strong>老師的示範</strong><p>老師會先在講台上走一遍。示範改的是這一件：點名進行中，老師頁的簽到人數下面加一行提醒「這一頁要開著，簽到才會即時寫進成績簿。」加一條測試、改一行網頁。畫面上的字是中文和英文並列的，你加一句新的話，兩種語言都要寫。你做的是你自己在第 3 節挑的那一件，不要做跟老師一樣的。</p></aside>
       <article class="step-card" id="p4-1">
         <h3>4-1｜開分支，先加一條測試</h3>
         <div class="step-grid">
@@ -444,7 +444,7 @@
           <p>AI 動到別的地方了。路線 A 請 agent 把其他檔改回原樣，只留新加的測試。路線 B 確認你貼的是加在最後面，沒有蓋掉原本的內容。</p>
         </details>
         <details class="stuck">
-          <summary><span class="stuck-tag">卡住了</span>路線 B：檢查結果寫的是等待核准（Waiting for approval）</summary>
+          <summary><span class="stuck-tag">卡住了</span>路線 B：檢查結果寫的是等待核准（Awaiting approval）</summary>
           <p>不是你做錯。舉手請老師按一下核准。</p>
         </details>
         <details class="stuck">
@@ -463,7 +463,7 @@
             <h4 class="field-label">說什麼、按什麼</h4>
             <p>要講到：現在有一條測試是紅的（貼上那一條）；請改程式讓它過；不要改測試。</p>
             <div class="route route-a"><span class="tag tag-a">路線 A</span><p>另開一個對話，請 agent 改，改完跑測試。再開本機預覽，自己看一次改過的畫面。</p></div>
-            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>另開一個對話，把要改的那個檔（例如 <code>apps-script/Teacher.html</code>）的內容和紅的那條測試貼給聊天 AI，請它給你改好的整份檔案。回到你的 Fork，<strong>先把左上角的分支從 <code>main</code> 切到你剛剛開的那個分支</strong>，點開那個檔 → 鉛筆圖示 → 全選、貼上 → <code>Commit changes...</code> → 選 <code>Commit directly to the</code> 你的分支 → <code>Commit changes</code>。</p></div>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>另開一個對話，把要改的那個檔（例如 <code>apps-script/Teacher.html</code>）的內容和紅的那條測試貼給聊天 AI，請它給你改好的整份檔案。回到你的 Fork，<strong>先把左上角的分支從 <code>main</code> 切到你剛剛開的那個分支</strong>，點開那個檔 → 鉛筆圖示 → 全選、貼上 → <code>Commit changes...</code> → 選 <code>Commit directly to the</code>（後面接著你的分支名字）那一項 → <code>Commit changes</code>。</p></div>
           </div>
           <div class="step-field" data-field="看">
             <h4 class="field-label">應該看到</h4>
@@ -477,6 +477,14 @@
         <details class="stuck">
           <summary><span class="stuck-tag">卡住了</span>還是紅的</summary>
           <p>把測試印出來的錯誤訊息整段貼給 AI。路線 B 在 Pull Request 頁面按 <code>test</code> 旁邊的 <code>Details</code> 就看得到。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>路線 B：AI 給的檔比原本短，或中間寫「其餘不變」</summary>
+          <p>先不要貼上去，全選貼上會把原本的程式蓋掉。改請它只告訴你：要改哪幾行、原本是什麼、改成什麼。在鉛筆圖示的編輯畫面按 <code>Ctrl+F</code> 找到那幾行，自己改。貼上之前也看一眼開頭和結尾，不能夾著 AI 的說明文字。已經貼了、檢查紅了一大片：舉手請老師看。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>路線 B：檢查還是寫等待核准（Awaiting approval）</summary>
+          <p>不是你做錯。舉手請老師按一下核准。</p>
         </details>
         <details class="stuck">
           <summary><span class="stuck-tag">卡住了</span>改完看不出哪裡變了</summary>
