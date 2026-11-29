@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W13｜自己做一個點名網頁，再去改老師的</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #182b2a; background: #f4f7f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #075f60; text-underline-offset: .17em; }
+    a:hover { text-decoration-thickness: .16em; }
+    :focus-visible { outline: 3px solid #a35c16; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+    .hero { color: #fff; background: #144d4d; padding-block: clamp(2rem, 6vw, 4rem); }
+    .hero a { color: #fce1a1; }
+    .eyebrow { color: #fce1a1; font-weight: 650; letter-spacing: .07em; }
+    .subtitle { font-size: clamp(1.15rem, 3vw, 1.4rem); font-weight: 650; }
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 .7rem; }
+    h1 { font-size: clamp(1.8rem, 5.4vw, 3rem); }
+    h2 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); }
+    h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+    p, ol, ul { margin: .45rem 0 1rem; }
+    .hero p:last-of-type { max-width: 44rem; }
+    .choices, .jump { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin-bottom: 0; }
+    .choices li { border: 1px solid #91beb9; padding: .25rem .7rem; border-radius: 1rem; }
+    .jump a { display: inline-block; padding: .35rem .65rem; }
+    .jump { margin-block: .85rem; }
+    main { padding-bottom: 2.5rem; }
+    section { scroll-margin-top: .8rem; margin-block: 1.1rem; }
+    .panel { background: #fff; border: 1px solid #d7e1dd; border-radius: 1rem; padding: clamp(1rem, 3.4vw, 1.75rem); }
+    .panel > :last-child { margin-bottom: 0; }
+    .step-num { display: inline-block; margin-right: .1em; padding: .05em .55em; border-radius: 1em; background: #0e6260; color: #fff; font-size: .8em; vertical-align: .1em; white-space: nowrap; }
+    .step-sep { color: #91beb9; margin-right: .1em; }
+    .tag { display: inline-block; font-size: .82em; font-weight: 700; padding: .05rem .55rem; border-radius: 1rem; margin-right: .35rem; vertical-align: .08em; white-space: nowrap; }
+    .tag-a { background: #0e6260; color: #fff; }
+    .tag-b { background: #f1d9a8; color: #5a3a06; }
+    .route { border-radius: .6rem; padding: .65rem .85rem; margin: .6rem 0 1rem; border-left: 5px solid; }
+    .route > :last-child { margin-bottom: 0; }
+    .route p { margin: .2rem 0 .5rem; }
+    .route-a { background: #e6f2f0; border-color: #0e6260; }
+    .route-b { background: #fdf3e0; border-color: #c8952f; }
+    li + li { margin-top: .32rem; }
+    .choices li + li, .jump li + li { margin-top: 0; }
+    .verify { background: #e5f4e9; border: 1px solid #8cc79d; border-left: 5px solid #2d8a4e; padding: .65rem .85rem; border-radius: .4rem; }
+    .stuck { margin: .6rem 0; border: 1px solid #e3c7c2; border-radius: .5rem; background: #fff8f6; }
+    .stuck summary { cursor: pointer; padding: .55rem .8rem; min-height: 44px; font-weight: 650; }
+    .stuck .stuck-tag { display: inline-block; font-size: .82em; font-weight: 700; padding: .05rem .55rem; border-radius: 1rem; margin-right: .4rem; background: #b6403a; color: #fff; vertical-align: .08em; }
+    .stuck p { margin: 0; padding: 0 .9rem .7rem; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; font-size: .96em; }
+    caption { text-align: left; font-weight: 700; padding-bottom: .35rem; }
+    th, td { border: 1px solid #d7e1dd; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+    th { background: #eff5f2; }
+    tbody th { white-space: nowrap; }
+    /* 只寫 monospace 時 Chrome 會把等寬字縮到 13px 基準；先列具體字型才會跟著內文字級 */
+    code, pre { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; }
+    code { font-size: .93em; overflow-wrap: anywhere; }
+    /* 所有連結都有完整的觸控範圍，包括句子裡的下載連結。 */
+    a { display: inline-block; min-height: 44px; max-width: 100%; align-content: center; }
+    .choices li { padding: 0; }
+    .choices a { padding: .25rem .7rem; }
+    .jump { gap: .2rem .5rem; }
+    .jump a { padding-block: .5rem; }
+    .step-card { border-top: 2px solid #cbded8; margin-top: 1.6rem; padding-top: 1.2rem; scroll-margin-top: 1rem; }
+    .step-card h3 { margin-top: 0; }
+    .step-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid #cbded8; border-radius: .65rem; overflow: hidden; background: #cbded8; margin-bottom: .8rem; }
+    .step-field { padding: .8rem 1rem; background: #f9fbfa; }
+    .step-field > :last-child, .note > :last-child { margin-bottom: 0; }
+    .field-label { margin: 0 0 .35rem; color: #0b615d; font-size: 1rem; }
+    .step-field p { margin-top: 0; }
+    .note, .diagram { border: 1px solid #c4d8d3; background: #f1f7f5; border-radius: .55rem; padding: .8rem 1rem; margin: .8rem 0; }
+    .diagram svg { display: block; width: min(100%, 25rem); margin: .85rem auto 0; }
+    .screenshot { margin: 1rem 0; }
+    .screenshot img { display: block; max-width: 100%; height: auto; border: 1px solid #c4d8d3; border-radius: .55rem; }
+    .screenshot figcaption { margin-top: .4rem; color: #38524e; }
+    .resource { margin: 0; }
+    @media (max-width: 44rem) {
+      .step-grid { grid-template-columns: minmax(0, 1fr); }
+      .step-field { padding: .7rem .8rem; }
+      .diagram { padding-inline: .55rem; }
+    }
+    @media print {
+      .hero { color: #182b2a; background: white; padding-block: .5rem; }
+      .eyebrow { color: inherit; }
+      nav, .choices { display: none; }
+      .panel { border: 0; padding: 0; }
+      h2, h3, h4, caption { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">和 AI 一起寫程式</p>
+      <h1>W13｜自己做一個點名網頁，再去改老師的</h1>
+      <p class="subtitle">你掃過的那個東西，今天換你來改。</p>
+      <ul class="choices" aria-label="今天要用的連結">
+        <li><a href="https://github.com/cwstedctw/class-rollcall">老師的點名網頁原始碼</a></li>
+        <li><a href="concept.html">互動概念頁（Fork、Pull Request 怎麼運作，點名網頁裡面長什麼樣）</a></li>
+        <li><a href="../w12/student.html">上週的學生頁</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="操作步驟">
+      <ol class="jump">
+        <li><a href="#how">怎麼讀這一頁</a></li>
+        <li><a href="#s0">0｜當使用者想一遍</a></li>
+        <li><a href="#s1">1｜自己做第一版</a></li>
+        <li><a href="#s2">2｜老師的那一份</a></li>
+        <li><a href="#s3">3｜開一張 Issue</a></li>
+        <li><a href="#s4">4｜改、測、送</a></li>
+        <li><a href="#s5">5｜收尾</a></li>
+        <li><a href="#faq">卡關總表</a></li>
+        <li><a href="#terms">名詞小抄</a></li>
+      </ol>
+    </nav>
+    <section class="panel">
+      <p>上週一你們掃 QR 簽到的那個網頁，是老師用這門課教的方法做出來的。今天做兩件事：先自己做一個，再去改老師的那一個。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>今天帶走三樣東西</caption>
+          <thead><tr><th scope="col">東西</th><th scope="col">是什麼</th><th scope="col">交到哪裡</th></tr></thead>
+          <tbody>
+            <tr><td>你的第一版</td><td>一個網頁檔 <code>rollcall.html</code></td><td>上傳 e學苑</td></tr>
+            <tr><td>一張 Issue</td><td>你覺得老師那一份哪裡可以更好</td><td>貼網址到 e學苑</td></tr>
+            <tr><td>一個 Pull Request</td><td>你把修改送回給老師</td><td>貼網址到 e學苑</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>評的是這三樣有沒有、講得清不清楚。你的修改有沒有被老師收下，不算分。被收下的修改會放進全班實際在用的那一版。</p>
+      <p>需要：瀏覽器、GitHub 帳號、你平常用的 AI。路線 A 另外需要 Node.js 22 以上。</p>
+    </section>
+    <section id="how" class="panel" aria-labelledby="how-title">
+      <h2 id="how-title">怎麼讀這一頁</h2>
+      <p>每一步分四欄：</p>
+      <ul>
+      <li><strong>做什麼</strong>：這一步要做的事，和為什麼。</li>
+      <li><strong>說什麼、按什麼</strong>：跟 AI 講話時要講到的事，或要按的鈕。</li>
+      <li><strong>應該看到</strong>：做對的時候，畫面上會出現的字。</li>
+      <li><strong>多久</strong>：老師估的時間，還沒在課堂上量過。</li>
+      </ul>
+      <p>兩種底色的區塊跟前幾週一樣：路線 A 是自己的筆電加上會讀檔寫檔的 AI（agent），路線 B 是教室電腦加上聊天 AI。沒有標路線的，兩邊都做。</p>
+      <p>今天有兩個新東西：Fork 和 Pull Request。第 2 節開頭會先講它們是什麼。</p>
+      <p>卡住的時候，先看那一步有沒有「卡住了」可以點開；全部的卡關整理在最下面的卡關總表。</p>
+    </section>
+    <section id="s0" class="panel" aria-labelledby="s0-title">
+      <h2 id="s0-title"><span class="step-num">0</span><span class="step-sep">｜</span>當使用者想一遍</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>今天的路線</caption>
+          <thead><tr><th scope="col">段落</th><th scope="col">做什麼</th><th scope="col">多久</th></tr></thead>
+          <tbody>
+            <tr><td>0 想一遍</td><td>寫下點名網頁要做到的事</td><td>估 10 分鐘</td></tr>
+            <tr><td>1 第一版</td><td>請 AI 照你的規則做一個</td><td>估 30 分鐘</td></tr>
+            <tr><td>2 老師的那一份</td><td>Fork、看它怎麼做、跟你的比</td><td>估 20 分鐘</td></tr>
+            <tr><td>3 Issue</td><td>把想改的一件事講清楚</td><td>估 10 分鐘</td></tr>
+            <tr><td>4 改、測、送</td><td>先加測試，再改，送出 Pull Request</td><td>估 45 分鐘</td></tr>
+            <tr><td>5 收尾</td><td>看一位同學的 Pull Request、交作業</td><td>估 15 分鐘</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>時間不夠的時候：第 4 節做不完，改成只改畫面上一句話，照樣送出 Pull Request。不管做到哪裡，11:55 先把手上有的交到 e學苑。</p>
+      <article class="step-card" id="p0-1">
+        <h3>0-1｜寫下七條規則</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>先不要看任何程式。回想上週掃碼簽到的那一刻，寫下一個點名網頁要做到的事：老師那一側三條、學生那一側三條，再加一條你自己覺得一定要有的。照上週的做法，一條規則只講一件事，寫到別人照著做不會做錯。</p>
+            <div class="route route-a"><span class="tag tag-a">路線 A</span><p>在電腦上開一個新資料夾 <code>my-rollcall</code>，裡面新增 <code>rules.md</code>，寫在那裡。</p></div>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>寫在記事本。教室電腦一重開就還原，下課前記得交出去。</p></div>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>不用 AI。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>七條規則。每一條都答得出「怎樣算做到」。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 10 分鐘</p>
+          </div>
+        </div>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>想不出來</summary>
+          <p>從這幾個問題開始：老師按了開始之後，畫面上要有什麼？學生要輸入什麼才算簽到？同一個人簽兩次怎麼辦？時間到了還能簽嗎？不在名冊上的人來簽怎麼辦？</p>
+        </details>
+      </article>
+    </section>
+    <section id="s1" class="panel" aria-labelledby="s1-title">
+      <h2 id="s1-title"><span class="step-num">1</span><span class="step-sep">｜</span>自己做第一版</h2>
+      <article class="step-card" id="p1-1">
+        <h3>1-1｜請 AI 照你的規則做</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>把七條規則交給 AI，請它做成一個網頁檔。先講清楚範圍，它才不會做太大。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>要講到這幾件事：只要一個檔 <code>rollcall.html</code>；不用任何外部套件，用瀏覽器直接打開就能動；資料存在瀏覽器裡，不登入、不接伺服器；名冊用 8 位假學生；老師畫面和學生畫面放在同一頁。然後貼上你的七條規則。</p>
+            <div class="route route-a"><span class="tag tag-a">路線 A</span><p>請 agent 把檔案存在 <code>my-rollcall</code> 資料夾。</p></div>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>請聊天 AI 把整份 <code>rollcall.html</code> 給你。打開記事本貼上，「另存新檔」，存檔類型選「所有檔案」，檔名打 <code>rollcall.html</code>，編碼選 UTF-8，存在桌面。</p></div>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>資料夾（或桌面）多了一個 <code>rollcall.html</code>。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 10 分鐘</p>
+          </div>
+        </div>
+      </article>
+      <article class="step-card" id="p1-2">
+        <h3>1-2｜自己當老師，也當學生</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>對 <code>rollcall.html</code> 點兩下，用瀏覽器打開。照你的七條規則一條一條試，試的時候故意做錯的事：輸入錯的碼、同一個人簽兩次、用不在名冊上的學號。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>不用 AI。哪一條沒做到，記下來，再回去請 AI 改那一條。一次只講一條。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>七條規則裡，你寫得出哪幾條做到了、哪幾條沒有。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 15 分鐘</p>
+          </div>
+        </div>
+        <p class="verify"><strong>看到這裡就對了。</strong> 你有一個打得開、按得動的點名網頁，而且你知道它哪裡還不對。</p>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>打開是一片空白</summary>
+          <p>按 F12，點 <code>Console</code>，把紅色的那幾行複製給 AI。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>點兩下跳出來的是記事本</summary>
+          <p>存的時候檔名變成 <code>rollcall.html.txt</code> 了。重存一次，存檔類型要選「所有檔案」。</p>
+        </details>
+      </article>
+      <article class="step-card" id="p1-3">
+        <h3>1-3｜寫下三件事</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>在規則的下面寫三件事：你的第一版哪一條規則還沒做到；你試的時候，有沒有發現一條當初沒寫、可是應該要有的規則；如果真的拿它在教室點名，你最擔心哪一件事。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>不用 AI。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>三句話。等一下看老師那一份的時候會用到。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 5 分鐘</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="s2" class="panel" aria-labelledby="s2-title">
+      <h2 id="s2-title"><span class="step-num">2</span><span class="step-sep">｜</span>老師的那一份</h2>
+      <aside class="note"><strong>兩個新東西</strong><p><strong>Fork</strong>：把別人的 repo 複製一份到你的帳號底下。你在自己那一份裡怎麼改都可以，不會動到原本的。<strong>Pull Request</strong>（簡稱 PR）：你改好之後，請原本的主人把你的修改收進去。主人可以收，也可以請你再改。開放原始碼的軟體，大多是這樣被很多人一起改出來的。</p></aside>
+      <div class="table-wrap">
+        <table>
+          <caption>今天會有兩個長得一樣的 repo，先分清楚</caption>
+          <thead><tr><th scope="col"></th><th scope="col">網址長這樣</th><th scope="col">用來做什麼</th></tr></thead>
+          <tbody>
+            <tr><td>老師的 repo</td><td><code>github.com/cwstedctw/class-rollcall</code></td><td>開 Issue、收 Pull Request</td></tr>
+            <tr><td>你的 Fork</td><td><code>github.com/你的帳號/class-rollcall</code></td><td>你改程式的地方</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>每做一步之前，看一眼網址列，確定自己在哪一個。</p>
+      <article class="step-card" id="p2-1">
+        <h3>2-1｜Fork 一份到你的帳號</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>登入 GitHub，打開老師的 repo，Fork 一份。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>按右上角的 <code>Fork</code>，下一頁直接按 <code>Create fork</code>。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>畫面跳到你的 Fork。左上角的名字是「你的帳號/class-rollcall」，名字下面有一行小字 <code>forked from cwstedctw/class-rollcall</code>。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 3 分鐘</p>
+          </div>
+        </div>
+        <figure class="screenshot">
+          <img src="img/fork-button.png" alt="老師的 repo 右上角的 Fork 按鈕。" width="560" height="240" loading="lazy">
+          <figcaption>老師的 repo 右上角的 Fork 按鈕。</figcaption>
+        </figure>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>找不到 Fork 按鈕</summary>
+          <p>先確定右上角是你的頭像，不是 <code>Sign in</code>。視窗太窄的時候，按鈕會只剩一個分岔的圖示。</p>
+        </details>
+      </article>
+      <article class="step-card" id="p2-2">
+        <h3>2-2｜看它怎麼運作</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>把老師那一份跑起來，老師頁、學生頁都按一遍。</p>
+            <div class="route route-a"><span class="tag tag-a">路線 A</span><p>請 agent 把<strong>你的 Fork</strong> 抓回電腦。抓完請它執行 <code>git remote -v</code> 給你看，網址裡要是你的帳號；是 <code>cwstedctw</code> 就是抓錯了，刪掉重抓。然後請它照 <code>README.md</code> 跑測試、開本機預覽。</p></div>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>教室電腦不跑預覽。看下面兩張畫面，再回想上週你自己掃碼的那一次。然後在你的 Fork 裡點開 <code>README.md</code>，讀「它怎麼運作」那一段。</p></div>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>路線 A 要講到：抓的是我自己帳號底下的那一份；跑測試；開本機預覽。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>路線 A：測試最後幾行寫 <code>pass 87</code>、<code>fail 0</code>；瀏覽器打開老師頁，按「開始點名」會出現 QR 和 6 碼。路線 B：看得懂兩張畫面上各有什麼。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 10 分鐘</p>
+          </div>
+        </div>
+        <figure class="screenshot">
+          <img src="img/teacher-open.png" alt="老師頁，點名進行中：QR、6 碼、倒數、開始時間、已簽到人數，和「成績簿即時更新」已經寫入幾人。中文和英文並列。課程和名冊都是假的。" width="390" height="887" loading="lazy">
+          <figcaption>老師頁，點名進行中：QR、6 碼、倒數、開始時間、已簽到人數，和「成績簿即時更新」已經寫入幾人。中文和英文並列。課程和名冊都是假的。</figcaption>
+        </figure>
+        <figure class="screenshot">
+          <img src="img/student-page.png" alt="學生頁：輸入 6 碼簽到。中文和英文並列。" width="390" height="328" loading="lazy">
+          <figcaption>學生頁：輸入 6 碼簽到。中文和英文並列。</figcaption>
+        </figure>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>路線 A：<code>node</code> 找不到，或版本比 22 舊</summary>
+          <p>到 nodejs.org 下載 LTS 版安裝，裝完把終端機關掉重開。來不及裝就改走路線 B，全部在 GitHub 網頁上做。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>路線 A：預覽開不起來</summary>
+          <p>終端機要印出一行 <code>http://127.0.0.1:8918/</code> 開頭的網址才算啟動。沒有的話，把終端機的錯誤訊息貼給 agent。</p>
+        </details>
+      </article>
+      <article class="step-card" id="p2-3">
+        <h3>2-3｜跟你的第一版比</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>拿 1-3 寫的三件事來對。寫一張對照表：老師那一份有、你的第一版沒有的，寫兩件；你覺得老師那一份可以更好的，寫一件。大小不限：哪裡看不懂、哪裡要多按一下、哪句話講得不清楚、哪種情況它處理得不好，都算。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>可以請 AI 幫你讀程式，問它「這一份的簽到碼是怎麼算出來的」之類的問題。路線 B 把 <code>apps-script/Logic.gs</code> 的內容貼給聊天 AI 再問。「可以更好的那一件」要自己想，不要問 AI。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>一張對照表，三列。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 7 分鐘</p>
+          </div>
+        </div>
+        <p class="verify"><strong>看到這裡就對了。</strong> 你說得出老師那一份跟你的差在哪裡，也挑好了一件要改的事。</p>
+      </article>
+    </section>
+    <section id="s3" class="panel" aria-labelledby="s3-title">
+      <h2 id="s3-title"><span class="step-num">3</span><span class="step-sep">｜</span>開一張 Issue</h2>
+      <article class="step-card" id="p3-1">
+        <h3>3-1｜把那一件事講清楚</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>Issue 是一張公開的便條，告訴大家你打算改什麼。先開 Issue 再動手，老師和同學才看得到；兩個人想改同一件事也沒關係，各做各的。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>回到<strong>老師的 repo</strong>（網址是 <code>cwstedctw</code>，不是你的帳號）。按上方的 <code>Issues</code>，再按 <code>New issue</code>。標題寫你要改的事。內容寫三段：現在是怎樣（你做了什麼、看到什麼）、你希望變成怎樣、為什麼（這樣改對誰有幫助）。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>送出之後，標題旁邊有一個編號，例如 <code>#12</code>。記下來，第 4 節要用。把這一頁的網址也存起來，要交。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 10 分鐘</p>
+          </div>
+        </div>
+        <figure class="screenshot">
+          <img src="img/issue-new.png" alt="老師的 repo 裡的 Issues 分頁和 New issue 按鈕。" width="430" height="232" loading="lazy">
+          <figcaption>老師的 repo 裡的 Issues 分頁和 New issue 按鈕。</figcaption>
+        </figure>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>找不到 Issues 分頁</summary>
+          <p>你在自己的 Fork 裡。Fork 預設沒有開 Issues。看網址列，回到 <code>cwstedctw/class-rollcall</code>。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>不知道寫得夠不夠清楚</summary>
+          <p>把你寫的三段貼給 AI，問它：「只看這三段，你會怎麼改？」它講的跟你想的不一樣，就是哪裡沒講清楚。</p>
+        </details>
+      </article>
+    </section>
+    <section id="s4" class="panel" aria-labelledby="s4-title">
+      <h2 id="s4-title"><span class="step-num">4</span><span class="step-sep">｜</span>改、測、送</h2>
+      <aside class="note"><strong>老師的示範</strong><p>老師會先在講台上走一遍。示範改的是這一件：點名進行中，老師頁的簽到人數下面加一行提醒「這一頁要開著，簽到才會即時寫進成績簿。」加一條測試、改一行網頁。你做的是你自己在第 3 節挑的那一件，不要做跟老師一樣的。</p></aside>
+      <article class="step-card" id="p4-1">
+        <h3>4-1｜開分支，先加一條測試</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>跟上週一樣：先把「改完應該要怎樣」寫成測試，看它是紅的，再去改程式。測試加在 <code>apps-script/dev/flow.test.mjs</code> 的最後面。分支的名字用英文和連字號，寫你要做的事，例如 <code>show-write-hint</code>。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>要講到這幾件事：先看 <code>apps-script/dev/flow.test.mjs</code> 是怎麼測老師頁和學生頁的；我要改的是（你的 Issue 內容）；先只加一條測試，不要改其他檔。</p>
+            <div class="route route-a"><span class="tag tag-a">路線 A</span><p>請 agent 開新分支、加測試、跑測試給你看。</p></div>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>把 <code>flow.test.mjs</code> 的內容和你的 Issue 貼給聊天 AI，請它只給你「要加在檔案最後面的那一段」。回到你的 Fork，點開 <code>apps-script/dev/flow.test.mjs</code> → 鉛筆圖示 → 捲到最下面貼上 → <code>Commit changes...</code> → 選 <code>Create a new branch for this commit and start a pull request</code>，分支名字改成你取的 → <code>Propose changes</code>。下一頁最上面確認寫的是 <code>base repository: cwstedctw/class-rollcall</code>，標題寫你要改的事，按 <code>Create pull request</code>。</p></div>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>路線 A：測試最後幾行，<code>fail</code> 是 1（或你加了幾條就是幾），失敗的是你新加的那一條。路線 B：Pull Request 頁面往下捲，有一個檢查結果的框。等一兩分鐘，它變成紅色，寫有檢查沒有通過。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 15 分鐘</p>
+          </div>
+        </div>
+        <p class="verify"><strong>看到這裡就對了。</strong> 紅的是你新加的那一條，而且紅的原因是「你要的東西還沒做」。原本的 87 條都還是過的。</p>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>新加的那一條一開始就是綠的</summary>
+          <p>它沒有在檢查你要改的東西。把測試和你的 Issue 一起貼給 AI，問它：「這條測試在現在的程式上為什麼會過？」</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>紅的不只一條</summary>
+          <p>AI 動到別的地方了。路線 A 請 agent 把其他檔改回原樣，只留新加的測試。路線 B 確認你貼的是加在最後面，沒有蓋掉原本的內容。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>路線 B：檢查結果寫的是等待核准（Waiting for approval）</summary>
+          <p>不是你做錯。舉手請老師按一下核准。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>只改畫面上的字、寫不成測試</summary>
+          <p>可以不加測試。路線 A：改之前先把畫面截一張圖，改完再截一張，放進 Pull Request。路線 B 沒有預覽可以截：改之前用這一頁上面的截圖，改之後貼 <code>Files changed</code> 的畫面，再寫一句你預期畫面上哪裡會變。</p>
+        </details>
+      </article>
+      <article class="step-card" id="p4-2">
+        <h3>4-2｜改程式，改到全綠</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>請 AI 改程式，讓剛剛那一條變綠，原本的也都維持綠的。上週學過：寫測試和寫功能分開來做。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>要講到：現在有一條測試是紅的（貼上那一條）；請改程式讓它過；不要改測試。</p>
+            <div class="route route-a"><span class="tag tag-a">路線 A</span><p>另開一個對話，請 agent 改，改完跑測試。再開本機預覽，自己看一次改過的畫面。</p></div>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>另開一個對話，把要改的那個檔（例如 <code>apps-script/Teacher.html</code>）的內容和紅的那條測試貼給聊天 AI，請它給你改好的整份檔案。回到你的 Fork，<strong>先把左上角的分支從 <code>main</code> 切到你剛剛開的那個分支</strong>，點開那個檔 → 鉛筆圖示 → 全選、貼上 → <code>Commit changes...</code> → 選 <code>Commit directly to the</code> 你的分支 → <code>Commit changes</code>。</p></div>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>路線 A：<code>fail 0</code>，<code>pass</code> 比 87 多。路線 B：回到 Pull Request 頁面，檢查重跑，框變成綠色，寫 <code>All checks have passed</code>。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 15 分鐘</p>
+          </div>
+        </div>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>還是紅的</summary>
+          <p>把測試印出來的錯誤訊息整段貼給 AI。路線 B 在 Pull Request 頁面按 <code>test</code> 旁邊的 <code>Details</code> 就看得到。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>改完看不出哪裡變了</summary>
+          <p>請 AI 用一句話告訴你：改了哪個檔的哪一行、在畫面的哪裡看得到。路線 A 重開預覽，去看那個位置。路線 B 在 Pull Request 頁面按 <code>Files changed</code>，綠色的那幾行就是你加的。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>路線 B：改完之後 Pull Request 沒有變</summary>
+          <p>你改到 <code>main</code> 去了。看檔案上方的分支名字，要是你開的那個分支。</p>
+        </details>
+      </article>
+      <article class="step-card" id="p4-3">
+        <h3>4-3｜送出 Pull Request，把說明寫完整</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>請老師把你的修改收進去。說明寫清楚，老師才看得懂、收得下來。</p>
+            <div class="route route-a"><span class="tag tag-a">路線 A</span><p>請 agent 把分支推到你的 Fork。打開 GitHub 上你的 Fork，上方會出現一條黃色提示，按 <code>Compare &amp; pull request</code>。確認最上面是 <code>base repository: cwstedctw/class-rollcall</code>、<code>base: main</code>。寫好說明，按 <code>Create pull request</code>。</p></div>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>你在 4-1 已經開好 Pull Request 了。回到那一頁，按說明框右上角的 <code>...</code> → <code>Edit</code>，把說明補完整。</p></div>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>說明寫四件事：<code>Closes #編號</code>（第 3 節記下來的那個編號，確認是你自己開的那一張）；你改了哪些檔、為什麼；你怎麼確認它是好的（貼上測試最後幾行，或把截圖拖進說明框）；哪些部分是 AI 寫的、你自己檢查了什麼。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>Pull Request 頁面上有你的說明。下方的框寫 <code>All checks have passed</code>。把這一頁的網址存起來，要交。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 10 分鐘</p>
+          </div>
+        </div>
+        <figure class="screenshot">
+          <img src="img/pr-checks.png" alt="Pull Request 頁面下方的檢查結果：All checks have passed。這是助教試做時的畫面，用的是深色主題。" width="768" height="176" loading="lazy">
+          <figcaption>Pull Request 頁面下方的檢查結果：All checks have passed。這是助教試做時的畫面，用的是深色主題。</figcaption>
+        </figure>
+        <p class="verify"><strong>看到這裡就對了。</strong> 你有一個送到老師 repo 的 Pull Request，別人打開就知道你改了什麼、為什麼、怎麼確認的。</p>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>找不到黃色提示</summary>
+          <p>在你的 Fork 按 <code>Pull requests</code> → <code>New pull request</code>，右邊的 <code>compare</code> 選你的分支。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>檢查結果一直轉、或寫等待核准</summary>
+          <p>先把網址交出去，不算沒做完。舉手請老師看。</p>
+        </details>
+        <details class="stuck">
+          <summary><span class="stuck-tag">卡住了</span>頁面寫有衝突（conflicts）</summary>
+          <p>先不用處理，舉手請老師看。</p>
+        </details>
+      </article>
+      <article class="step-card" id="p4-4">
+        <h3>4-4｜做不完的時候</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>離下課剩 20 分鐘，第 4 節還沒有送出 Pull Request：改成只改畫面上一句話。在 <code>apps-script/Student.html</code> 或 <code>apps-script/Teacher.html</code> 裡挑一句你覺得可以講得更清楚的話，改掉它，照 4-3 送出。說明裡寫你原本想做的是什麼、做到哪裡。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>照 4-1 路線 B 的做法，在 GitHub 網頁上用鉛筆圖示改最快，兩條路線都可以這樣做。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>一個 Pull Request 的網址。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 10 分鐘</p>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="s5" class="panel" aria-labelledby="s5-title">
+      <h2 id="s5-title"><span class="step-num">5</span><span class="step-sep">｜</span>收尾</h2>
+      <article class="step-card" id="p5-1">
+        <h3>5-1｜看一位同學的 Pull Request</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>打開老師的 repo，按 <code>Pull requests</code>，挑一個不是你的。讀他的說明，按 <code>Files changed</code> 看他改了什麼。留一則留言，回答三句。</p>
+          </div>
+          <div class="step-field" data-field="說">
+            <h4 class="field-label">說什麼、按什麼</h4>
+            <p>三句：我看得懂你改了什麼嗎；有沒有證據讓我相信它是對的；它對使用者真的有幫助嗎。看不懂就寫看不懂哪裡，這對他最有用。</p>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>他的 Pull Request 底下有你的留言。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 10 分鐘</p>
+          </div>
+        </div>
+      </article>
+      <article class="step-card" id="p5-2">
+        <h3>5-2｜交作業</h3>
+        <div class="step-grid">
+          <div class="step-field" data-field="做">
+            <h4 class="field-label">做什麼</h4>
+            <p>到 e學苑 這一週的作業：上傳 <code>rollcall.html</code>；在線上文字貼兩個網址，你的 Issue 和你的 Pull Request。</p>
+            <div class="route route-b"><span class="tag tag-b">路線 B</span><p>教室電腦重開就還原：<code>rollcall.html</code> 和記事本裡的規則，交之前先上傳或寄給自己。</p></div>
+          </div>
+          <div class="step-field" data-field="看">
+            <h4 class="field-label">應該看到</h4>
+            <p>e學苑 顯示已繳交。</p>
+          </div>
+          <div class="step-field" data-field="久">
+            <h4 class="field-label">多久</h4>
+            <p>估 5 分鐘</p>
+          </div>
+        </div>
+        <aside class="note"><strong>之後會發生什麼</strong><p>老師課後會把每一個 Pull Request 看過。收下的修改會放進全班在用的那一版，下週點名的時候會告訴大家這一版裡有誰的修改。沒被收下不代表做得不好：有時候是兩個人改了同一個地方，有時候是那個修改要再多想一下。老師會在你的 Pull Request 底下留言說明。</p></aside>
+      </article>
+    </section>
+    <section id="faq" class="panel" aria-labelledby="faq-title">
+      <h2 id="faq-title">卡關總表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">卡在哪</th><th scope="col">先看什麼</th></tr></thead>
+          <tbody>
+            <tr><td>不知道現在在哪一個 repo</td><td>看網址列：<code>cwstedctw</code> 是老師的，你的帳號是你的 Fork</td></tr>
+            <tr><td>推不上去，寫 permission denied 或 403</td><td>你抓的是老師的那一份。重新從你的 Fork 抓</td></tr>
+            <tr><td>找不到 Issues 分頁</td><td>你在自己的 Fork 裡。回老師的 repo</td></tr>
+            <tr><td>新加的測試一開始就綠</td><td>它沒檢查到你要改的東西，請 AI 解釋它為什麼會過</td></tr>
+            <tr><td>紅的不只你新加的那一條</td><td>AI 動到別的檔了，改回去</td></tr>
+            <tr><td>檢查結果寫等待核准</td><td>不是你做錯，舉手請老師按</td></tr>
+            <tr><td>路線 B 改完 Pull Request 沒有變</td><td>你改到 <code>main</code> 了，切到你開的分支再改一次</td></tr>
+            <tr><td>來不及</td><td>做 4-4，只改一句話</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="terms" class="panel" aria-labelledby="terms-title">
+      <h2 id="terms-title">名詞小抄</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">詞</th><th scope="col">一句話</th></tr></thead>
+          <tbody>
+            <tr><td>Fork</td><td>把別人的 repo 複製一份到你的帳號底下</td></tr>
+            <tr><td>分支（branch）</td><td>同一個 repo 裡另外開的一條線，改壞了不影響原本的</td></tr>
+            <tr><td>Issue</td><td>一張公開的便條：這裡有個問題，或我打算改這個</td></tr>
+            <tr><td>Pull Request（PR）</td><td>請原本的主人把你的修改收進去</td></tr>
+            <tr><td>檢查（checks）</td><td>每次有人送 Pull Request，GitHub 自動把測試跑一遍</td></tr>
+            <tr><td>合併（merge）</td><td>主人按下去，你的修改就進到原本的 repo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

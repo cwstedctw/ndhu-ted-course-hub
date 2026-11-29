@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fork、Pull Request 和點名網頁裡面：互動概念頁</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.65 system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: #182b2a;
+      background: #f4f7f4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 16.5px; background: #f4f7f4; }
+    a { color: #075f60; text-underline-offset: .17em; }
+    a:hover { text-decoration-thickness: .16em; }
+    :focus-visible { outline: 3px solid #a35c16; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+    .hero { color: #fff; background: #144d4d; padding-block: clamp(1.8rem, 5vw, 3.2rem); }
+    .hero a { color: #fce1a1; }
+    .eyebrow { color: #fce1a1; font-weight: 650; letter-spacing: .07em; margin: 0 0 .4rem; }
+    h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .65rem; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); }
+    h2 { font-size: clamp(1.3rem, 3.4vw, 1.68rem); color: #144d4d; }
+    h3 { font-size: 1.12rem; margin-top: 1.1rem; color: #144d4d; }
+    p, ol, ul { margin: .45rem 0 .9rem; }
+    .choices, .jump { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin-bottom: 0; }
+    .choices li a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      border: 1px solid #91beb9; padding: .3rem .8rem; border-radius: 1rem; text-decoration: none;
+    }
+    .jump { margin-block: .9rem; }
+    .jump a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: .35rem .7rem; background: #fff; border: 1px solid #d7e1dd;
+      border-radius: .5rem; font-weight: 650; text-decoration: none;
+    }
+    .jump a:hover { background: #e6f2f0; border-color: #0e6260; }
+    main { padding-bottom: 2.5rem; }
+    section.panel {
+      scroll-margin-top: .8rem; margin-block: 1.15rem; background: #fff;
+      border: 1px solid #d7e1dd; border-radius: 1rem; padding: clamp(1rem, 3.2vw, 1.7rem);
+    }
+    .sec-num {
+      display: inline-block; margin-right: .35em; padding: .05em .55em; border-radius: 1em;
+      background: #0e6260; color: #fff; font-size: .82em; vertical-align: .08em; white-space: nowrap;
+    }
+    .why-box {
+      background: #e6f2f0; border-left: 5px solid #0e6260; padding: .55rem .85rem;
+      border-radius: .4rem; margin: .4rem 0 .9rem;
+    }
+    .back-links {
+      margin-top: 1.1rem; padding-top: .7rem; border-top: 1px dashed #c5d6d1;
+      display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; font-weight: 650;
+    }
+    .back-links a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: .25rem .65rem;
+      background: #eff5f2; border: 1px solid #b8d0ca; border-radius: .45rem;
+    }
+    .verify {
+      background: #e5f4e9; border: 1px solid #8cc79d; border-left: 5px solid #2d8a4e;
+      padding: .65rem .85rem; border-radius: .4rem; margin: .65rem 0;
+    }
+    .note-box {
+      background: #fdf3e0; border: 1px solid #e2c283; border-left: 5px solid #c8952f;
+      padding: .65rem .85rem; border-radius: .4rem; margin: .65rem 0;
+    }
+    .sub-card {
+      background: #f8fbf9; border: 1px solid #d7e1dd; border-radius: .75rem;
+      padding: .85rem 1rem; margin: .75rem 0;
+    }
+    button, input[type="range"] { font: inherit; font-size: 16px; min-height: 44px; border-radius: .5rem; }
+    button {
+      background: #fff; color: #0e6260; border: 2px solid #0e6260; padding: .45rem .85rem;
+      cursor: pointer; font-weight: 650;
+    }
+    button:hover { background: #e6f2f0; }
+    button[aria-pressed="true"], button.primary { background: #0e6260; color: #fff; }
+    button.primary:hover { background: #10494a; }
+    button:disabled { opacity: .45; cursor: default; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .55rem 0; }
+    code, pre { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-variant-ligatures: none; }
+    code { font-size: .93em; background: #eef4f2; padding: .05rem .3rem; border-radius: .25rem; overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; max-width: 100%; margin: .55rem 0; }
+    table { border-collapse: collapse; width: 100%; font-size: .95em; background: #fff; }
+    caption { text-align: left; font-weight: 700; padding-bottom: .35rem; }
+    th, td { border: 1px solid #d7e1dd; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+    th { background: #eff5f2; }
+    details.fold-card { margin: .55rem 0; border: 1px solid #c9d8d4; border-radius: .55rem; background: #fcfefd; }
+    details.fold-card summary {
+      cursor: pointer; padding: .55rem .85rem; min-height: 44px; font-weight: 650;
+      display: flex; align-items: center;
+    }
+    details.fold-card .fold-body { padding: .2rem .9rem .75rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem; margin: .7rem 0; }
+    .cards-grid .sub-card { margin: 0; }
+    footer.page-footer {
+      margin-top: 1.5rem; padding: 1rem 1.25rem; background: #fff; border: 1px solid #d7e1dd;
+      border-radius: .85rem; font-size: .95em; color: #35504d; overflow-wrap: anywhere;
+    }
+
+    /* ---------- s0 路線圖（HTML 自繪） ---------- */
+    .route-map { list-style: none; padding: 0; margin: .8rem 0; display: flex; gap: 0; }
+    .route-map li { flex: 1 1 0; display: flex; align-items: stretch; min-width: 0; }
+    .route-map li + li::before {
+      content: ""; flex: 0 0 14px; align-self: center; height: 0;
+      border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+      border-left: 10px solid #0e6260; margin: 0 2px;
+    }
+    .route-map button {
+      flex: 1 1 auto; min-width: 0; width: 100%; padding: .4rem .25rem; font-size: 14.5px;
+      line-height: 1.3; border-radius: .55rem;
+    }
+    .route-map button.who-teacher { border-color: #144d4d; }
+    .route-map button.who-you { border-style: dashed; }
+    @media (max-width: 900px) {
+      .route-map { flex-direction: column; }
+      .route-map li { flex-direction: column; align-items: center; }
+      .route-map li + li::before {
+        flex: 0 0 auto; align-self: center; margin: 3px 0;
+        border-left: 7px solid transparent; border-right: 7px solid transparent;
+        border-top: 10px solid #0e6260; border-bottom: 0;
+      }
+      .route-map button { width: min(100%, 22rem); font-size: 16px; }
+    }
+
+    /* ---------- 答了才顯示（漸進增強：沒有 JavaScript 時全部讀得到） ---------- */
+    .js .reveal:not(.open) { display: none; }
+    .verdict { font-weight: 700; margin-bottom: .2rem; }
+    .reveal { border-top: 1px dashed #c5d6d1; margin-top: .4rem; padding-top: .3rem; }
+    .quiz-q { font-weight: 700; margin: 0 0 .35rem; }
+
+    /* ---------- 步進器 ---------- */
+    .steps { list-style: none; padding: 0; margin: .65rem 0; display: grid; gap: .45rem; }
+    .steps > li {
+      border: 1px solid #c9d8d4; border-radius: .55rem; padding: .5rem .75rem; background: #fcfefd;
+    }
+    .st-name { font-weight: 700; }
+    .st-body p { margin: .3rem 0 .2rem; }
+    .js .steps > li { color: #6d817e; }
+    .js .steps > li.lit { color: #182b2a; border-color: #0e6260; background: #e6f2f0; }
+    .js .steps > li.cur { background: #fce1a1; border-color: #a35c16; border-width: 2px; }
+    .js .steps > li:not(.cur) .st-body { display: none; }
+    .st-status { font-weight: 650; }
+    .no-js-only { display: block; }
+    .js .no-js-only { display: none; }
+    .js-only { display: none; }
+    .js .js-only { display: block; }
+    .js .btn-row.js-only { display: flex; }
+
+    /* ---------- s2 分支圖 ---------- */
+    svg.diagram {
+      display: block; width: 100%; height: auto; margin: .65rem 0; background: #fcfefd;
+      border: 1px solid #d7e1dd; border-radius: .75rem;
+    }
+    svg.diagram text { fill: #182b2a; font-family: system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif; }
+
+    /* ---------- s6 時間軸 ---------- */
+    .timeline { margin: .6rem 0; }
+    .timeline input[type="range"] { width: 100%; accent-color: #0e6260; margin: 0; }
+    .tl-ends { display: flex; justify-content: space-between; font-size: .92em; color: #35504d; }
+    .slot-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin: .5rem 0; }
+    .slot-row span {
+      text-align: center; font-size: .82em; padding: .3rem 0; border-radius: .35rem;
+      background: #eef3f1; border: 1px solid #c9d8d4; white-space: nowrap; overflow: hidden;
+    }
+    .slot-row span.acc { background: #dff3e4; border-color: #2f7d47; }
+    .slot-row span.now { background: #fce1a1; border-color: #a35c16; font-weight: 700; }
+    .code-big { font-family: ui-monospace, Consolas, monospace; font-size: 1.7rem; letter-spacing: .18em; font-weight: 700; }
+    .readout p { margin: .25rem 0; }
+
+    /* ---------- s7 蓋著的兩欄 ---------- */
+    .cover-only { display: none; color: #6d817e; font-style: italic; }
+    .js tr:not(.revealed) .cover-only { display: inline; }
+    .js tr:not(.revealed) .cell-ans { display: none; }
+    #s7-table td:first-child button { margin-top: .35rem; display: flex; }
+
+    .file-cards .sub-card h3 { margin-top: 0; font-size: 1.02rem; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">和 AI 一起寫程式｜W13 背景知識</p>
+      <h1>你的修改怎麼走到全班用的那一版：互動概念頁</h1>
+      <ul class="choices" aria-label="相關頁面">
+        <li><a href="student.html">回到 W13 學生頁</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav aria-label="概念頁目錄">
+      <ol class="jump">
+        <li><a href="#s0">0 一個修改的旅程</a></li>
+        <li><a href="#s1">1 兩個 repo，哪件事在哪裡做</a></li>
+        <li><a href="#s2">2 分支：為什麼不直接改 main</a></li>
+        <li><a href="#s3">3 一個 Pull Request 的一生</a></li>
+        <li><a href="#s4">4 自動檢查在做什麼</a></li>
+        <li><a href="#s5">5 點名網頁裡面</a></li>
+        <li><a href="#s6">6 簽到碼是怎麼來的</a></li>
+        <li><a href="#s7">7 你的第一版，和老師那一份</a></li>
+        <li><a href="#s8">8 名詞表與想一想</a></li>
+      </ol>
+    </nav>
+
+    <!-- ==================== s0 ==================== -->
+    <section id="s0" class="panel" aria-labelledby="s0-title">
+      <h2 id="s0-title"><span class="sec-num">0</span>一個修改的旅程</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>今天的每一步，都是這張圖上的一站。</p>
+      <p>你改的一行程式，要走過這十站，才會出現在全班掃的那個網頁裡。點任一站，下面會說明那一站。</p>
+
+      <ol class="route-map" aria-label="一個修改從老師的 repo 走到下週全班點名的十站">
+        <li><button type="button" class="who-teacher" data-station="0" aria-pressed="false">老師的 repo</button></li>
+        <li><button type="button" class="who-you" data-station="1" aria-pressed="false">你的 Fork</button></li>
+        <li><button type="button" class="who-you" data-station="2" aria-pressed="false">分支</button></li>
+        <li><button type="button" class="who-you" data-station="3" aria-pressed="false">存檔</button></li>
+        <li><button type="button" data-station="4" aria-pressed="false">Pull Request</button></li>
+        <li><button type="button" data-station="5" aria-pressed="false">自動檢查</button></li>
+        <li><button type="button" class="who-teacher" data-station="6" aria-pressed="false">老師看過</button></li>
+        <li><button type="button" class="who-teacher" data-station="7" aria-pressed="false">合併</button></li>
+        <li><button type="button" class="who-teacher" data-station="8" aria-pressed="false">搬進正式版</button></li>
+        <li><button type="button" data-station="9" aria-pressed="false">下週全班點名</button></li>
+      </ol>
+
+      <div id="s0-panel" class="sub-card js-only" aria-live="polite">
+        <h3 id="s0-name">還沒選站</h3>
+        <p><strong>這一站發生什麼事：</strong><span id="s0-what">點上面任一站，這裡會顯示那一站的說明。</span></p>
+        <p><strong>在哪裡發生、誰做：</strong><span id="s0-who">—</span></p>
+        <p><strong>學生頁哪一步：</strong><span id="s0-step">—</span></p>
+      </div>
+
+      <details class="fold-card">
+        <summary>十站一次看完（不點圖也讀得到）</summary>
+        <div class="fold-body table-wrap">
+          <table id="s0-table">
+            <thead><tr><th>站</th><th>這一站發生什麼事</th><th>在哪裡發生、誰做</th><th>學生頁哪一步</th></tr></thead>
+            <tbody>
+              <tr><th>老師的 repo</th><td>點名網頁的原始碼放在這裡，誰都看得到。</td><td>GitHub，老師的</td><td>2-1</td></tr>
+              <tr><th>你的 Fork</th><td>複製一份到你的帳號底下，你在裡面怎麼改都不會動到老師的。</td><td>GitHub，你的</td><td>2-1</td></tr>
+              <tr><th>分支</th><td>在你的 Fork 裡另外開一條線，一條線只做一件事。</td><td>你的 Fork</td><td>4-1</td></tr>
+              <tr><th>存檔</th><td>先存「測試」那一筆，再存「改程式」那一筆。</td><td>你的 Fork 的那個分支</td><td>4-1、4-2</td></tr>
+              <tr><th>Pull Request</th><td>請老師把這條分支上的修改收進去。</td><td>從你的 Fork 送到老師的 repo</td><td>4-3</td></tr>
+              <tr><th>自動檢查</th><td>GitHub 開一台乾淨的電腦，把全部測試跑一遍。</td><td>GitHub 自己做</td><td>4-1、4-3</td></tr>
+              <tr><th>老師看過</th><td>逐行看你改了什麼，可能留言請你再改。</td><td>老師</td><td>課後</td></tr>
+              <tr><th>合併</th><td>老師按下去，你的修改進到老師的 repo。</td><td>老師</td><td>課後</td></tr>
+              <tr><th>搬進正式版</th><td>老師在測試用的成績簿走一輪，沒問題才放上全班在用的那一版。</td><td>老師</td><td>課後</td></tr>
+              <tr><th>下週全班點名</th><td>同學掃到的，就是有你那個修改的版本。</td><td>全班</td><td>下週一</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <p class="note-box">合併了不等於上線。正式版碰得到全班的成績簿，所以多一道：老師自己再走一次。</p>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p2-1">2-1</a>
+      </div>
+    </section>
+
+    <!-- ==================== s1 ==================== -->
+    <section id="s1" class="panel" aria-labelledby="s1-title">
+      <h2 id="s1-title"><span class="sec-num">1</span>兩個 repo，哪件事在哪裡做</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>今天最常見的卡關是做錯地方。</p>
+      <p>下面六件事，各是在哪一個 repo 做？每一題按一顆鈕，答了才看得到解說。</p>
+
+      <div id="s1-quiz" class="cards-grid">
+        <div class="sub-card quiz-item" data-q="1" data-answer="teacher">
+          <p class="quiz-q">1. 開 Issue</p>
+          <div class="btn-row"><button type="button" data-choice="teacher" aria-pressed="false">老師的 repo</button><button type="button" data-choice="fork" aria-pressed="false">你的 Fork</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p><strong>答案：老師的 repo。</strong>Issue 是給老師和全班看的。你的 Fork 預設連 Issues 分頁都沒有。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="2" data-answer="fork">
+          <p class="quiz-q">2. 開分支</p>
+          <div class="btn-row"><button type="button" data-choice="teacher" aria-pressed="false">老師的 repo</button><button type="button" data-choice="fork" aria-pressed="false">你的 Fork</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p><strong>答案：你的 Fork。</strong>你在老師的 repo 沒有寫入的權限。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="3" data-answer="fork">
+          <p class="quiz-q">3. 改程式、存檔</p>
+          <div class="btn-row"><button type="button" data-choice="teacher" aria-pressed="false">老師的 repo</button><button type="button" data-choice="fork" aria-pressed="false">你的 Fork</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p><strong>答案：你的 Fork。</strong>同上。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="4" data-answer="teacher">
+          <p class="quiz-q">4. Pull Request 最後出現在哪裡</p>
+          <div class="btn-row"><button type="button" data-choice="teacher" aria-pressed="false">老師的 repo</button><button type="button" data-choice="fork" aria-pressed="false">你的 Fork</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p><strong>答案：老師的 repo。</strong>它是從你的 Fork 送出去的，但是掛在老師的 repo 底下，老師和同學才看得到。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="5" data-answer="teacher">
+          <p class="quiz-q">5. 看同學的 Pull Request</p>
+          <div class="btn-row"><button type="button" data-choice="teacher" aria-pressed="false">老師的 repo</button><button type="button" data-choice="fork" aria-pressed="false">你的 Fork</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p><strong>答案：老師的 repo。</strong>全班的都在老師 repo 的 <code>Pull requests</code> 分頁。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="6" data-answer="fork">
+          <p class="quiz-q">6. <code>git remote -v</code> 印出來的網址，應該是哪一個的</p>
+          <div class="btn-row"><button type="button" data-choice="teacher" aria-pressed="false">老師的 repo</button><button type="button" data-choice="fork" aria-pressed="false">你的 Fork</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p><strong>答案：你的 Fork。</strong>網址裡要看得到你的帳號。看到的是老師的帳號，代表你抓到老師那一份了，改完會推不上去。</p></div>
+        </div>
+      </div>
+
+      <p class="verify">看網址列最快：<code>cwstedctw</code> 是老師的，你的帳號是你的 Fork。</p>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p2-1">2-1</a>
+        <a href="student.html#p3-1">3-1</a>
+      </div>
+    </section>
+
+    <!-- ==================== s2 ==================== -->
+    <section id="s2" class="panel" aria-labelledby="s2-title">
+      <h2 id="s2-title"><span class="sec-num">2</span>分支：為什麼不直接改 <code>main</code></h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>分支是今天第一次用到的東西。</p>
+      <p>下面這條橫線是 <code>main</code>。從最後一個點岔出去的那條線，就是一條分支，上面兩筆存檔。</p>
+
+      <svg class="diagram" viewBox="0 0 600 220" role="img" aria-label="分支圖：main 是一條橫線，上面三個點；從最後一個點往上岔出 show-write-hint 這條分支，上面兩個點，分別是測試、改程式">
+        <line x1="40" y1="160" x2="560" y2="160" stroke="#0e6260" stroke-width="5" stroke-linecap="round"/>
+        <text x="40" y="200" font-size="20" font-weight="700">main</text>
+        <circle cx="120" cy="160" r="14" fill="#fff" stroke="#0e6260" stroke-width="4"/>
+        <circle cx="220" cy="160" r="14" fill="#fff" stroke="#0e6260" stroke-width="4"/>
+        <circle cx="320" cy="160" r="14" fill="#fff" stroke="#0e6260" stroke-width="4"/>
+        <path d="M 320 160 C 340 90, 360 70, 410 70 L 540 70" fill="none" stroke="#a35c16" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="420" cy="70" r="14" fill="#fce1a1" stroke="#a35c16" stroke-width="4"/>
+        <circle cx="510" cy="70" r="14" fill="#fce1a1" stroke="#a35c16" stroke-width="4"/>
+        <text x="420" y="40" font-size="19" text-anchor="middle" font-weight="700">測試</text>
+        <text x="510" y="40" font-size="19" text-anchor="middle" font-weight="700">改程式</text>
+        <text x="470" y="112" font-size="18" text-anchor="middle" fill="#7a4310">show-write-hint</text>
+      </svg>
+
+      <p>兩種做法，按一顆鈕看後果：</p>
+      <div class="btn-row js-only" role="group" aria-label="兩種做法">
+        <button type="button" data-s2="main" aria-pressed="false">直接改在 <code>main</code></button>
+        <button type="button" data-s2="branch" aria-pressed="false">開一條分支</button>
+      </div>
+      <div class="sub-card reveal" data-s2-out="main" aria-live="polite">
+        <p class="no-js-only"><strong>直接改在 <code>main</code>：</strong></p>
+        <p>這一次看起來沒差。但是你想送第二個修改的時候，兩件事會混在同一條線上，老師只能全部收，或全部不收。</p>
+      </div>
+      <div class="sub-card reveal" data-s2-out="branch" aria-live="polite">
+        <p class="no-js-only"><strong>開一條分支：</strong></p>
+        <p>一條分支只做一件事，一個 Pull Request 只講一件事。老師看得懂，也收得下來。想做第二件事，回 <code>main</code> 再開一條。</p>
+      </div>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p4-1">4-1</a>
+      </div>
+    </section>
+
+    <!-- ==================== s3 ==================== -->
+    <section id="s3" class="panel" aria-labelledby="s3-title">
+      <h2 id="s3-title"><span class="sec-num">3</span>一個 Pull Request 的一生</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>送出去不是結束。</p>
+      <p>按「下一步」，一站一站往下走。</p>
+
+      <div class="stepper" id="s3-stepper" data-idx="-1">
+        <div class="btn-row js-only">
+          <button type="button" class="st-prev">上一步</button>
+          <button type="button" class="st-next primary">下一步</button>
+          <button type="button" class="st-reset">從頭再來</button>
+        </div>
+        <p class="st-status js-only" aria-live="polite">還沒開始：按「下一步」走到第一站。</p>
+        <ol class="steps">
+          <li><span class="st-name">送出</span><div class="st-body"><p>你寫好標題和說明，按 <code>Create pull request</code>。</p></div></li>
+          <li><span class="st-name">檢查中</span><div class="st-body"><p>GitHub 開始跑測試，通常一兩分鐘內有結果。</p></div></li>
+          <li><span class="st-name">檢查結果</span><div class="st-body"><p>全部通過，框是綠的，寫 <code>All checks have passed</code>。有沒過的，框是紅的。</p></div></li>
+          <li><span class="st-name">有人看</span><div class="st-body"><p>老師或同學打開 <code>Files changed</code>，看你改了哪幾行，在底下留言。</p></div></li>
+          <li><span class="st-name">再改</span><div class="st-body"><p>要改的話，不用重開一個。改好推到同一條分支，這個 Pull Request 會自己更新，檢查也會重跑。</p></div></li>
+          <li><span class="st-name">結局</span><div class="st-body"><p>三種。被合併；老師請你再改；或老師說明原因後關掉。沒被合併不代表做得不好。</p></div></li>
+        </ol>
+      </div>
+
+      <div class="verify">
+        <p><strong>真的例子</strong></p>
+        <p>第一個從外面送來的 Pull Request（#2，11/23，助教試做）：改 2 個檔、加 7 行；送出後 5 秒自動檢查開始跑；53 條全過；老師沒有合併。11/24 老師把點名網頁改成掃完幾秒就寫進成績簿，它加的那句「結束點名後才會寫入成績簿」就不對了，GitHub 也顯示它跟老師的 <code>main</code> 有衝突，老師留言說明後把它關掉了。</p>
+        <p><a href="https://github.com/cwstedctw/class-rollcall/pull/2">打開這個 Pull Request</a></p>
+      </div>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p4-3">4-3</a>
+      </div>
+    </section>
+
+    <!-- ==================== s4 ==================== -->
+    <section id="s4" class="panel" aria-labelledby="s4-title">
+      <h2 id="s4-title"><span class="sec-num">4</span>自動檢查在做什麼</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>「在我的電腦上會過」不算數，要在一台乾淨的電腦上也過。</p>
+      <p>你一送出 Pull Request，GitHub 就照下面四格做一遍。按「下一步」看它走到哪裡。</p>
+
+      <div class="stepper" id="s4-stepper" data-idx="-1">
+        <div class="btn-row js-only">
+          <button type="button" class="st-prev">上一步</button>
+          <button type="button" class="st-next primary">下一步</button>
+          <button type="button" class="st-reset">從頭再來</button>
+        </div>
+        <p class="st-status js-only" aria-live="polite">還沒開始：按「下一步」走到第一站。</p>
+        <ol class="steps">
+          <li><span class="st-name">GitHub 開一台全新的電腦</span></li>
+          <li><span class="st-name">抓下你的修改</span></li>
+          <li><span class="st-name">裝好 Node.js 22</span></li>
+          <li><span class="st-name">跑全部的測試，把結果寫回 Pull Request</span></li>
+        </ol>
+      </div>
+
+      <ul>
+        <li>設定檔是 <code>.github/workflows/test.yml</code>，19 行。</li>
+        <li>有人送 Pull Request、或老師的 <code>main</code> 有新存檔時會跑。</li>
+        <li>跑的是 <code>node --test "apps-script/dev/*.test.mjs"</code>，用 Node.js 22。</li>
+      </ul>
+
+      <details class="fold-card">
+        <summary>檢查沒有跑</summary>
+        <div class="fold-body"><p>你的分支跟老師的 <code>main</code> 有衝突的時候不會跑；或是 GitHub 要老師先按核准。</p></div>
+      </details>
+      <details class="fold-card">
+        <summary>檢查是紅的</summary>
+        <div class="fold-body"><p>點進去看是哪一條、錯誤訊息是什麼，整段貼給 AI。</p></div>
+      </details>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p4-1">4-1</a>
+        <a href="student.html#p4-2">4-2</a>
+      </div>
+    </section>
+
+    <!-- ==================== s5 ==================== -->
+    <section id="s5" class="panel" aria-labelledby="s5-title">
+      <h2 id="s5-title"><span class="sec-num">5</span>點名網頁裡面：一次簽到走過哪些地方</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>要改它，先知道哪個檔管什麼。</p>
+
+      <h3>五個主要的檔</h3>
+      <div class="cards-grid file-cards">
+        <div class="sub-card"><h3><code>Logic.gs</code>（規則，283 行）</h3><p>規則：碼怎麼算、誰算遲到、成績簿那一欄該不該寫</p></div>
+        <div class="sub-card"><h3><code>Code.gs</code>（流程，1205 行）</h3><p>流程：開場、簽到、收場次、讀寫試算表</p></div>
+        <div class="sub-card"><h3><code>Teacher.html</code>（老師頁）</h3><p>老師看到的畫面</p></div>
+        <div class="sub-card"><h3><code>Student.html</code>（學生頁）</h3><p>學生看到的畫面</p></div>
+        <div class="sub-card"><h3><code>dev/</code></h3><p>假的 Google 和測試，讓它在你的電腦上跑得起來</p></div>
+      </div>
+
+      <h3>按下簽到之後</h3>
+      <p>按「下一步」，跟著一次簽到走一遍。每一站寫發生什麼事，和是哪個檔在做。</p>
+      <div class="stepper" id="s5-stepper" data-idx="-1">
+        <div class="btn-row js-only">
+          <button type="button" class="st-prev">上一步</button>
+          <button type="button" class="st-next primary">下一步</button>
+          <button type="button" class="st-reset">從頭再來</button>
+        </div>
+        <p class="st-status js-only" aria-live="polite">還沒開始：按「下一步」走到第一站。</p>
+        <ol class="steps">
+          <li><span class="st-name">掃 QR</span><div class="st-body"><p>你掃 QR，網址裡帶著這一場的編號和當下的碼。</p><p>哪個檔：<code>Teacher.html</code> 畫的 QR</p></div></li>
+          <li><span class="st-name">確認帳號</span><div class="st-body"><p>Google 先確認你登入的是哪個帳號。</p><p>哪個檔：Google</p></div></li>
+          <li><span class="st-name">取出學號</span><div class="st-body"><p>從你的學校信箱取出學號。不是學校帳號，到這裡就停。</p><p>哪個檔：<code>Logic.gs</code></p></div></li>
+          <li><span class="st-name">這一場還開著嗎</span><div class="st-body"><p>這一場還開著嗎？時間到了、老師按了結束，或過了當天半夜，到這裡就停。</p><p>哪個檔：<code>Logic.gs</code></p></div></li>
+          <li><span class="st-name">碼對不對</span><div class="st-body"><p>碼對不對？目前這一組和前兩組都收。</p><p>哪個檔：<code>Logic.gs</code></p></div></li>
+          <li><span class="st-name">簽過了嗎、在不在名冊上</span><div class="st-body"><p>你簽過了嗎？簽過就告訴你第一次是幾點。在不在名冊上？</p><p>哪個檔：<code>Code.gs</code></p></div></li>
+          <li><span class="st-name">加一列</span><div class="st-body"><p>在「點名紀錄」的「簽到」分頁加一列。這一步不寫成績簿。</p><p>哪個檔：<code>Code.gs</code></p></div></li>
+          <li><span class="st-name">簽到成功</span><div class="st-body"><p>學生頁顯示簽到成功。</p><p>哪個檔：<code>Student.html</code></p></div></li>
+        </ol>
+      </div>
+
+      <div class="note-box" id="s5-close">
+        <p><strong>成績簿什麼時候寫</strong></p>
+        <p>成績簿是老師頁請伺服器寫的：老師頁大約每 2 秒問一次伺服器（連續 2 分鐘簽到人數沒變、老師也沒按按鈕，就放慢成 10 秒一次），看到有簽到還沒寫進去，就請伺服器在背景寫。</p>
+        <p><strong>成績簿有今天這一欄：即時寫入</strong></p>
+        <ul>
+          <li>進行中，有簽到的人寫 1，通常掃完幾秒就看得到；老師在網頁按取消的人寫 0；沒簽到的人不動，空白就留空白，不補 0</li>
+          <li>那一欄開場前已經有資料也照樣寫，只動有簽到的人和老師改過的人；0、1、空白以外的內容（例如「請假」）不覆蓋，投影頁告訴老師這一欄有幾格已經是別的內容、沒有覆蓋；收場次之後，點開「之前的點名」裡那一場看得到是哪幾列</li>
+          <li>老師頁要開在這一場才會寫（切去看名單也算）；關著的時候簽到照樣記在點名紀錄，等老師回到這一場、或這一場收進「之前的點名」時補上</li>
+        </ul>
+        <p><strong>另一種情況</strong></p>
+        <ul>
+          <li>開場時找不到今天那一欄→這一場不即時寫，簽到留在點名紀錄；收場次時會再找一次，找得到就補寫</li>
+        </ul>
+        <p>寫之前先備份，寫完再讀回來比對</p>
+      </div>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p2-2">2-2</a>
+        <a href="student.html#p2-3">2-3</a>
+      </div>
+    </section>
+
+    <!-- ==================== s6 ==================== -->
+    <section id="s6" class="panel" aria-labelledby="s6-title">
+      <h2 id="s6-title"><span class="sec-num">6</span>簽到碼是怎麼來的</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>這是它跟你的第一版差最多的地方。</p>
+
+      <ul id="s6-facts">
+        <li>簽到碼 6 個字；用的字只有 31 個：<code>ABCDEFGHJKMNPQRSTUVWXYZ23456789</code>，沒有 I、L、O、0、1。</li>
+        <li>預設每 20 秒換一組碼，老師可以調；開場時選開放幾分鐘（或不限，開到當天半夜），老師也可以按「結束點名」。</li>
+        <li>目前這一組和前兩組碼都收，所以一組碼從出現算起大約 60 秒內有效（預設 20 秒換一次的時候）。</li>
+        <li>碼不是存起來的亂數：是拿這一場的密鑰和「現在是第幾個 20 秒」算出來的（HMAC-SHA256），同一格時間算幾次都一樣。</li>
+      </ul>
+
+      <h3>拖拖看：時間軸</h3>
+      <p>每 20 秒一格，從第 0 格起。拖動下面的時間軸，或按兩顆鈕，看現在是第幾格、螢幕上是哪一組碼、還收哪幾格的碼。</p>
+      <noscript><p class="note-box">這一段的時間軸要開 JavaScript 才會動。上面四個事實就是它在演的事。</p></noscript>
+      <div class="sub-card timeline" id="s6-timeline">
+        <label for="s6-range"><strong>時間</strong>（拖動或用方向鍵）</label>
+        <input type="range" id="s6-range" min="0" max="120" step="1" value="0" aria-describedby="s6-note">
+        <div class="tl-ends" aria-hidden="true"><span>0</span><span>120 秒</span></div>
+        <div class="btn-row">
+          <button type="button" id="s6-prev">往前 5 秒</button>
+          <button type="button" id="s6-next">往後 5 秒</button>
+        </div>
+        <p class="slot-legend">下面一排是格子：黃色是現在這一格，綠色是還收的前幾格。</p>
+        <div class="slot-row dyn" id="s6-slots" aria-hidden="true"></div>
+        <div class="readout dyn" aria-live="polite">
+          <p>現在是：<strong id="s6-sec" data-sec="0">0 秒</strong></p>
+          <p>現在是第幾格：<strong id="s6-slot" data-slot="0">第 0 格</strong></p>
+          <p>現在螢幕上的碼：<span class="code-big" id="s6-code">—</span></p>
+          <p>還收哪幾格的碼：<span id="s6-accept" data-slots="0">第 0 格</span></p>
+        </div>
+        <p id="s6-note" class="note-box">這裡的碼是示意，算法跟真的不一樣。</p>
+      </div>
+
+      <h3>先猜再揭曉</h3>
+      <div class="sub-card quiz-item" id="s6-guess" data-answer="ok">
+        <p class="quiz-q">一組碼出現在螢幕上之後，大約多久就不能用了？</p>
+        <div class="btn-row"><button type="button" data-choice="late" aria-pressed="false">20 秒</button><button type="button" data-choice="ok" aria-pressed="false">60 秒</button><button type="button" data-choice="depends" aria-pressed="false">5 分鐘</button></div>
+        <div class="reveal" aria-live="polite"><p class="verdict"></p><p>大約 60 秒。每 20 秒換一組，但目前這一組和前兩組都收，手慢一點的人才來得及。</p></div>
+      </div>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p2-3">2-3</a>
+        <a href="student.html#p3-1">3-1</a>
+      </div>
+    </section>
+
+    <!-- ==================== s7 ==================== -->
+    <section id="s7" class="panel" aria-labelledby="s7-title">
+      <h2 id="s7-title"><span class="sec-num">7</span>你的第一版，和老師那一份</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>你做過一次，才看得出差在哪裡。</p>
+      <p>左邊是 AI 照七條規則做出來的第一版（老師試做的那一份，179 行）。你的可能不一樣。</p>
+      <p class="js-only">右邊兩欄先蓋著。每一列先自己猜，再按「揭曉」。</p>
+
+      <div class="table-wrap">
+        <table id="s7-table">
+          <thead><tr><th>問題</th><th>AI 做的第一版</th><th>老師那一份</th></tr></thead>
+          <tbody>
+            <tr><td><span class="q-text">資料放在哪裡</span><button type="button" class="js-only" data-s7-reveal aria-pressed="false">揭曉</button></td><td><span class="cover-only">先猜</span><span class="cell-ans">那一台瀏覽器裡</span></td><td><span class="cover-only">先猜</span><span class="cell-ans">Google 試算表</span></td></tr>
+            <tr><td><span class="q-text">同學用自己的手機簽得到嗎</span><button type="button" class="js-only" data-s7-reveal aria-pressed="false">揭曉</button></td><td><span class="cover-only">先猜</span><span class="cell-ans">簽不到，資料到不了老師那一台</span></td><td><span class="cover-only">先猜</span><span class="cell-ans">可以</span></td></tr>
+            <tr><td><span class="q-text">學號是誰填的</span><button type="button" class="js-only" data-s7-reveal aria-pressed="false">揭曉</button></td><td><span class="cover-only">先猜</span><span class="cell-ans">自己打</span></td><td><span class="cover-only">先猜</span><span class="cell-ans">從學校帳號來</span></td></tr>
+            <tr><td><span class="q-text">同一個人簽第二次</span><button type="button" class="js-only" data-s7-reveal aria-pressed="false">揭曉</button></td><td><span class="cover-only">先猜</span><span class="cell-ans">告訴他簽過了</span></td><td><span class="cover-only">先猜</span><span class="cell-ans">告訴他簽過了，還顯示第一次的時間</span></td></tr>
+            <tr><td><span class="q-text">成績什麼時候寫</span><button type="button" class="js-only" data-s7-reveal aria-pressed="false">揭曉</button></td><td><span class="cover-only">先猜</span><span class="cell-ans">沒有成績簿</span></td><td><span class="cover-only">先猜</span><span class="cell-ans">成績簿有今天那一欄、老師頁開著，掃完幾秒就寫；寫之前先備份</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="verify">第一版 40 秒就做得出來。剩下的這些，才是把東西交給別人用的時候要花力氣的地方。</p>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#p1-3">1-3</a>
+        <a href="student.html#p2-3">2-3</a>
+      </div>
+    </section>
+
+    <!-- ==================== s8 ==================== -->
+    <section id="s8" class="panel" aria-labelledby="s8-title">
+      <h2 id="s8-title"><span class="sec-num">8</span>名詞表與想一想</h2>
+      <p class="why-box"><strong>為什麼要看這一節：</strong>今天的新詞收在一起，再用六題確認你真的懂了。</p>
+
+      <h3>名詞表</h3>
+      <div class="table-wrap">
+        <table id="s8-terms">
+          <thead><tr><th>詞</th><th>一句話</th></tr></thead>
+          <tbody>
+            <tr><td>Fork</td><td>把別人的 repo 複製一份到你的帳號底下</td></tr>
+            <tr><td>分支（branch）</td><td>同一個 repo 裡另外開的一條線，改壞了不影響原本的</td></tr>
+            <tr><td>Issue</td><td>一張公開的便條：這裡有個問題，或我打算改這個</td></tr>
+            <tr><td>Pull Request（PR）</td><td>請原本的主人把你的修改收進去</td></tr>
+            <tr><td>檢查（checks）</td><td>每次有人送 Pull Request，GitHub 自動把測試跑一遍</td></tr>
+            <tr><td>合併（merge）</td><td>主人按下去，你的修改就進到原本的 repo</td></tr>
+            <tr><td>commit</td><td>存檔一筆，附一句話說這次改了什麼</td></tr>
+            <tr><td><code>main</code></td><td>repo 裡的主線</td></tr>
+            <tr><td>衝突</td><td>兩個人改了同一個地方，GitHub 不知道要留誰的</td></tr>
+            <tr><td>自動檢查的設定檔</td><td>告訴 GitHub 什麼時候、怎麼跑測試的那個檔</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>想一想</h3>
+      <p>每一題先選一個，再看答案。</p>
+      <div id="s8-quiz" class="cards-grid">
+        <div class="sub-card quiz-item" data-q="1" data-answer="a">
+          <p class="quiz-q">1. 你在自己的 Fork 把檔案全部刪光，老師的 repo 會怎樣？</p>
+          <div class="btn-row"><button type="button" data-choice="a" aria-pressed="false">不會怎樣</button><button type="button" data-choice="b" aria-pressed="false">也會不見</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p>不會怎樣。Fork 是你自己的那一份。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="2" data-answer="b">
+          <p class="quiz-q">2. Pull Request 送出後才發現還要改，要重開一個嗎？</p>
+          <div class="btn-row"><button type="button" data-choice="a" aria-pressed="false">要</button><button type="button" data-choice="b" aria-pressed="false">不用</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p>不用。推到同一條分支，它會自己更新。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="3" data-answer="b">
+          <p class="quiz-q">3. 檢查全綠，老師就一定會收嗎？</p>
+          <div class="btn-row"><button type="button" data-choice="a" aria-pressed="false">一定</button><button type="button" data-choice="b" aria-pressed="false">不一定</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p>不一定。測試只檢查它寫到的那些事；改得有沒有用、會不會跟別人的修改撞在一起，要人來看。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="4" data-answer="b">
+          <p class="quiz-q">4. 新加的測試一寫完就是綠的，是好事嗎？</p>
+          <div class="btn-row"><button type="button" data-choice="a" aria-pressed="false">是</button><button type="button" data-choice="b" aria-pressed="false">不是</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p>不是。功能還沒做就綠，代表它沒有在檢查你要改的東西。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="5" data-answer="b">
+          <p class="quiz-q">5. 兩位同學改了同一行，會怎樣？</p>
+          <div class="btn-row"><button type="button" data-choice="a" aria-pressed="false">兩個都收得進去</button><button type="button" data-choice="b" aria-pressed="false">後收的那個會衝突</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p>後收的那個會衝突，要先把老師最新的版本接進來再改一次。</p></div>
+        </div>
+        <div class="sub-card quiz-item" data-q="6" data-answer="b">
+          <p class="quiz-q">6. 你的 Pull Request 被合併了，下週點名就會用到嗎？</p>
+          <div class="btn-row"><button type="button" data-choice="a" aria-pressed="false">會</button><button type="button" data-choice="b" aria-pressed="false">還要再一步</button></div>
+          <div class="reveal" aria-live="polite"><p class="verdict"></p><p>還要再一步。老師會在測試用的成績簿走一輪，才放上正式版。</p></div>
+        </div>
+      </div>
+
+      <div class="back-links">
+        <span>回到學生頁：</span>
+        <a href="student.html#terms">名詞小抄</a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p><strong>出處</strong></p>
+      <ul>
+        <li>公開 repo：<a href="https://github.com/cwstedctw/class-rollcall">https://github.com/cwstedctw/class-rollcall</a></li>
+        <li>Pull Request #2：<a href="https://github.com/cwstedctw/class-rollcall/pull/2">https://github.com/cwstedctw/class-rollcall/pull/2</a></li>
+      </ul>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        /* ---------- 共用：答了才顯示（s1、s6 先猜再揭曉、s8） ---------- */
+        document.querySelectorAll(".quiz-item").forEach(function (item) {
+          var answer = item.getAttribute("data-answer");
+          var reveal = item.querySelector(".reveal");
+          var verdict = reveal.querySelector(".verdict");
+          var btns = item.querySelectorAll("button[data-choice]");
+          btns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              btns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+              var choice = btn.getAttribute("data-choice");
+              var label = btn.textContent.trim();
+              if (!answer) {
+                verdict.textContent = "你選的是「" + label + "」。";
+              } else if (choice === answer) {
+                verdict.textContent = "答對了。";
+              } else {
+                verdict.textContent = "你選的是「" + label + "」，再看一次下面的說明。";
+              }
+              item.setAttribute("data-picked", choice);
+              reveal.classList.add("open");
+            });
+          });
+        });
+
+        /* ---------- s0 路線圖 ---------- */
+        var s0Rows = document.querySelectorAll("#s0-table tbody tr");
+        var s0Btns = document.querySelectorAll("#s0 button[data-station]");
+        s0Btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var i = Number(btn.getAttribute("data-station"));
+            var cells = s0Rows[i].children;
+            s0Btns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            document.getElementById("s0-name").textContent = "目前選擇：" + cells[0].textContent;
+            document.getElementById("s0-what").textContent = cells[1].textContent;
+            document.getElementById("s0-who").textContent = cells[2].textContent;
+            document.getElementById("s0-step").textContent = cells[3].textContent;
+            document.getElementById("s0-panel").setAttribute("data-station", String(i));
+          });
+        });
+
+        /* ---------- s2 兩種做法 ---------- */
+        var s2Btns = document.querySelectorAll("#s2 button[data-s2]");
+        s2Btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var key = btn.getAttribute("data-s2");
+            s2Btns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            document.querySelectorAll("#s2 [data-s2-out]").forEach(function (box) {
+              box.classList.toggle("open", box.getAttribute("data-s2-out") === key);
+            });
+          });
+        });
+
+        /* ---------- 步進器（s3、s4、s5）：一開始停在第一站之前 ---------- */
+        document.querySelectorAll(".stepper").forEach(function (root) {
+          var items = Array.prototype.slice.call(root.querySelectorAll(".steps > li"));
+          var status = root.querySelector(".st-status");
+          var prev = root.querySelector(".st-prev");
+          var next = root.querySelector(".st-next");
+          var reset = root.querySelector(".st-reset");
+          var idx = -1;
+          function render() {
+            items.forEach(function (li, i) {
+              li.classList.toggle("lit", i <= idx);
+              li.classList.toggle("cur", i === idx);
+              if (i === idx) { li.setAttribute("aria-current", "step"); } else { li.removeAttribute("aria-current"); }
+            });
+            root.setAttribute("data-idx", String(idx));
+            if (idx < 0) {
+              status.textContent = "還沒開始：按「下一步」走到第一站。";
+            } else if (idx === items.length - 1) {
+              status.textContent = "最後一站：" + items[idx].querySelector(".st-name").textContent + "。按「從頭再來」可以再走一次。";
+            } else {
+              status.textContent = "目前這一站：" + items[idx].querySelector(".st-name").textContent;
+            }
+            prev.disabled = idx < 0;
+            next.disabled = idx >= items.length - 1;
+          }
+          prev.addEventListener("click", function () { if (idx > -1) { idx -= 1; render(); } });
+          next.addEventListener("click", function () { if (idx < items.length - 1) { idx += 1; render(); } });
+          reset.addEventListener("click", function () { idx = -1; render(); next.focus(); });
+          render();
+        });
+
+        /* ---------- s6 時間軸 ---------- */
+        var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+        var SLOT_SECONDS = 20;
+        var GRACE = 2;
+        // 示意用：拿格數算一組 6 個字，同一格每次都一樣。不是真的 HMAC。
+        function demoCode(slot) {
+          var x = (Math.imul(slot + 1, 2654435761) ^ 0x5bd1e995) >>> 0;
+          var out = "";
+          for (var i = 0; i < 6; i++) {
+            x = (Math.imul(x ^ (x >>> 15), 2246822519) + 374761393 + i * 668265263) >>> 0;
+            x = (x ^ (x >>> 13)) >>> 0;
+            out += ALPHABET.charAt(x % ALPHABET.length);
+          }
+          return out;
+        }
+        var range = document.getElementById("s6-range");
+        var slotsEl = document.getElementById("s6-slots");
+        var maxSlot = Math.floor(Number(range.max) / SLOT_SECONDS);
+        for (var k = 0; k <= maxSlot; k++) {
+          var cell = document.createElement("span");
+          cell.textContent = String(k);
+          cell.setAttribute("data-cell", String(k));
+          slotsEl.appendChild(cell);
+        }
+        function renderS6() {
+          var t = Number(range.value);
+          var slot = Math.floor(t / SLOT_SECONDS);
+          var acc = [];
+          for (var j = Math.max(0, slot - GRACE); j <= slot; j++) { acc.push(j); }
+          var secEl = document.getElementById("s6-sec");
+          secEl.textContent = t + " 秒";
+          secEl.setAttribute("data-sec", String(t));
+          var slotEl = document.getElementById("s6-slot");
+          slotEl.textContent = "第 " + slot + " 格";
+          slotEl.setAttribute("data-slot", String(slot));
+          document.getElementById("s6-code").textContent = demoCode(slot);
+          var accEl = document.getElementById("s6-accept");
+          accEl.setAttribute("data-slots", acc.join(","));
+          accEl.textContent = acc.map(function (a) { return "第 " + a + " 格（" + demoCode(a) + "）"; }).join("、");
+          slotsEl.querySelectorAll("span").forEach(function (c) {
+            var n = Number(c.getAttribute("data-cell"));
+            c.classList.toggle("now", n === slot);
+            c.classList.toggle("acc", acc.indexOf(n) !== -1 && n !== slot);
+          });
+          range.setAttribute("aria-valuetext", t + " 秒，第 " + slot + " 格");
+        }
+        function nudge(d) {
+          var v = Math.min(Number(range.max), Math.max(Number(range.min), Number(range.value) + d));
+          range.value = String(v);
+          renderS6();
+        }
+        range.addEventListener("input", renderS6);
+        range.addEventListener("change", renderS6);
+        document.getElementById("s6-prev").addEventListener("click", function () { nudge(-5); });
+        document.getElementById("s6-next").addEventListener("click", function () { nudge(5); });
+        renderS6();
+
+        /* ---------- s7 揭曉 ---------- */
+        document.querySelectorAll("#s7 button[data-s7-reveal]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            btn.closest("tr").classList.add("revealed");
+            btn.setAttribute("aria-pressed", "true");
+          });
+        });
+
+        document.body.setAttribute("data-ready", "1");
+      } catch (err) {
+        // 互動壞掉時：拿掉 js 標記，所有內容回到預設全部看得到
+        document.documentElement.classList.remove("js");
+        document.body.setAttribute("data-ready", "error");
+        throw err;
+      }
+    })();
+  </script>
+</body>
+</html>
