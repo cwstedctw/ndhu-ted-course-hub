@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動手：自己訓練一個模型，交上 Kaggle</title>
+<meta name="description" content="人工智慧概論第 13 週的動手頁：在 Kaggle Notebook 貼上老師的程式、執行、交出去，再改一個設定比一次。">
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5A7272;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#B7832A; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --dark:#062524; --red:#B0503A; --red-tint:#F7E4DE; --violet:#5B4B9A; --violet-tint:#ECE8F7;
+  --code-bg:#F3F6F5; --code-ink:#1B3433;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Heiti TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","SF Mono",Menlo,"DejaVu Sans Mono","Ubuntu Mono","Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#93ADAC;
+    --line:#2A4544; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --dark:#041716; --red:#EC9580; --red-tint:#3D2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+    --code-bg:#0D1F1F; --code-ink:#D5E6E5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#93ADAC;
+  --line:#2A4544; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --dark:#041716; --red:#EC9580; --red-tint:#3D2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+  --code-bg:#0D1F1F; --code-ink:#D5E6E5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16.5px;line-height:1.8;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}
+code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-size:.92em;background:var(--code-bg);color:var(--code-ink);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--code-bg);color:var(--code-ink);font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;max-width:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--dark);color:#E6F2F2;padding:28px 0 22px}
+.hero .kicker{font-weight:800;font-size:13px;letter-spacing:.16em;color:#E8B85A}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.25;margin:6px 0 10px;font-weight:900}
+.hero p{margin:6px 0;color:#BFD6D5}
+.hero a{color:#8FE0C9}
+.hero code{background:rgba(230,242,242,.12);color:#F3D08A}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px;color:#BFD6D5}
+.tag{display:inline-block;padding:0 7px;margin:0 2px;border-radius:7px;background:var(--teal-tint);color:var(--teal);font-size:12.5px;font-weight:800;line-height:1.7;white-space:nowrap;vertical-align:1px;font-family:var(--zh);cursor:help}
+.tag.cs{background:var(--violet-tint);color:var(--violet)}
+.hero .tag{background:rgba(92,200,198,.18);color:#8FE0C9}
+.hero .tag.cs{background:rgba(183,168,238,.2);color:#CFC4F5}
+.wn{color:var(--red);font-weight:800}
+.hero .wn{color:#F2A58F}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 20px;margin:20px 0}
+nav.toc h2{font-size:18px;margin:0 0 6px}
+nav.toc ol{margin:0;padding-left:0;list-style:none;columns:2 260px}
+nav.toc li{margin:2px 0}
+nav.toc .n{display:inline-block;width:26px;font-weight:900;color:var(--gold-deep)}
+.toc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:5px 12px;font-size:14.5px;line-height:1.4;flex:0 0 auto;max-width:100%}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#062524}
+.btn[aria-pressed="true"]{background:var(--gold-tint);border-color:var(--gold);color:var(--gold-deep);font-weight:800}
+section.sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:20px 0;scroll-margin-top:16px;min-width:0}
+section.sec h2{font-size:clamp(21px,3.4vw,26px);line-height:1.4;margin:0 0 6px}
+section.sec h2 .n{color:var(--gold-deep);margin-right:8px}
+h3{font-size:18px;margin:18px 0 4px}
+.lead{margin:2px 0 10px;color:var(--ink-soft)}
+.small{font-size:14.5px;color:var(--mist)}
+.note{padding:10px 14px;border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);padding:12px 16px;margin:10px 0;min-width:0;overflow-wrap:anywhere}
+.panel h4{margin:0 0 4px;font-size:16.5px}
+.panel p{margin:4px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl .lab{font-size:15px;font-weight:800;flex:0 0 100%}
+.btn.set{font-family:var(--mono);font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:10px 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tw table{min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td a{white-space:nowrap}
+.tw table.lines{min-width:640px}
+table.lines td:first-child{width:210px}
+table.lines td:first-child code{overflow-wrap:normal;word-break:normal}
+.codehead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.codehead .msg{font-size:14px;color:var(--teal);font-weight:800}
+pre.cell{border:1px solid var(--line);max-height:460px;overflow:auto}
+pre.term{background:var(--dark);color:#D5E6E5;border:1px solid #244443}
+.guess{border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;margin:12px 0;background:var(--surface)}
+.guess .gq{margin:0 0 6px;font-weight:800}
+.guess .gq::before{content:"先猜：";color:var(--gold-deep)}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:6px 12px;font-size:15px}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-tint)}
+.opt.right{border-color:var(--teal);background:var(--teal-tint)}
+.opt.wrong{border-color:var(--red);background:var(--red-tint)}
+.ans{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--teal-tint)}
+.ans > p:first-child{margin-top:0}
+.ans > p:last-child{margin-bottom:0}
+.qq{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--surface)}
+.qq h3{margin:0 0 6px;font-size:16.5px}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.qbar .yours{font-size:14px;color:var(--mist)}
+.form{display:grid;gap:10px;margin:10px 0}
+.form label{display:block;font-weight:800;font-size:15px}
+.txt{display:block;width:100%;max-width:100%;min-width:0;margin-top:4px;padding:6px 10px;border:2px solid var(--teal);border-radius:10px;background:var(--surface);font-size:15.5px}
+.txt.num{font-family:var(--mono);max-width:240px}
+.big{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.partbar{margin:30px 0 -6px;padding:8px 16px;border-radius:12px;background:var(--dark);color:#F3D08A;font-weight:900;font-size:17px;letter-spacing:.04em}
+nav.toc li.part{margin:8px 0 2px;font-weight:900;color:var(--teal);font-size:14.5px;break-after:avoid}
+.step{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--surface);min-width:0}
+.step h4{margin:0 0 4px;font-size:16.5px}
+.step p{margin:6px 0}
+.cmdrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+.cmdrow .msg{font-size:14px;color:var(--teal);font-weight:800}
+pre.cmd{border:1px solid var(--teal);margin-top:4px}
+.hidden{display:none!important}
+footer.sec{color:var(--ink-soft);font-size:14.5px}
+footer.sec h2{font-size:20px;color:var(--ink)}
+footer.sec li{margin:4px 0;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .tw::before{content:"← 表格可以左右滑 →";display:block;font-size:13px;color:var(--gold-deep);font-weight:800;text-align:center;padding:3px 0;border-bottom:1px dashed var(--line)}
+  th{white-space:normal}
+}
+@media (max-width:560px){
+  section.sec,footer.sec{padding:16px 13px}
+  body{font-size:15.5px}
+  .panel{padding:10px 12px}
+  pre{font-size:13px}
+}
+/* ===== AIoT 學生頁那一套元件（照 aiot-course/weeks/w13/student.html） ===== */
+.goal{margin:2px 0 4px;font-weight:700}
+.why{margin:2px 0 10px;color:var(--ink-soft)}
+.progress{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.progress .in{max-width:960px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.bar{flex:1 1 160px;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.progress .lbl{font-weight:800;font-size:14.5px;white-space:nowrap}
+.progress .ptoc{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:14px}
+.progress .ptoc a{text-decoration:none}
+.heronav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.heronav a{color:#F3D08A}
+ol.steps{padding-left:0;list-style:none;counter-reset:st;margin:8px 0}
+ol.steps > li{counter-increment:st;position:relative;padding:4px 0 6px 40px;margin:6px 0;min-width:0}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--teal-tint);color:var(--teal);font-weight:900;display:grid;place-items:center;font-size:15px}
+ol.steps > li > p{margin:2px 0}
+ol.steps .type,ol.steps .see{margin:4px 0;min-width:0}
+ol.steps .type > p,ol.steps .see > p{margin:2px 0}
+.lab{display:inline-block;margin-right:8px;padding:0 8px;border-radius:7px;font-size:13px;font-weight:800;letter-spacing:.04em;line-height:1.6;vertical-align:1px}
+.do-l{background:var(--teal-tint);color:var(--teal)}
+.type-l{background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line)}
+.see-l{background:var(--gold-tint);color:var(--gold-deep)}
+.dur-l{background:var(--violet-tint);color:var(--violet)}
+.dur{display:inline-block;margin-left:8px;padding:0 8px;border-radius:7px;background:var(--violet-tint);color:var(--violet);font-size:13.5px;font-weight:700}
+.dur::before{content:"⏱ "}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 2px;padding:10px 14px;border-radius:12px;background:var(--teal-tint);border:1px solid var(--teal);font-weight:700}
+.check input{width:22px;height:22px;margin-top:3px;flex:0 0 auto;accent-color:var(--teal)}
+.check.done{opacity:.75}
+.check > span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.warn{padding:10px 14px;border-left:4px solid var(--red);background:var(--red-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.musts{border:2px solid var(--red);border-radius:16px;padding:12px 16px 6px;margin:14px 0;background:var(--red-tint)}
+.musts h3{margin:0 0 6px;color:var(--red);font-size:18px}
+.musts ol{margin:0;padding-left:0;list-style:none;counter-reset:m}
+.musts li{counter-increment:m;position:relative;padding:2px 0 8px 36px}
+.musts li::before{content:counter(m);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--surface);font-weight:900;display:grid;place-items:center;font-size:14px}
+.pin{display:inline-block;background:var(--red);color:var(--surface);border-radius:7px;padding:0 7px;font-size:13px;font-weight:800;margin-right:6px;vertical-align:1px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.stop{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface-2);text-decoration:none;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.stop b{display:block;color:var(--teal);font-size:13px;letter-spacing:.08em}
+.stop span{display:block;font-weight:800;line-height:1.4}
+.stop small{display:block;color:var(--mist);font-size:13.5px;line-height:1.5;margin-top:4px}
+.flowlab{margin:10px 0 2px;font-weight:800;color:var(--gold-deep)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0}
+.keys > div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;min-width:0}
+.search{width:100%;padding:8px 12px;border:2px solid var(--teal);border-radius:10px;background:var(--surface);font-size:16px}
+.nomatch{display:none;margin:8px 0;color:var(--red);font-weight:700}
+.part{margin:34px 0 -4px;padding:12px 18px;border-radius:16px;background:var(--dark);color:#E6F2F2;scroll-margin-top:64px}
+.part b{display:block;color:#E8B85A;font-size:13px;letter-spacing:.12em}
+.part > span{display:block;font-size:clamp(19px,3vw,23px);font-weight:900;line-height:1.4}
+.sub{border-top:1px dashed var(--line);margin-top:16px;padding-top:4px;scroll-margin-top:64px;min-width:0}
+section.sec{scroll-margin-top:64px}
+#faq-table td:first-child{width:42%}
+@media (max-width:760px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.progress .ptoc{display:none}ol.steps > li{padding-left:34px}.musts li{padding-left:32px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media print{.progress,.search,.codehead{display:none}pre.cell{max-height:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">人工智慧概論 · 第 13 週 · 動手頁</div>
+    <h1>動手：自己訓練一個模型，交上 Kaggle</h1>
+    <p>概念頁看懂了，現在換你自己跑一次。今天做三件事：跑出跟老師一樣的分數、交上 Kaggle、改一個設定再比一次。哪一步看不懂，就回<a href="concept-ab.html">概念頁</a>對照。</p>
+    <p>分成兩部分。第一部分（第 1–4 節）：在 Kaggle 網頁上親手做一次，只要 W11 用過的 Kaggle 帳號和一個瀏覽器。第二部分（第 5 節）：用命令列改一個設定，送到 Kaggle 上再跑一次，要用到 W11 回家作業建的 <code>spaceship</code> 資料夾。</p>
+    <div class="legend" aria-label="數字的出處">
+      <span>數字後面的小標籤是出處代號，上課不用管它。</span>
+      <span><span class="wn">⚠️</span> 是提醒：這一句還沒實測，或只是一般說法。</span>
+    </div>
+    <p class="small" style="color:#9FBDBC">這一頁的數字，是 2026-11-24 晚上把這支程式放到 Kaggle Notebook 上實跑的結果（Python 3.13.18、pandas 2.3.3、scikit-learn 1.6.1；不用開網路、不用 GPU）<span class="tag">動手規格 §〇 B</span>。</p>
+    <nav class="heronav"><a href="concept-ab.html">概念頁</a><a href="#faq">卡關總表</a><a href="#basics">基礎知識補給站</a><a href="#terms">名詞小抄</a></nav>
+  </div>
+</header>
+
+<div class="progress" aria-label="進度"><div class="in">
+  <span class="lbl" id="plbl">完成 0／0</span>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span>
+  <span class="ptoc"><a href="#how">怎麼讀</a><a href="#s0">0 準備</a><a href="#p1">第一部分 網頁</a><a href="#p2">第二部分 命令列</a><a href="#wrap">收尾</a><a href="#faq">卡住了</a><a href="#basics">基礎</a><a href="#terms">名詞</a></span>
+  <button type="button" class="btn" id="preset">清除勾選</button>
+  <button type="button" class="btn" id="themeBtn">切換深色／淺色</button>
+</div></div>
+
+<main class="wrap">
+
+<!-- ============================== how ============================== -->
+<section class="sec" id="how">
+  <h2>怎麼讀這一頁：今天在做什麼</h2>
+  <p class="goal">一張圖：第一部分全在瀏覽器裡做；第二部分換成終端機，做同一件事。</p>
+  <div class="flow" role="img" aria-label="流程圖。第一部分：瀏覽器、Kaggle Notebook、答案檔、比賽評分、公開分數。第二部分：終端機把 Notebook 抓下來、改一行、推回去、在 Kaggle 上再跑一次。">
+    <p class="flowlab">第一部分：在網頁上親手做一次（第 1–4 節）</p>
+    <div class="route">
+      <a class="stop" href="#s1"><b>1</b><span>瀏覽器</span><small>登入 Kaggle、開一本 Notebook</small></a>
+      <a class="stop" href="#s3"><b>2</b><span>Kaggle Notebook</span><small>貼上程式、Run All，在 Kaggle 的機器上訓練</small></a>
+      <a class="stop" href="#s3"><b>3</b><span>答案檔</span><small><code>submission.csv</code>（裡面是我們猜的答案，不是正確答案）</small></a>
+      <a class="stop" href="#s4"><b>4</b><span>比賽評分</span><small>存版本、Submit Prediction 交出去</small></a>
+      <a class="stop" href="#s4"><b>5</b><span>公開分數</span><small>Submissions 分頁看分數</small></a>
+    </div>
+    <p class="flowlab">第二部分：用命令列改一個設定，送到 Kaggle 上再跑一次（第 5 節）</p>
+    <div class="route">
+      <a class="stop" href="#s5"><b>1</b><span>終端機</span><small>回到 W11 的 <code>spaceship</code> 資料夾</small></a>
+      <a class="stop" href="#s5"><b>2</b><span>抓下來</span><small><code>kernels pull</code>：把你剛做的那本 Notebook 抓到 <code>w13</code></small></a>
+      <a class="stop" href="#s5"><b>3</b><span>改一行</span><small><code>TREES</code> 或 <code>COLUMNS</code>，一次只改一行</small></a>
+      <a class="stop" href="#s5"><b>4</b><span>推回去</span><small><code>kernels push</code>：在 Kaggle 的機器上再跑一次</small></a>
+      <a class="stop" href="#s5"><b>5</b><span>看結果、交出去</span><small><code>kernels logs</code>、<code>kernels output</code>，再交一次</small></a>
+    </div>
+  </div>
+
+  <div class="musts" id="musts">
+    <h3>今天五件一定要記得的事</h3>
+    <ol>
+      <li><b>一天最多交 10 次</b>。Submit to Competition 面板上會寫今天還剩幾次 <span class="tag">動手規格 §〇 B</span> <span class="tag">動手規格 §〇 C</span>。</li>
+      <li><b>只改程式第 3、4 行</b>（開頭寫著 <code>TREES =</code> 與 <code>COLUMNS =</code> 的那兩行）：<code>TREES</code>（接力幾棵樹）和 <code>COLUMNS</code>（用哪些欄）；其他行不要動 <span class="tag">動手規格 §〇 A</span>。</li>
+      <li><b>一次只改一個設定</b>。兩個設定同時改的組合沒有量過，這一頁不寫它們會拿幾分 <span class="tag">動手規格 §〇 B</span>。</li>
+      <li><b>先猜，再跑</b>：改設定之前，先猜「自己估的分數」會變高還是變低，跑完再對。</li>
+      <li><b>分數有兩個</b>：自己估的分數（五輪平均，用 train.csv 輪流留下來的考題算）與公開分數（Kaggle 用整份 test.csv 算）。預設設定是 0.8119 與 0.80126，兩個不一樣 <span class="tag">動手規格 §〇 B</span> <span class="tag">動手規格 §〇 C</span>。</li>
+    </ol>
+  </div>
+
+  <div class="keys">
+    <div><b>每一步分四欄</b>：<span class="lab do-l">做什麼</span>、<span class="lab type-l">打什麼／按什麼</span>、<span class="lab see-l">應該看到</span>、<span class="lab dur-l">多久</span>。</div>
+    <div><b>「多久」</b>：寫「實測」的，是老師 11/24 實際量到的秒數；寫「約 N 分鐘」的是估計，你的速度可能不一樣。</div>
+    <div><b>綠色勾選框＝檢查點</b>。準備、第一部分、第二部分、收尾各一個，親眼看到了才勾；上面的進度條跟著動。勾選只在你的畫面上，不會存起來、也不會上傳。</div>
+    <div><b>🆘 卡住了</b>：全部整理在<a href="#faq">卡關總表</a>，可以搜尋。看不懂某個詞，查<a href="#basics">基礎知識補給站</a>和<a href="#terms">名詞小抄</a>。</div>
+  </div>
+</section>
+
+<!-- ============================== s0 ============================== -->
+<section class="sec" id="s0">
+  <h2>0　準備</h2>
+  <p class="goal">目標：登入 Kaggle、確認按過 Join；知道第二部分要用哪個資料夾。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>登入 Kaggle（W11 用的那個帳號），到比賽頁 Spaceship Titanic。還沒按過 Join 的人，先在比賽頁按 Join（W11 做過）。<span class="dur">多久：約 1 分鐘</span></p>
+      <p class="type"><b class="lab type-l">按什麼</b>不用打。按過 Join 的人不用再按。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>登入後，比賽頁的分頁是 Overview、Data、Code、Models、Discussion、Leaderboard、Rules、Team、Submissions <span class="tag">動手規格 §〇 C</span>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><span class="pin">第二部分才用</span>想一下 W11 回家作業建的那個 uv 專案資料夾 <code>spaceship</code> 在哪裡（裡面有 Kaggle 命令列，也已經 <code>kaggle auth login</code>）。沒有的人，照 W11 回家作業頁第 0–2 步重建 <span class="tag">動手規格 §〇 C2</span>。今天用教室電腦、資料夾在另一台電腦的人不用重建：先做第一部分，到第二部分直接走網頁備案。<span class="dur">多久：約 1 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>現在不用打，第二部分再打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>你記得資料夾在哪。<span class="wn">⚠️ 這條路老師只在 Mac 上實走過，沒在 Windows 試過</span>（教室是 Windows PowerShell 5.1）。W11 是回家作業，教室電腦上有沒有那個資料夾與登入狀態不確定 <span class="tag">動手規格 §〇 C2</span>。</p></li>
+  </ol>
+  <label class="check"><input type="checkbox" data-ck="s0"><span>已經登入 Kaggle，比賽頁看得到 Submissions 分頁；知道 <code>spaceship</code> 資料夾在哪（或知道要重建）。</span></label>
+</section>
+
+<div class="part" id="part1"><b>第一部分（第 1–4 節）</b><span>在 Kaggle 網頁上親手做一次</span></div>
+
+<!-- ============================== p1 ============================== -->
+<section class="sec" id="p1">
+  <h2>第一部分：在網頁上親手做一次</h2>
+  <p class="goal">目標：跑出跟老師一樣的分數（自己估的 0.8119），交上 Kaggle，看到公開分數。</p>
+
+<div class="sub" id="code">
+  <h3>先看懂這支程式在做什麼</h3>
+  <p class="lead">程式分成五段，每一段在概念頁都講過。不用看懂每一行，知道每一段在做什麼就夠了 <span class="tag">動手規格 §〇 A</span>。</p>
+  <div class="tw"><table data-src="動手規格 §〇 A">
+    <tr><th>段</th><th>在做什麼</th><th>概念頁</th></tr>
+    <tr><td>1</td><td>找到比賽資料，把 <code>train.csv</code>（有答案）和 <code>test.csv</code>（沒答案）讀進來</td><td><a href="concept-ab.html#s1">第 1 節 這場比賽在猜什麼</a></td></tr>
+    <tr><td>2</td><td>整理欄位：每一欄都變成數字，沒填的留空。train.csv 的 14 欄裡有一欄是答案；整理之後，餵給模型的是 15 欄 <span class="tag cs">內容規格 §〇 E</span></td><td><a href="concept-ab.html#s6">第 6 節 整理欄位</a></td></tr>
+    <tr><td>3</td><td>W11 那條規則（冬眠的人猜被傳送）當參考</td><td><a href="concept-ab.html#s2">第 2 節 人寫的一條規則</a></td></tr>
+    <tr><td>4</td><td>切五份、輪流留一份當考題；五輪平均就是「自己估的分數」</td><td><a href="concept-ab.html#s5">第 5 節 留考題</a></td></tr>
+    <tr><td>5</td><td>用全部 8,693 人再訓練一次，猜 <code>test.csv</code> 的人，寫出答案檔 <code>submission.csv</code>（裡面是我們猜的答案，不是正確答案）</td><td><a href="concept-ab.html#s11">第 11 節 三個分數</a>、<a href="concept-ab.html#s12">第 12 節 老師怎麼跑的</a></td></tr>
+  </table></div>
+  <p>開頭寫著 <code>TREES =</code> 與 <code>COLUMNS =</code> 的那兩行（程式第 3、4 行）是設定：<code>TREES</code> 是接力幾棵樹（<a href="concept-ab.html#s7">概念頁第 7 節</a>），<code>COLUMNS</code> 是用哪些欄（<a href="concept-ab.html#s6">概念頁第 6 節</a>）。第二部分才會改它們 <span class="tag">動手規格 §〇 A</span>。</p>
+</div>
+
+<div class="sub" id="s1">
+  <h3>1　開一本 Notebook</h3>
+  <p class="lead">Notebook 是 Kaggle 網站上可以直接跑程式的網頁。下面的畫面與按鈕，是老師 11/24 晚上登入後實際點過的（英文介面）<span class="tag">動手規格 §〇 C</span>。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>在比賽頁點 Code 分頁，按右上的 New Notebook。<span class="dur">多久：約 1 分鐘</span></p>
+      <p class="type"><b class="lab type-l">按什麼</b>Code 分頁 → New Notebook。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>會開一本新的 Notebook，名字是 notebook 加一串亂碼，左上顯示 Draft saved。右邊欄 Input 底下的 COMPETITIONS 已經自動掛好 Spaceship Titanic，不用自己加資料 <span class="tag">動手規格 §〇 C</span>。</p></li>
+  </ol>
+</div>
+
+<div class="sub" id="s2">
+  <h3>2　貼上程式</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>第一格裡有 Kaggle 預放的一段範例程式。點一下那一格裡的程式文字，按全選（Ctrl+A；Mac 是 Cmd+A），只會選到這一格裡的字；刪掉，再貼上下面整支程式，一格貼完 <span class="tag">動手規格 §〇 C</span>。可以改的是開頭寫著 <code>TREES =</code> 與 <code>COLUMNS =</code> 的那兩行（程式第 3、4 行），現在先不要改。<span class="dur">多久：約 1 分鐘</span></p>
+      <p class="type"><b class="lab type-l">按什麼</b>按下面的「複製程式」，到 Kaggle 那一格裡貼上（貼上是 Ctrl+V；Mac 是 Cmd+V）。</p>
+      <div class="codehead"><button type="button" class="btn primary" id="copyCode">複製程式</button><span class="msg" id="copyCodeMsg" aria-live="polite"></span></div>
+  <pre class="cell" id="codeBox" aria-label="要貼上的程式"># W13 動手：從一條規則到一個模型｜Hands-on: from one rule to a model
+# 整格貼上、按執行。要改只改下面兩行。｜Paste the whole cell and run it. Change only the two lines below.
+TREES = 300         # 接力幾棵樹｜how many trees in the relay: 1, 3, 10, 30, 100, 300, 1000
+COLUMNS = "all15"   # 用哪些欄｜which columns: "raw10", "plus_total", "plus_cabin", "all15"
+
+import glob
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+# 1. 找到比賽資料並讀進來｜find the competition data and read it
+found = [p for p in glob.glob("/kaggle/input/**/train.csv", recursive=True) if "spaceship" in p]
+assert found, "找不到 train.csv：右邊 Input 要有 Spaceship Titanic｜train.csv not found: add Spaceship Titanic under Input"
+folder = found[0].rsplit("/", 1)[0]
+train = pd.read_csv(folder + "/train.csv")
+test = pd.read_csv(folder + "/test.csv")
+print("train.csv", train.shape, " test.csv", test.shape)
+
+# 2. 整理欄位：每一欄都變成數字，沒填的留空｜prepare the columns: every column becomes a number, blanks stay blank
+def prep(df):
+    X = pd.DataFrame(index=df.index)
+    spend = ["RoomService", "FoodCourt", "ShoppingMall", "Spa", "VRDeck"]
+    for c in ["Age"] + spend:
+        X[c] = df[c]
+    X["TotalSpend"] = df[spend].sum(axis=1, min_count=1)          # 五種消費加總｜total of the five kinds of spending
+    X["CryoSleep"] = df["CryoSleep"].map({True: 1.0, False: 0.0})
+    X["VIP"] = df["VIP"].map({True: 1.0, False: 0.0})
+    cabin = df["Cabin"].str.split("/", expand=True)               # 艙房拆三欄｜split the cabin into three columns
+    X["CabinNum"] = pd.to_numeric(cabin[1], errors="coerce")
+    for name, col in [("HomePlanet", df["HomePlanet"]), ("Destination", df["Destination"]), ("Deck", cabin[0]), ("Side", cabin[2])]:
+        codes = col.astype("category").cat.codes.astype(float)    # 文字換成代號｜turn words into code numbers
+        X[name] = codes.where(codes &gt;= 0, np.nan)
+    group = df["PassengerId"].str.split("_", expand=True)[0]
+    X["GroupSize"] = group.map(group.value_counts())              # 同團人數｜how many people in the same group
+    return X
+
+y = train["Transported"].astype(int)
+X_all = prep(pd.concat([train.drop(columns=["Transported"]), test], ignore_index=True))
+raw10 = ["Age", "RoomService", "FoodCourt", "ShoppingMall", "Spa", "VRDeck", "CryoSleep", "VIP", "HomePlanet", "Destination"]
+sets = {"raw10": raw10, "plus_total": raw10 + ["TotalSpend"],
+        "plus_cabin": raw10 + ["TotalSpend", "Deck", "CabinNum", "Side"], "all15": list(X_all.columns)}
+cols = sets[COLUMNS]
+X, X_test = X_all[cols].iloc[: len(train)], X_all[cols].iloc[len(train):]
+print("用了", len(cols), "欄｜columns used:", len(cols), " 接力", TREES, "棵｜trees:", TREES)
+
+# 3. W11 那條規則當參考｜the Week 11 rule, as a reference
+rule = (train["CryoSleep"] == True).astype(int)
+print(f"規則（冬眠的人猜被傳送）｜rule (in cryosleep -&gt; transported) on train.csv: {(rule == y).mean():.4f}")
+
+# 4. 切五份，輪流留一份當考題｜split into five parts and take turns holding one out as the test
+model = HistGradientBoostingClassifier(max_iter=TREES, learning_rate=0.05, random_state=0)
+scores = cross_val_score(model, X, y, cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=0), scoring="accuracy")
+for i, s in enumerate(scores, 1):
+    print(f"第 {i} 輪｜round {i}: {s:.4f}")
+print(f"五輪平均（自己估的分數）｜mean of the five rounds (our own estimate): {scores.mean():.4f}")
+
+# 5. 用全部 8,693 人再訓練一次，猜 test.csv，寫出答案檔｜train once more on all 8,693 people, guess test.csv, write the submission file
+model.fit(X, y)
+pred = model.predict(X_test).astype(bool)
+pd.DataFrame({"PassengerId": test["PassengerId"], "Transported": pred}).to_csv("submission.csv", index=False)
+print("寫出 submission.csv｜wrote submission.csv:", len(pred), "列｜rows")
+</pre>
+      <p class="see"><b class="lab see-l">應該看到</b>格子裡是這支程式，一共 62 行。註解和印出來的字都是「中文｜English」，兩班用同一支 <span class="tag">動手規格 §〇 A</span>。<span class="wn">⚠️ 貼上這一下老師沒有實際貼過</span>。</p></li>
+  </ol>
+</div>
+
+<div class="sub" id="s3">
+  <h3>3　執行，對答案</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>按工具列上的 Run All。狀態會從 Draft Session off (run a cell to start) 變成 Waiting for Jupyter…，大約十到三十秒後開始跑 <span class="tag">動手規格 §〇 C</span>。輸出在那一格的正下方；格子很長，要往下捲才看得到。<span class="dur">多久：實測，等十到三十秒，程式本身約 8 秒</span></p>
+      <p class="type"><b class="lab type-l">按什麼</b>工具列的 Run All。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>那一格下面印出這十行 <span class="tag">動手規格 §〇 B</span>：</p>
+  <pre class="term" id="outBox" aria-label="預設設定應該印出來的字">train.csv (8693, 14)  test.csv (4277, 13)
+用了 15 欄｜columns used: 15  接力 300 棵｜trees: 300
+規則（冬眠的人猜被傳送）｜rule (in cryosleep -&gt; transported) on train.csv: 0.7183
+第 1 輪｜round 1: 0.8148
+第 2 輪｜round 2: 0.8074
+第 3 輪｜round 3: 0.8194
+第 4 輪｜round 4: 0.8078
+第 5 輪｜round 5: 0.8101
+五輪平均（自己估的分數）｜mean of the five rounds (our own estimate): 0.8119
+寫出 submission.csv｜wrote submission.csv: 4277 列｜rows
+</pre>
+      <p>用預設設定時，核對兩件事：五輪平均那一行是 0.8119；最後一行說寫出了 <code>submission.csv</code>。右邊欄 Output 的 /kaggle/working 底下也會出現 <code>submission.csv</code> <span class="tag">動手規格 §〇 C</span>。沒看到這些，查<a href="#faq">卡關總表</a>。</p></li>
+  </ol>
+  <h4>每一行在說什麼</h4>
+  <div class="tw"><table class="lines" data-src="動手規格 §〇 B">
+    <tr><th>那一行</th><th>意思</th><th>概念頁</th></tr>
+    <tr><td><code>train.csv (8693, 14)</code><br><code>test.csv (4277, 13)</code></td><td>train 有 8,693 人、14 欄（含答案欄）；test 有 4,277 人、13 欄，少了答案欄 <span class="tag cs">內容規格 §〇 A</span></td><td><a href="concept-ab.html#s1">第 1 節</a></td></tr>
+    <tr><td><code>用了 15 欄</code><br><code>接力 300 棵</code></td><td>整理後餵給模型 15 欄；300 棵樹接力 <span class="tag cs">內容規格 §〇 E</span> <span class="tag cs">內容規格 §〇 F</span></td><td><a href="concept-ab.html#s6">第 6 節</a>、<a href="concept-ab.html#s7">第 7 節</a></td></tr>
+    <tr><td><code>規則 … 0.7183</code></td><td>W11 那條規則在 train.csv 上猜對的比例 <span class="tag cs">內容規格 §〇 B</span></td><td><a href="concept-ab.html#s2">第 2 節</a></td></tr>
+    <tr><td><code>第 1 輪</code> 到 <code>第 5 輪</code></td><td>每一輪拿四份訓練、留一份當考題，考出來的分數：0.8148、0.8074、0.8194、0.8078、0.8101，每輪會晃一點 <span class="tag cs">內容規格 §〇 D</span></td><td><a href="concept-ab.html#s5">第 5 節</a></td></tr>
+    <tr><td><code>五輪平均 … 0.8119</code></td><td>自己估的分數，跟概念頁量的一樣 <span class="tag">動手規格 §〇 B</span></td><td><a href="concept-ab.html#s5">第 5 節</a>、<a href="concept-ab.html#s11">第 11 節</a></td></tr>
+    <tr><td><code>寫出 submission.csv</code><br><code>4277 列</code></td><td>答案檔寫好了，test 的 4,277 人一人一列 <span class="tag">動手規格 §〇 A</span></td><td><a href="concept-ab.html#s11">第 11 節</a></td></tr>
+  </table></div>
+</div>
+
+<div class="sub" id="s4">
+  <h3>4　存版本、交出去、看公開分數</h3>
+  <p class="lead">交件要先把 Notebook 存成一個版本，再把那個版本寫出的 <code>submission.csv</code> 交出去。下面是老師實際點過的畫面 <span class="tag">動手規格 §〇 C</span>。一天最多交 10 次 <span class="tag">動手規格 §〇 B</span>。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>存版本：按右上 Save Version，會跳出 Save version 面板。Version Type 預設就是 Save &amp; Run All (Commit)（底下小字：Run a fresh copy of your notebook and save the output），直接按右下 Save。<span class="dur">多久：實測一分多鐘</span></p>
+      <p class="type"><b class="lab type-l">按什麼</b>Save Version → Save。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>左下會跳出一個清單，那一版先顯示 Running，老師那次一分多鐘後變成 Successful <span class="tag">動手規格 §〇 C</span>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>等上一步那一版顯示 Successful 再做（老師是等到 Successful 才開面板的）。交出去：回比賽頁，按右上的 Submit Prediction，會開 Submit to Competition 面板，上面寫今天還剩幾次（例：You have 9 submissions remaining today. This resets in 9 hours.）。<span class="dur">多久：約 1 分鐘</span></p>
+      <p class="type"><b class="lab type-l">按什麼</b>面板有三個分頁：File Upload、Notebook、MCP。選 Notebook 分頁，先核對三個欄位：Select Notebook 是剛才那一本、Notebook Version 是剛存的最新版本、Output File 是 <code>submission.csv</code>；都對了，再按面板最下面的送出鈕。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>Select Notebook、Notebook Version、Output File 三個欄位會自動帶出剛存的那一本、最新版本、<code>submission.csv</code>；底下的 Submission Description 可以填一句話 <span class="tag">動手規格 §〇 C</span>。<span class="wn">⚠️ 老師沒有按下送出，按下送出之後的畫面沒看過</span>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>看分數：到比賽頁的 Submissions 分頁。<span class="dur">多久：約 1 分鐘</span></p>
+      <p class="type"><b class="lab type-l">按什麼</b>Submissions 分頁。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>上面有 All、Successful、Errors 三個篩選 <span class="tag">動手規格 §〇 C</span>。分數多少，先猜再看下面。找到剛交的那一筆，分數出現後記下來；找不到，或那一筆出現在 Errors，就舉手。</p></li>
+  </ol>
+  <p class="small">另一條交法：面板的 File Upload 分頁，把 <code>submission.csv</code> 拖進去或按 Browse Files；面板寫「Your submission should be a CSV file with 4277 rows and a header.」這一條沒有用到 <span class="tag">動手規格 §〇 C</span>。</p>
+  <div class="guess">
+    <p class="gq">用預設設定交出去，你覺得會拿幾分？</p>
+    <div class="opts">
+      <button type="button" class="opt">0.8119，跟自己估的一樣</button>
+      <button type="button" class="opt" data-ok="1">0.80126，跟老師交的一樣</button>
+      <button type="button" class="opt">每個人都不一樣</button>
+      <button type="button" class="opt">0.72550，跟 W11 那條規則一樣</button>
+    </div>
+    <div class="ans" hidden><p>應該是 0.80126 <span class="tag cs">內容規格 §〇 J</span>。實跑時，預設設定產出的答案檔跟老師 11/24 下午交上去的那一份完全相同（雜湊相同），所以 Kaggle 評的分數也應該一樣 <span class="tag">動手規格 §〇 B</span>。</p><p>兩個分數考的題不同：自己估的 0.8119 是 train.csv 裡輪流留下來的考題算的五輪平均；公開分數是 Kaggle 用整份 test.csv 算的，比賽的 Leaderboard 頁寫著「This leaderboard is calculated with all of the test data.」<span class="tag">動手規格 §〇 C</span>。所以兩個不一樣（<a href="concept-ab.html#s11">概念頁第 11 節</a>）。跟 W11 那條規則的 0.72550 比，高了一截 <span class="tag cs">內容規格 §〇 J</span>。</p><p>公開分數可能比自己估的高，也可能比較低：W11 那條規則在 train.csv 上猜對 0.7183、公開分數 0.72550（公開的比較高）；這次的模型自己估的 0.8119、公開分數 0.80126（公開的比較低） <span class="tag cs">內容規格 §〇 B</span> <span class="tag cs">內容規格 §〇 J</span>。兩個分數考的是不同的人，差一點、方向不一定。</p></div>
+  </div>
+</div>
+  <p class="note">到這裡，第一部分做完了：你親手跑出跟老師一樣的分數，也交了一次。卡住了查<a href="#faq">卡關總表</a>。</p>
+  <label class="check"><input type="checkbox" data-ck="p1"><span>五輪平均是 0.8119；交出去了，Submissions 分頁看得到這一次的公開分數。</span></label>
+</section>
+
+<div class="part" id="part2"><b>第二部分（第 5 節）</b><span>用命令列改一個設定，送到 Kaggle 上再跑一次</span></div>
+
+<!-- ============================== p2 ============================== -->
+<section class="sec" id="p2">
+  <h2>第二部分：用命令列改一個設定，再跑一次</h2>
+  <p class="goal">目標：把你剛做的那本 Notebook 抓下來、改一行、推回去跑，對「五輪平均」那一行，再交一次。</p>
+  <div class="warn" id="fallback"><b>命令列走不通時的備案</b>：教室電腦沒有 W11 的 <code>spaceship</code> 資料夾、沒登入、或指令出錯的人，不必卡在這裡。回到第一部分那本 Notebook，在網頁上直接改程式第 3 行或第 4 行（開頭寫著 <code>TREES =</code> 或 <code>COLUMNS =</code> 的那一行，一次只改一行），再照第一部分的 Run All（第 3 步）、Save Version 與交出去（第 4 步）做一次。跑的是同一支程式、同一份資料，「五輪平均」應該跟下面表上同一種設定的數字一樣 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 這條備案用到的按鈕都在第一部分走過（最後按下送出除外），但「改了設定再從網頁跑」這個組合老師沒有實際做過（十種設定的數字是用命令列推上去量的）</span>。</div>
+<div class="sub" id="s5">
+  <p class="lead">剛才每一步都用滑鼠點。同樣的事可以用幾行字交代；之後要重跑十次，或交給 AI agent 代做，都靠這個。這次把你剛做的那本 Notebook 抓下來、改一行、推回去，訓練一樣在 Kaggle 的機器上跑；你的電腦不用裝訓練套件、不用下載資料、不用自己建任何檔 <span class="tag">動手規格 §〇 C2</span>。</p>
+  <p>打開終端機（跟 W11 回家作業用的同一個），進到 W11 回家作業建的那個 uv 專案資料夾 <code>spaceship</code>（第 0 節講過）。下面的指令都在這個資料夾裡打，前面帶 <code>uv run</code> <span class="tag">動手規格 §〇 C2</span>。</p>
+  <p class="note"><span class="wn">⚠️ 這條路老師只在 Mac 上實走過，沒在 Windows 試過</span>（教室是 Windows PowerShell 5.1）<span class="tag">動手規格 §〇 C2</span>。</p>
+
+  <h3>選一個設定，先猜再揭曉</h3>
+  <p>一次只改一行。點下面一顆按鈕選一個設定（★ 是預設，選它等於沒改），猜「自己估的分數」會比預設的 0.8119 高還是低，再揭曉；然後照下面六步真的去跑，對「五輪平均」那一行的數字 <span class="tag">動手規格 §〇 B</span>。</p>
+  <div class="tw"><table data-src="動手規格 §〇 A">
+    <tr><th><code>COLUMNS</code></th><th>用哪些欄</th></tr>
+    <tr><td><code>"raw10"</code></td><td>原本的 10 欄</td></tr>
+    <tr><td><code>"plus_total"</code></td><td>再加總消費（11 欄）</td></tr>
+    <tr><td><code>"plus_cabin"</code></td><td>再加艙房拆出的三欄（14 欄）</td></tr>
+    <tr><td><code>"all15"</code></td><td>再加同團人數（15 欄，老師交出去的版本）</td></tr>
+  </table></div>
+  <div class="ctrl" role="group" aria-label="改 TREES" id="setTrees">
+    <span class="lab">改 <code>TREES</code>（<code>COLUMNS</code> 不動，還是 <code>"all15"</code>）：</span>
+    <button type="button" class="btn set" data-i="0" aria-pressed="false">TREES = 1</button>
+    <button type="button" class="btn set" data-i="1" aria-pressed="false">TREES = 3</button>
+    <button type="button" class="btn set" data-i="2" aria-pressed="false">TREES = 10</button>
+    <button type="button" class="btn set" data-i="3" aria-pressed="false">TREES = 30</button>
+    <button type="button" class="btn set" data-i="4" aria-pressed="false">TREES = 100</button>
+    <button type="button" class="btn set" data-i="5" aria-pressed="false">TREES = 300 ★</button>
+    <button type="button" class="btn set" data-i="6" aria-pressed="false">TREES = 1000</button>
+  </div>
+  <div class="ctrl" role="group" aria-label="改 COLUMNS" id="setCols">
+    <span class="lab">改 <code>COLUMNS</code>（<code>TREES</code> 不動，還是 300）：</span>
+    <button type="button" class="btn set" data-i="7" aria-pressed="false">COLUMNS = "raw10"</button>
+    <button type="button" class="btn set" data-i="8" aria-pressed="false">COLUMNS = "plus_total"</button>
+    <button type="button" class="btn set" data-i="9" aria-pressed="false">COLUMNS = "plus_cabin"</button>
+  </div>
+  <p class="small">★＝預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>）。這裡只列實際量過的十種；兩個設定同時改的組合沒有量過，這一頁不寫它們會拿幾分 <span class="tag">動手規格 §〇 D</span>。</p>
+  <div class="guess hidden" id="pickGuess">
+    <p class="gq" id="pickQ">自己估的分數，會比預設的 0.8119 高還是低？</p>
+    <div class="opts" id="pickOpts">
+      <button type="button" class="opt" data-dir="up" aria-pressed="false">變高</button>
+      <button type="button" class="opt" data-dir="down" aria-pressed="false">變低</button>
+      <button type="button" class="opt" data-dir="same" aria-pressed="false">不變</button>
+    </div>
+    <div class="ans" id="pickRes" hidden>
+      <div id="pickOut" aria-live="polite"></div>
+      <p>接著照下面六步，真的跑一次。</p>
+    </div>
+  </div>
+
+
+  <h3>你的 Notebook 代號</h3>
+  <div class="form">
+    <label for="nbId">代號（瀏覽器網址 kaggle.com/code/ 後面那一段）<input id="nbId" class="txt" type="text" autocomplete="off" spellcheck="false" placeholder="你的帳號/名字"></label>
+  </div>
+  <p class="small">填了之後，下面的指令會自動換成你的代號。整段網址貼進來也可以，會自動只留那一段。沒填時顯示示意字樣「你的帳號/名字」。這一格不會存起來、也不會送出。</p>
+
+  <h3>六步</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>找到自己那本 Notebook 的代號：瀏覽器網址 <code>kaggle.com/code/</code> 後面那一段，長得像 <code>你的帳號/notebook</code> 加一串亂碼（沒改名的話）。也可以打下面這一行，列出自己的 Notebook <span class="tag">動手規格 §〇 C2</span>。<span class="dur">多久：約 1 分鐘</span></p>
+      <div class="type"><p><b class="lab type-l">打什麼</b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdList">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdList" data-tpl="uv run kaggle kernels list --mine">uv run kaggle kernels list --mine</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>自己的 Notebook 一行一本，第一欄 <code>ref</code> 就是代號。把它填進上面那一格。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>抓下來。<span class="dur">多久：約 1 分鐘</span></p>
+      <div class="type"><p><b class="lab type-l">打什麼</b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdPull">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdPull" data-tpl="uv run kaggle kernels pull {id} -p w13 -m">uv run kaggle kernels pull 你的帳號/名字 -p w13 -m</pre></div>
+      <div class="see"><p><b class="lab see-l">應該看到</b></p>
+      <pre class="term">Source code and metadata downloaded to w13</pre>
+      <p><code>w13</code> 資料夾裡會有兩個檔：<code class="ipynb">w13/名字.ipynb</code>（程式）與 <code>kernel-metadata.json</code>（設定；比賽資料、不公開、不開網路都已經填好，不用改）<span class="tag">動手規格 §〇 C2</span>。</p></div></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>改一行：用編輯器打開 <code>spaceship</code> 資料夾底下的 <code class="ipynb">w13/名字.ipynb</code>，照下面改，存檔 <span class="tag">動手規格 §〇 C2</span>。<span class="dur">多久：約 2 分鐘</span></p>
+      <div class="type"><p><b class="lab type-l">打什麼</b></p>
+      <div class="panel" id="editHow" aria-live="polite"><p>先在上面選一個設定。</p></div></div>
+      <p class="see"><b class="lab see-l">應該看到</b>檔案存好了，只有那一行不一樣。<span class="wn">⚠️ 用記事本改這個檔、存檔的編碼，沒在 Windows 試過</span>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>推回去跑。<span class="dur">多久：約 1 分鐘</span></p>
+      <div class="type"><p><b class="lab type-l">打什麼</b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdPush">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdPush" data-tpl="uv run kaggle kernels push -p w13">uv run kaggle kernels push -p w13</pre></div>
+      <div class="see"><p><b class="lab see-l">應該看到</b>（版本號每推一次加一）</p>
+      <pre class="term" id="seePush" data-tpl="Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/{id}">Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/你的帳號/名字</pre></div></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>等它跑完、看結果。先打 <code>status</code>，看到 <code>COMPLETE</code> 再打 <code>logs</code>。<span class="dur">多久：實測約 50 秒</span></p>
+      <div class="type"><p><b class="lab type-l">打什麼</b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdStatus">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdStatus" data-tpl="uv run kaggle kernels status {id}">uv run kaggle kernels status 你的帳號/名字</pre>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdLogs">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdLogs" data-tpl="uv run kaggle kernels logs {id}">uv run kaggle kernels logs 你的帳號/名字</pre></div>
+      <div class="see"><p><b class="lab see-l">應該看到</b><code>status</code> 先是 <code>has status "KernelWorkerStatus.RUNNING"</code>，老師那次大約 50 秒後變成 <code>KernelWorkerStatus.COMPLETE</code> <span class="tag">動手規格 §〇 C2</span>。</p>
+      <p><code>logs</code> 印出執行紀錄，一行一筆，外面包著 <code>{"stream_name":"stdout","time":…,"data":"…"}</code>，程式印的十行都在 <code>data</code> 裡。後面幾行 <code>stderr</code> 的 SyntaxWarning 與 NbConvertApp 是 Kaggle 自己轉檔印的，不是錯誤 <span class="tag">動手規格 §〇 C2</span>。</p>
+      <div class="panel" id="logExpect" aria-live="polite"><p>先在上面選一個設定，這裡會告訴你 <code>data</code> 裡要對哪兩個數字。</p></div>
+      <p class="small"><span class="wn">⚠️ logs 把中文印到 Windows 終端機會不會亂碼，沒在 Windows 試過</span>。看不懂或出錯，就打開上一步（第二部分第 4 步 push）印出來的網址，在網頁上看輸出 <span class="tag">動手規格 §〇 C2</span>。</p></div></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>抓答案檔、交出去。交出去與看分數，沿用 W11 的指令（W11 與 11/24 下午驗過，這次老師沒有再交）。<span class="dur">多久：約 2 分鐘</span></p>
+      <div class="type"><p><b class="lab type-l">打什麼</b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdOutput">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdOutput" data-tpl="uv run kaggle kernels output {id} -p w13/out">uv run kaggle kernels output 你的帳號/名字 -p w13/out</pre>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdSubmit">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdSubmit" data-tpl="uv run kaggle competitions submit -c spaceship-titanic -f w13/out/submission.csv -m &quot;{label}&quot;">uv run kaggle competitions submit -c spaceship-titanic -f w13/out/submission.csv -m "你選的設定"</pre>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdSubs">複製</button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdSubs" data-tpl="uv run kaggle competitions submissions -c spaceship-titanic">uv run kaggle competitions submissions -c spaceship-titanic</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b><code>output</code> 會下載 <code>submission.csv</code> 與一個 <code>.log</code> 檔 <span class="tag">動手規格 §〇 C2</span>。也可以回網頁，用第 4 節的面板交（Notebook Version 選最新那一版）<span class="tag">動手規格 §〇 C2</span>。老師只量過預設設定的公開分數，其他的是你自己量的 <span class="tag">動手規格 §〇 B</span>。一天最多交 10 次。把改了什麼、這次的五輪平均、這次的公開分數填進<a href="#s6">記錄卡</a>。</p></li>
+  </ol>
+</div>
+  <p class="note">卡住了查<a href="#faq">卡關總表</a>（命令列那一組）。</p>
+  <label class="check"><input type="checkbox" data-ck="p2"><span>在 <code>logs</code>（走備案的人看 Notebook 網頁的輸出）對到了這個設定的「五輪平均」；這一次也交出去了。</span></label>
+</section>
+
+<!-- ============================== wrap ============================== -->
+<section class="sec" id="wrap">
+  <h2>收尾：記錄卡、想一想</h2>
+<div class="sub" id="s6">
+  <h3>記錄卡</h3>
+  <p class="lead">自己填三格：我改了什麼、自己估的分數、公開分數。下面會自動算兩者差多少。這張卡不會存起來、也不會上傳；按「複製記錄」把整張卡變成文字，貼到老師說的地方。怎麼交，聽老師當堂說明。</p>
+  <div class="form">
+    <label for="recWhat">我改了什麼<input id="recWhat" class="txt" type="text" autocomplete="off" spellcheck="false" placeholder="例如 TREES = 100"></label>
+    <label for="recEst">自己估的分數（五輪平均）<input id="recEst" class="txt num" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 0.8119"></label>
+    <label for="recPub">公開分數（Kaggle 給的）<input id="recPub" class="txt num" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 0.80126"></label>
+  </div>
+  <div class="panel" aria-live="polite"><p>自己估的減公開分數：<span class="big" id="recDiff">—</span></p><p class="small" id="recHint">兩格分數都填了，這裡就會算出差多少。</p></div>
+  <div class="form">
+    <label for="recNote">一句話：自己估的分數靠得住嗎？<input id="recNote" class="txt" type="text" autocomplete="off"></label>
+  </div>
+  <p class="small">對照：預設那一份，自己估的 0.8119、公開分數 0.80126，自己估的高約 0.011 <span class="tag cs">內容規格 §〇 J</span>。</p>
+  <div class="codehead"><button type="button" class="btn primary" id="copyRec">複製記錄</button><span class="msg" id="copyRecMsg" aria-live="polite"></span></div>
+</div>
+<div class="sub" id="s8">
+  <h3>想一想（三題，先猜再揭曉）</h3>
+  <p class="lead">答案都在這一頁或概念頁的數字裡。先選一個，再按「揭曉」。</p>
+  <div class="qq">
+    <h3>1. 100 棵自己估的 0.8139，比 300 棵的 0.8119 高。交上去，公開分數一定比較高嗎？</h3>
+    <div class="opts">
+      <button type="button" class="opt" aria-pressed="false">一定比較高</button>
+      <button type="button" class="opt" data-ok="1" aria-pressed="false">不一定</button>
+      <button type="button" class="opt" aria-pressed="false">一定比較低</button>
+    </div>
+    <div class="qbar"><button type="button" class="btn primary rv">揭曉</button><span class="yours"></span></div>
+    <div class="ans" hidden><p>不一定。兩個只差 0.002，比換切法造成的晃動（0.004 左右 <span class="tag cs">內容規格 §〇 D</span>）還小，只憑自己估的分數分不出誰比較好 <span class="tag cs">內容規格 §〇 F</span>（<a href="concept-ab.html#s5">概念頁第 5 節</a>、<a href="concept-ab.html#s7">第 7 節</a>）。100 棵交上去拿幾分，老師沒有量過，要你們自己交了才知道 <span class="tag">動手規格 §〇 D</span>。</p></div>
+  </div>
+  <div class="qq">
+    <h3>2. 為什麼用預設設定，大家交上去的公開分數應該都一樣？</h3>
+    <div class="opts">
+      <button type="button" class="opt" aria-pressed="false">Kaggle 會把同一班的分數平均</button>
+      <button type="button" class="opt" data-ok="1" aria-pressed="false">同一支程式、同一份資料、同一個設定，寫出來的答案檔都一樣</button>
+      <button type="button" class="opt" aria-pressed="false">因為大家用同一個帳號交</button>
+    </div>
+    <div class="qbar"><button type="button" class="btn primary rv">揭曉</button><span class="yours"></span></div>
+    <div class="ans" hidden><p>程式裡切法和模型的亂數種子都固定是 0（<code>random_state=0</code>），同樣的程式、資料和設定，每次算出一樣的結果 <span class="wn">⚠️ 一般說法</span>。實跑時，預設設定產出的答案檔跟老師交的那一份完全相同（雜湊相同）<span class="tag">動手規格 §〇 B</span>，所以交出去應該也是 0.80126 <span class="tag cs">內容規格 §〇 J</span>。</p></div>
+  </div>
+  <div class="qq">
+    <h3>3. 1000 棵自己估的 0.8003，比 300 棵的 0.8119 還低。樹多了，為什麼反而低？</h3>
+    <div class="opts">
+      <button type="button" class="opt" aria-pressed="false">1000 棵沒跑完</button>
+      <button type="button" class="opt" data-ok="1" aria-pressed="false">樹太多，開始把練習題背起來（過度擬合）</button>
+      <button type="button" class="opt" aria-pressed="false">1000 棵用的欄比較少</button>
+    </div>
+    <div class="qbar"><button type="button" class="btn primary rv">揭曉</button><span class="yours"></span></div>
+    <div class="ans" hidden><p>1000 棵在練習題上衝到 0.9825 <span class="tag cs">內容規格 §〇 F</span>，沒看過的題反而掉到 0.8003 <span class="tag">動手規格 §〇 B</span>。練習題越來越高、沒看過的題往下掉，就是背答案，也就是過度擬合（<a href="concept-ab.html#s4">概念頁第 4 節</a>、<a href="concept-ab.html#s7">第 7 節</a>）。</p></div>
+  </div>
+</div>
+  <label class="check"><input type="checkbox" data-ck="wrap"><span>記錄卡三格填好、複製了；想一想三題都揭曉過。</span></label>
+</section>
+
+<!-- ============================== faq ============================== -->
+<section class="sec" id="faq">
+  <h2>卡關總表（可以搜尋）</h2>
+  <p class="why">先找跟你畫面最像的那一種：把畫面上的字貼進搜尋框找。照做還是不行，請舉手。</p>
+  <input type="search" class="search" id="q" placeholder="貼上錯誤訊息或關鍵字，例如 train.csv、紅字、RUNNING、Authentication" aria-label="搜尋卡關對照">
+  <p class="nomatch" id="nomatch">表上沒有這一條：把完整的錯誤訊息貼給 AI agent（照下面三條），或舉手叫老師。</p>
+  <div class="tw"><table id="faq-table">
+    <tr><th>看到什麼</th><th>先做這個</th></tr>
+    <tr><td colspan="2"><b>網頁那一部分</b></td></tr>
+    <tr><td>紅字最後寫「找不到 train.csv」：<code>AssertionError: 找不到 train.csv：右邊 Input 要有 Spaceship Titanic｜train.csv not found: add Spaceship Titanic under Input</code> <span class="tag">動手規格 §〇 A</span></td><td>從比賽頁 Code 分頁開的新 Notebook，右邊欄 Input 底下會自動掛好 Spaceship Titanic；沒有的話請舉手 <span class="tag">動手規格 §〇 C</span>。</td></tr>
+    <tr><td>出現別的紅字</td><td>可能是貼的時候少了幾行或多了字。把整格刪掉，回<a href="#s2">第 2 步</a>按「複製程式」重貼一次，再執行。</td></tr>
+    <tr><td>改完設定之後出現紅字</td><td>先看那兩行。<code>TREES</code> 後面是第二部分列的整數，不加引號；<code>COLUMNS</code> 後面是清單上的小寫字，兩邊要有半形雙引號，例如 <code>"raw10"</code> <span class="tag">動手規格 §〇 A</span>。還是不行，就把程式格清空，重貼原本的程式，再只改一個地方。</td></tr>
+    <tr><td>按了執行，看不到輸出</td><td>輸出在那一格的正下方；格子很長，要往下捲才看得到。按下 Run All 之後要先等 Waiting for Jupyter…，大約十到三十秒後才開始跑 <span class="tag">動手規格 §〇 C</span>。</td></tr>
+    <tr><td>分數不是 0.80126</td><td>先核對三件事：兩行設定有沒有改回預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>）；輸出是不是最新一次（五輪平均是 0.8119）<span class="tag">動手規格 §〇 B</span>；交的是不是剛存的那個版本（面板的 Notebook Version 是最新那一版）<span class="tag">動手規格 §〇 C</span>。0.80126 是預設設定的核對值；有改過設定，公開分數可能不一樣，記下 Kaggle 實際給的那個（第二部分）。</td></tr>
+    <tr><td>交不出去</td><td>先看 Submit to Competition 面板上寫今天還剩幾次 <span class="tag">動手規格 §〇 C</span>。剩 0 次就是交滿 10 次了，明天再交 <span class="tag">動手規格 §〇 B</span>；還有次數卻交不出去，把錯誤原文留著，舉手。</td></tr>
+    <tr><td colspan="2"><b>命令列那一部分</b></td></tr>
+    <tr><td>命令列走不通（沒有 <code>spaceship</code> 資料夾、沒登入、指令出錯）</td><td>教室電腦沒有 W11 的 <code>spaceship</code> 資料夾、沒登入、或指令出錯的人，不必卡在這裡。回到第一部分那本 Notebook，在網頁上直接改程式第 3 行或第 4 行（開頭寫著 <code>TREES =</code> 或 <code>COLUMNS =</code> 的那一行，一次只改一行），再照第一部分的 Run All（第 3 步）、Save Version 與交出去（第 4 步）做一次。跑的是同一支程式、同一份資料，「五輪平均」應該跟第二部分表上同一種設定的數字一樣 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 這條備案用到的按鈕都在第一部分走過（最後按下送出除外），但「改了設定再從網頁跑」這個組合老師沒有實際做過（十種設定的數字是用命令列推上去量的）</span>。</td></tr>
+    <tr><td>印出 <code>Authentication required</code></td><td>還沒登入。照 W11 第 2 步，打 <code>uv run kaggle auth login</code> <span class="tag">動手規格 §〇 C2</span>。</td></tr>
+    <tr><td>找不到 <code>kaggle</code> 或 <code>uv</code></td><td>可能不在 <code>spaceship</code> 資料夾裡，或這台電腦沒裝過。先進到那個資料夾再打；這台電腦沒有，就照 W11 回家作業頁第 0–2 步重建 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 教室的 Windows 電腦上有沒有 W11 那個資料夾，沒在 Windows 試過</span>。</td></tr>
+    <tr><td><code>status</code> 一直是 RUNNING</td><td>老師那次大約 50 秒跑完。等一分鐘再打一次；<code>TREES = 1000</code> 比較久 <span class="tag">動手規格 §〇 C2</span> <span class="tag">動手規格 §〇 B</span>。</td></tr>
+    <tr><td>logs 一堆符號或亂碼</td><td>一堆符號是正常的：每一行外面包著 <code>{"stream_name":…}</code>，程式印的字在 <code>data</code> 裡。看不懂或亂碼，就打開上一步（第二部分第 4 步 push）印出來的網址，在網頁上看輸出 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 中文在 Windows 終端機會不會亂碼，沒在 Windows 試過</span>。</td></tr>
+    <tr><td>命令列交不出去</td><td>可能是今天已經交滿 10 次；回網頁的 Submit to Competition 面板看還剩幾次 <span class="tag">動手規格 §〇 B</span>。還有次數卻交不出去，把錯誤原文留著，舉手。</td></tr>
+  </table></div>
+  <h3>問 AI 可以，但照這三條</h3>
+  <ol>
+    <li><b>把事實給足</b>：你打的完整指令（或按了哪個鈕）、原本預期看到什麼、實際看到的完整錯誤原文、你改了哪一行設定。</li>
+    <li><b>帳號密碼、登入用的金鑰不給 AI。</b>貼指令或錯誤訊息之前先看一眼，有這類東西就遮掉；代號那一段可以換回「你的帳號/名字」。</li>
+    <li><b>先猜、記錄卡自己來</b>：可以問 AI「這個錯誤是什麼意思」，別叫它直接給分數——記錄卡要寫的是你自己量到的數字。</li>
+  </ol>
+</section>
+
+<!-- ============================== basics ============================== -->
+<section class="sec" id="basics">
+  <h2>基礎知識補給站：看不懂某個詞，來這裡查</h2>
+  <p class="why">做步驟的時候不用先讀完這一節。想看會動的版本，去<a href="concept-ab.html">概念頁</a>。</p>
+  <h3>Notebook</h3>
+  <p>Kaggle 網站上可以直接跑程式的網頁。程式在 Kaggle 的機器上跑，這支程式不用開網路、不用 GPU <span class="tag">動手規格 §〇 B</span>。從比賽頁 Code 分頁開的新 Notebook，比賽資料已經自動掛好 <span class="tag">動手規格 §〇 C</span>。</p>
+  <h3>存版本（Save Version）</h3>
+  <p>Version Type 預設是 Save &amp; Run All (Commit)，底下小字寫 Run a fresh copy of your notebook and save the output：整本重新跑一次，把輸出存下來。交件交的是某一個版本寫出的 <code>submission.csv</code>，所以要先存版本再交 <span class="tag">動手規格 §〇 C</span>。</p>
+  <h3>答案檔（submission.csv）</h3>
+  <p>程式最後一段寫出的檔：test.csv 的 4,277 人一人一列，裡面是我們猜的答案，不是正確答案。交件面板寫「Your submission should be a CSV file with 4277 rows and a header.」<span class="tag">動手規格 §〇 A</span> <span class="tag">動手規格 §〇 C</span>（<a href="concept-ab.html#s11">概念頁第 11 節</a>）。</p>
+  <h3>自己估的分數與公開分數</h3>
+  <p>自己估的分數＝把 train.csv 切五份、輪流留一份當考題，五輪的平均；公開分數＝Kaggle 用整份 test.csv 算的。兩個考的是不同的人，所以不一樣：預設設定是 0.8119 與 0.80126 <span class="tag">動手規格 §〇 B</span> <span class="tag">動手規格 §〇 C</span>（<a href="concept-ab.html#s5">概念頁第 5 節</a>、<a href="concept-ab.html#s11">第 11 節</a>）。</p>
+  <h3>命令列與 <code>uv run</code></h3>
+  <p>命令列是在終端機裡打字下指令，不用滑鼠點。這一頁的指令都在 W11 的 <code>spaceship</code> 資料夾裡打，前面帶 <code>uv run</code>，用的是那個資料夾裡的 Kaggle 命令列（老師實測的版本是 2.2.5）<span class="tag">動手規格 §〇 C2</span>。</p>
+  <h3><code>.ipynb</code> 與 <code>kernel-metadata.json</code></h3>
+  <p><code>kernels pull</code> 抓下來的兩個檔：<code>.ipynb</code> 是 Notebook 的程式，<code>kernel-metadata.json</code> 是設定（比賽資料、不公開、不開網路都已經填好）。<code>.ipynb</code> 裡引號前面有反斜線，像 <code>COLUMNS = \"all15\"</code>，只改引號裡面的字 <span class="tag">動手規格 §〇 C2</span>。</p>
+</section>
+
+<!-- ============================== terms ============================== -->
+<section class="sec" id="terms">
+  <h2>名詞小抄</h2>
+  <div class="tw"><table id="terms-table">
+    <tr><th>名詞</th><th>英文</th><th>一句話</th></tr>
+    <tr><td>筆記本</td><td>Notebook</td><td>Kaggle 上可以直接跑程式的網頁</td></tr>
+    <tr><td>存版本</td><td>Save Version</td><td>整本重新跑一次、把輸出存下來</td></tr>
+    <tr><td>答案檔</td><td>submission file</td><td><code>submission.csv</code>，test.csv 一人一列</td></tr>
+    <tr><td>自己估的分數</td><td>our own estimate</td><td>切五份、輪流留一份當考題的五輪平均</td></tr>
+    <tr><td>公開分數</td><td>public score</td><td>Kaggle 用整份 test.csv 算的分數</td></tr>
+    <tr><td>輪</td><td>round</td><td>切五份之後的一次考試；一共五輪</td></tr>
+    <tr><td>接力幾棵樹</td><td><code>TREES</code></td><td>程式第 3 行的設定</td></tr>
+    <tr><td>用哪些欄</td><td><code>COLUMNS</code></td><td>程式第 4 行的設定</td></tr>
+    <tr><td>過度擬合</td><td>overfitting</td><td>把練習題背起來，沒看過的題反而變差</td></tr>
+    <tr><td>命令列、終端機</td><td>command line、terminal</td><td>打字下指令的地方</td></tr>
+    <tr><td>抓下來／推回去</td><td>pull／push</td><td><code>kernels pull</code> 抓 Notebook 到自己的電腦；<code>kernels push</code> 送回 Kaggle 跑</td></tr>
+    <tr><td>執行紀錄</td><td>logs</td><td><code>kernels logs</code> 印出來的東西，程式印的字在 <code>data</code> 裡</td></tr>
+  </table></div>
+</section>
+
+<footer class="sec" id="refs">
+  <h2>沒驗的與出處</h2>
+  <h3>沒驗的六件</h3>
+  <ol>
+    <li>網頁那條路：貼上程式的那一下、按下送出之後的畫面，沒有實際做過（其餘已實走）。命令列那條路：沒在 Windows 試過 <span class="tag">動手規格 §〇 D</span>。</li>
+    <li>沒做手機驗證的帳號，能不能執行 Notebook、能不能交件，沒試過；官方說明寫，Notebook 要開網路或用 GPU 才需要先做手機驗證，這支程式兩樣都不用 <span class="tag">動手規格 §〇 C</span> <span class="tag">動手規格 §〇 D</span>。</li>
+    <li>三四十人同一堂課同時跑，會不會排隊或被限流，沒試過 <span class="tag">動手規格 §〇 D</span>。</li>
+    <li>預設以外的九種設定，交上去的公開分數沒有量過 <span class="tag">動手規格 §〇 D</span>。</li>
+    <li>兩個設定同時改的組合沒有量過 <span class="tag">動手規格 §〇 D</span>。</li>
+    <li>比賽規則第 8 條（程式要分享須公開在 Kaggle）：這一頁把程式直接放在課程網，嚴格照字面最穩的做法是老師把它發成這場比賽底下的公開 Notebook，學生按「複製再改」。要不要公開由老師決定，還沒定 <span class="tag">動手規格 §〇 D</span>。</li>
+  </ol>
+  <h3>出處</h3>
+  <ul>
+    <li>本頁的程式、數字、輸出字樣、指令只取自同資料夾 <code>動手頁規格.md</code>（v5，2026-11-30）§〇，標籤「動手規格 §〇 A」到「§〇 D」就是那一格。</li>
+    <li>程式正本：同資料夾 <code>handson_cell.py</code>。實跑結果：<code>runs/handson-verify.json</code>（2026-11-24 晚在 Kaggle Notebook 上跑，十種設定的五輪平均與預設設定印出的全文）。</li>
+    <li>紫色標籤「內容規格 §〇 x」是概念頁那份 <code>內容規格.md</code> 的那一格（概念頁：<a href="concept-ab.html">concept-ab.html</a>）。</li>
+  </ul>
+  <p>這一頁沒有連任何外部資源、不收集任何資料；記錄卡和代號那一格只在你的畫面上，不會存起來。</p>
+</footer>
+</main>
+
+<script>
+"use strict";
+/* DATA-BEGIN：嚴格 JSON，check_handson.py 會逐值對 runs/handson-verify.json */
+const D = {
+ "runs": [
+  {"trees": 1, "columns": "all15", "mean": "0.7837", "seconds": 1.3},
+  {"trees": 3, "columns": "all15", "mean": "0.7896", "seconds": 0.5},
+  {"trees": 10, "columns": "all15", "mean": "0.7919", "seconds": 0.6},
+  {"trees": 30, "columns": "all15", "mean": "0.8011", "seconds": 1.2},
+  {"trees": 100, "columns": "all15", "mean": "0.8139", "seconds": 3.2},
+  {"trees": 300, "columns": "all15", "mean": "0.8119", "seconds": 7.8},
+  {"trees": 1000, "columns": "all15", "mean": "0.8003", "seconds": 23.6},
+  {"trees": 300, "columns": "raw10", "mean": "0.7921", "seconds": 7.0},
+  {"trees": 300, "columns": "plus_total", "mean": "0.7912", "seconds": 7.2},
+  {"trees": 300, "columns": "plus_cabin", "mean": "0.8095", "seconds": 7.6}],
+ "default_index": 5,
+ "wobble": "0.004",
+ "n_columns": {"raw10": 10, "plus_total": 11, "plus_cabin": 14, "all15": 15}
+};
+/* DATA-END */
+
+/* LOGIC-BEGIN：純邏輯，不碰畫面、不含要顯示的字 */
+const toUnits = s => Math.round(Number(s) * 10000);
+function compareDir(mean, base) {
+  const a = toUnits(mean), b = toUnits(base);
+  return a > b ? "up" : (a < b ? "down" : "same");
+}
+function gap3(mean, base) {
+  return (Math.round(Math.abs(toUnits(mean) - toUnits(base)) / 10) / 1000).toFixed(3);
+}
+function withinWobble(mean, base, wobble) {
+  return Math.abs(toUnits(mean) - toUnits(base)) < toUnits(wobble);
+}
+function settingLabel(r, def) {
+  return r.columns === def.columns ? "TREES = " + r.trees : "COLUMNS = \"" + r.columns + "\"";
+}
+/* 第 3 步：在 .ipynb 裡要找哪一串字、改成什麼（.ipynb 裡的引號前面有反斜線）；預設那一種不用改 → null */
+function editPair(r, def) {
+  if (r.trees === def.trees && r.columns === def.columns) return null;
+  if (r.columns === def.columns) return { kind: "trees", find: "TREES = " + def.trees, to: "TREES = " + r.trees };
+  return { kind: "columns", find: "COLUMNS = \\\"" + def.columns + "\\\"", to: "COLUMNS = \\\"" + r.columns + "\\\"" };
+}
+/* 交件指令 -m 後面那一句 */
+function submitLabel(r, def) {
+  return r.columns === def.columns ? "trees " + r.trees : "columns " + r.columns;
+}
+/* 使用者填的代號：去掉前後空白；貼整個網址也接受，只留 kaggle.com/code/ 後面兩段 */
+function normId(text) {
+  let t = String(text).trim();
+  const k = t.indexOf("kaggle.com/code/");
+  if (k >= 0) t = t.slice(k + "kaggle.com/code/".length);
+  t = t.split(/[?#\s]/)[0].replace(/^\/+|\/+$/g, "");
+  const parts = t.split("/").filter(Boolean);
+  return parts.length >= 2 ? parts[0] + "/" + parts[1] : "";
+}
+function fillTpl(tpl, id, label) {
+  return tpl.split("{id}").join(id).split("{label}").join(label);
+}
+function parseScore(text) {
+  const t = String(text).trim().replace(",", ".");
+  const m = /^(0|1)?\.(\d{1,6})$/.exec(t) || /^(0|1)$/.exec(t);
+  if (!m) return null;
+  const dec = m[2] ? m[2].length : 0;
+  const v = Math.round(Number(t.startsWith(".") ? "0" + t : t) * Math.pow(10, dec));
+  if (v > Math.pow(10, dec)) return null;
+  return { v, dec };
+}
+function scoreDiff(estText, pubText) {
+  const a = parseScore(estText), b = parseScore(pubText);
+  if (!a || !b) return null;
+  const dec = Math.max(a.dec, b.dec);
+  const d = a.v * Math.pow(10, dec - a.dec) - b.v * Math.pow(10, dec - b.dec);
+  const s = (Math.abs(d) / Math.pow(10, dec)).toFixed(dec);
+  return (d > 0 ? "+" : (d < 0 ? "-" : "")) + s;
+}
+/* LOGIC-END */
+
+/* STR-BEGIN：畫面上會顯示的字（雙語版只換這一段） */
+const S = {
+  tagTitles: {
+    "動手規格 §〇 A": "動手頁規格 §〇 A．學生貼的程式",
+    "動手規格 §〇 B": "動手頁規格 §〇 B．在 Kaggle Notebook 上實跑的結果",
+    "動手規格 §〇 C": "動手頁規格 §〇 C．Kaggle 網頁上的操作（實際點過）",
+    "動手規格 §〇 C2": "動手頁規格 §〇 C2．用命令列改設定、送到 Kaggle 上再跑一次（實際走過）",
+    "動手規格 §〇 D": "動手頁規格 §〇 D．沒驗的",
+    "內容規格 §〇 A": "概念頁的內容規格 §〇 A．比賽與資料",
+    "內容規格 §〇 B": "概念頁的內容規格 §〇 B．人寫的規則拿幾分",
+    "內容規格 §〇 D": "概念頁的內容規格 §〇 D．留考題",
+    "內容規格 §〇 E": "概念頁的內容規格 §〇 E．整理欄位",
+    "內容規格 §〇 F": "概念頁的內容規格 §〇 F．很多棵樹接力",
+    "內容規格 §〇 J": "概念頁的內容規格 §〇 J．交上 Kaggle 的分數"
+  },
+  idPh: "你的帳號/名字",
+  namePh: "名字",
+  labelPh: "你選的設定",
+  copied: "已複製。到 Kaggle 的格子裡貼上。",
+  copiedCmd: "已複製。貼到終端機。",
+  copiedRec: "已複製。貼到老師說的地方。",
+  copyFail: "沒辦法自動複製：請用滑鼠選取，再按 Ctrl+C（Mac 是 ⌘+C）。",
+  dirName: { up: "變高", down: "變低", same: "不變" },
+  pickQ: lab => `你選的是 ${lab}。自己估的分數，會比預設的 0.8119 高還是低？`,
+  result: (lab, r, dir, gap, small, secs, tg) =>
+    `<h4>${lab}：自己估的分數 ${r.mean} ${tg("動手規格 §〇 B")}</h4>` +
+    `<p>預設是 0.8119。` +
+    (dir === "same" ? `這就是預設，跟第 3 節一樣。` : `${dir === "up" ? "變高" : "變低"}了，差約 ${gap}。`) +
+    (small ? `這個差距比換切法造成的晃動（0.004 左右）還小，只憑這個分數分不出誰比較好 ${tg("內容規格 §〇 D")}。` : ``) +
+    `那一次大約跑 ${secs} 秒。</p>`,
+  verdict: (guess, ok) => `<p>你猜「${guess}」：${ok ? "猜對了。" : "沒猜中，再對照上面的數字。"}</p>`,
+  editNone: `<p>先在上面選一個設定。</p>`,
+  editDefault: `<p>你選的是預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>），這一步不用改。想看分數怎麼變，在上面換一個設定。</p>`,
+  editTrees: (find, to) => `<p>找到 <code class="find">${find}</code>（整個檔只出現一次），改成 <code class="to">${to}</code>。</p>`,
+  editCols: (find, to) => `<p>找到 <code class="find">${find}</code>，改成 <code class="to">${to}</code>。這個檔裡引號前面有反斜線 <code>\\</code>，只改引號裡面的字。</p>`,
+  logNone: `<p>先在上面選一個設定，這裡會告訴你 <code>data</code> 裡要對哪兩個數字。</p>`,
+  logExpect: (r, ncol, isTrees, tg) => `<p>對一下 <code>data</code> 裡的兩個數字：${isTrees ? `「接力 ${r.trees} 棵」` : `「用了 ${ncol} 欄」`}，與「五輪平均…${r.mean}」${tg("動手規格 §〇 B")}。老師實測把 300 改成 100，<code>data</code> 裡就是「接力 100 棵」與「五輪平均…0.8139」${tg("動手規格 §〇 C2")}。</p>`,
+  recEmpty: "—",
+  recNeed: "兩格分數都填了，這裡就會算出差多少。",
+  recBad: "分數要寫成像 0.8119 這樣的數字（0 到 1 之間）。",
+  recOk: "正的＝自己估的比較高；負的＝公開分數比較高。",
+  recTitle: "W13 動手記錄卡",
+  recWhat: "我改了什麼",
+  recEst: "自己估的分數",
+  recPub: "公開分數",
+  recDiff: "自己估的減公開分數",
+  recNote: "自己估的分數靠得住嗎",
+  recBlank: "（沒填）",
+  picked: "選好了，按「揭曉」看答案。",
+  noPick: "沒選也可以看答案。",
+  right: "這個選項對。",
+  wrong: "再對照下面的解釋。",
+  progress: (n, all) => `完成 ${n}／${all}`
+};
+/* STR-END */
+
+/* 畫面 */
+const $ = q => document.querySelector(q);
+const $$ = q => Array.from(document.querySelectorAll(q));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+const tg = cell => `<span class="tag${cell.indexOf("§〇") > 0 && !/^動手|^Hands/.test(cell) ? " cs" : ""}" title="${esc(S.tagTitles[cell] || cell)}">${esc(cell)}</span>`;
+function titleTags() { $$(".tag").forEach(t => { if (!t.title) t.title = S.tagTitles[t.textContent.trim()] || t.textContent.trim(); }); }
+
+$("#themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+});
+
+/* 複製 */
+function copyText(text, msgEl, okMsg) {
+  const done = ok => { msgEl.textContent = ok ? okMsg : S.copyFail; };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    done(ok);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => done(true), fallback);
+  } else {
+    fallback();
+  }
+}
+$("#copyCode").addEventListener("click", () => copyText($("#codeBox").textContent, $("#copyCodeMsg"), S.copied));
+$$(".btn.cpy").forEach(b => b.addEventListener("click", () => {
+  copyText(document.getElementById(b.getAttribute("data-for")).textContent, b.parentElement.querySelector(".msg"), S.copiedCmd);
+}));
+
+/* 先猜再揭曉（第 4 節：點選項就揭曉） */
+$$(".guess").forEach(g => {
+  if (g.id === "pickGuess") return;
+  const opts = Array.from(g.querySelectorAll(".opt"));
+  opts.forEach(b => b.addEventListener("click", () => {
+    opts.forEach(x => {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      x.classList.toggle("right", x.hasAttribute("data-ok"));
+      x.classList.toggle("wrong", x === b && !x.hasAttribute("data-ok"));
+    });
+    g.querySelector(".ans").hidden = false;
+  }));
+});
+
+/* 第 5 節：選設定、代號、六步的指令 */
+const DEF = D.runs[D.default_index];
+let cur = -1;
+function renderSteps() {
+  const id = normId($("#nbId").value);
+  const shownId = id || S.idPh;
+  const name = id ? id.split("/")[1] : S.namePh;
+  const r = cur >= 0 ? D.runs[cur] : null;
+  const label = r ? submitLabel(r, DEF) : S.labelPh;
+  $$("[data-tpl]").forEach(el => { el.textContent = fillTpl(el.getAttribute("data-tpl"), shownId, label); });
+  $$("code.ipynb").forEach(el => { el.textContent = "w13/" + name + ".ipynb"; });
+  if (!r) {
+    $("#editHow").innerHTML = S.editNone;
+    $("#logExpect").innerHTML = S.logNone;
+    return;
+  }
+  const e = editPair(r, DEF);
+  $("#editHow").innerHTML = !e ? S.editDefault : (e.kind === "trees" ? S.editTrees(esc(e.find), esc(e.to)) : S.editCols(esc(e.find), esc(e.to)));
+  $("#logExpect").innerHTML = S.logExpect(r, D.n_columns[r.columns], r.columns === DEF.columns, tg);
+}
+function resetPick() {
+  $$("#pickOpts .opt").forEach(x => { x.setAttribute("aria-pressed", "false"); x.classList.remove("right", "wrong"); });
+  $("#pickRes").hidden = true;
+  $("#pickOut").innerHTML = "";
+}
+$$(".btn.set").forEach(b => b.addEventListener("click", () => {
+  cur = Number(b.getAttribute("data-i"));
+  $$(".btn.set").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  const r = D.runs[cur];
+  $("#pickQ").innerHTML = S.pickQ(esc(settingLabel(r, DEF)));
+  $("#pickGuess").classList.remove("hidden");
+  resetPick();
+  renderSteps();
+  if (!$("#recWhat").value.trim() || $("#recWhat").dataset.auto === "1") {
+    $("#recWhat").value = settingLabel(r, DEF);
+    $("#recWhat").dataset.auto = "1";
+  }
+}));
+$$("#pickOpts .opt").forEach(b => b.addEventListener("click", () => {
+  if (cur < 0) return;
+  const r = D.runs[cur];
+  const dir = compareDir(r.mean, DEF.mean);
+  const g = b.getAttribute("data-dir");
+  $$("#pickOpts .opt").forEach(x => {
+    x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    x.classList.toggle("right", x.getAttribute("data-dir") === dir);
+    x.classList.toggle("wrong", x === b && g !== dir);
+  });
+  const small = dir !== "same" && withinWobble(r.mean, DEF.mean, D.wobble);
+  $("#pickOut").innerHTML = S.result(esc(settingLabel(r, DEF)), r, dir, gap3(r.mean, DEF.mean), small, Math.round(r.seconds), tg) + S.verdict(S.dirName[g], g === dir);
+  $("#pickRes").hidden = false;
+}));
+$("#nbId").addEventListener("input", renderSteps);
+renderSteps();
+
+/* 第 6 節：記錄卡（不存、不送出） */
+function updateRec() {
+  const e = $("#recEst").value, p = $("#recPub").value;
+  if (!e.trim() || !p.trim()) { $("#recDiff").textContent = S.recEmpty; $("#recHint").innerHTML = S.recNeed; return; }
+  const d = scoreDiff(e, p);
+  if (d === null) { $("#recDiff").textContent = S.recEmpty; $("#recHint").innerHTML = S.recBad; return; }
+  $("#recDiff").textContent = d;
+  $("#recHint").innerHTML = S.recOk;
+}
+["#recEst", "#recPub"].forEach(id => $(id).addEventListener("input", updateRec));
+$("#recWhat").addEventListener("input", () => { $("#recWhat").dataset.auto = "0"; });
+$("#copyRec").addEventListener("click", () => {
+  const v = id => $(id).value.trim() || S.recBlank;
+  const text = [S.recTitle,
+    S.recWhat + "：" + v("#recWhat"),
+    S.recEst + "：" + v("#recEst"),
+    S.recPub + "：" + v("#recPub"),
+    S.recDiff + "：" + $("#recDiff").textContent,
+    S.recNote + "：" + v("#recNote")].join("\n");
+  copyText(text, $("#copyRecMsg"), S.copiedRec);
+});
+updateRec();
+
+/* 進度條：勾選只留在畫面上，不存、不上傳 */
+const ckBoxes = $$("input[data-ck]");
+function paintProgress() {
+  let n = 0;
+  ckBoxes.forEach(b => { b.parentNode.classList.toggle("done", b.checked); if (b.checked) n++; });
+  $("#plbl").textContent = S.progress(n, ckBoxes.length);
+  $("#pbar").style.width = (ckBoxes.length ? 100 * n / ckBoxes.length : 0) + "%";
+}
+ckBoxes.forEach(b => b.addEventListener("change", paintProgress));
+$("#preset").addEventListener("click", () => { ckBoxes.forEach(b => { b.checked = false; }); paintProgress(); });
+paintProgress();
+
+/* 卡關總表搜尋（分組標題列跟著顯示） */
+$("#q").addEventListener("input", () => {
+  const v = $("#q").value.trim().toLowerCase();
+  const rows = $$("#faq-table tr").slice(1);
+  let shown = 0;
+  rows.forEach(r => {
+    const head = r.cells.length === 1;
+    const txt = r.textContent.toLowerCase();
+    const hit = !v || head || txt.indexOf(v) >= 0 || v.split(/\s+/).filter(w => w.length > 1).some(w => txt.indexOf(w) >= 0);
+    r.style.display = hit ? "" : "none";
+    if (hit && !head) shown++;
+  });
+  $("#nomatch").style.display = (v && !shown) ? "block" : "none";
+});
+
+/* 第 8 節：三題 */
+$$(".qq").forEach(div => {
+  const opts = Array.from(div.querySelectorAll(".opt"));
+  let pk = null;
+  opts.forEach(b => b.addEventListener("click", () => {
+    pk = b;
+    opts.forEach(x => { x.setAttribute("aria-pressed", x === b ? "true" : "false"); x.classList.remove("right", "wrong"); });
+    div.querySelector(".ans").hidden = true;
+    div.querySelector(".yours").textContent = S.picked;
+  }));
+  div.querySelector(".rv").addEventListener("click", () => {
+    opts.forEach(x => {
+      x.classList.toggle("right", x.hasAttribute("data-ok"));
+      x.classList.toggle("wrong", x === pk && !x.hasAttribute("data-ok"));
+    });
+    div.querySelector(".yours").textContent = !pk ? S.noPick : (pk.hasAttribute("data-ok") ? S.right : S.wrong);
+    div.querySelector(".ans").hidden = false;
+  });
+});
+titleTags();
+</script>
+</body>
+</html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-on: Train a Model and Submit It to Kaggle · 動手：自己訓練一個模型，交上 Kaggle</title>
+<meta name="description" content="Introduction to AI, Week 13 hands-on page (bilingual): paste the teacher's code into a Kaggle Notebook, run it, submit, then change one setting and compare. 人工智慧概論第 13 週的動手頁：在 Kaggle Notebook 貼上老師的程式、執行、交出去，再改一個設定比一次。">
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5A7272;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#B7832A; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --dark:#062524; --red:#B0503A; --red-tint:#F7E4DE; --violet:#5B4B9A; --violet-tint:#ECE8F7;
+  --code-bg:#F3F6F5; --code-ink:#1B3433;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Heiti TC",system-ui,sans-serif;
+  --en:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  --mono:Consolas,"Cascadia Mono","SF Mono",Menlo,"DejaVu Sans Mono","Ubuntu Mono","Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#93ADAC;
+    --line:#2A4544; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --dark:#041716; --red:#EC9580; --red-tint:#3D2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+    --code-bg:#0D1F1F; --code-ink:#D5E6E5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#93ADAC;
+  --line:#2A4544; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --dark:#041716; --red:#EC9580; --red-tint:#3D2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+  --code-bg:#0D1F1F; --code-ink:#D5E6E5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--en),var(--zh);font-size:16.5px;line-height:1.7;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}
+code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-size:.92em;background:var(--code-bg);color:var(--code-ink);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--code-bg);color:var(--code-ink);font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto;max-width:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--dark);color:#E6F2F2;padding:28px 0 22px}
+.hero .kicker{font-weight:800;font-size:13px;letter-spacing:.16em;color:#E8B85A}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.25;margin:6px 0 10px;font-weight:900}
+.hero p{margin:6px 0;color:#BFD6D5}
+.hero a{color:#8FE0C9}
+.hero code{background:rgba(230,242,242,.12);color:#F3D08A}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px;color:#BFD6D5}
+.tag{display:inline-block;padding:0 7px;margin:0 2px;border-radius:7px;background:var(--teal-tint);color:var(--teal);font-size:12.5px;font-weight:800;line-height:1.7;white-space:nowrap;vertical-align:1px;font-family:var(--zh);cursor:help}
+.tag.cs{background:var(--violet-tint);color:var(--violet)}
+.hero .tag{background:rgba(92,200,198,.18);color:#8FE0C9}
+.hero .tag.cs{background:rgba(183,168,238,.2);color:#CFC4F5}
+.wn{color:var(--red);font-weight:800}
+.hero .wn{color:#F2A58F}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 20px;margin:20px 0}
+nav.toc h2{font-size:18px;margin:0 0 6px}
+nav.toc ol{margin:0;padding-left:0;list-style:none;columns:2 260px}
+nav.toc li{margin:2px 0}
+nav.toc .n{display:inline-block;width:26px;font-weight:900;color:var(--gold-deep)}
+.toc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:5px 12px;font-size:14.5px;line-height:1.4;flex:0 0 auto;max-width:100%}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#062524}
+.btn[aria-pressed="true"]{background:var(--gold-tint);border-color:var(--gold);color:var(--gold-deep);font-weight:800}
+section.sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:20px 0;scroll-margin-top:16px;min-width:0}
+section.sec h2{font-size:clamp(21px,3.4vw,26px);line-height:1.4;margin:0 0 6px}
+section.sec h2 .n{color:var(--gold-deep);margin-right:8px}
+h3{font-size:18px;margin:18px 0 4px}
+.lead{margin:2px 0 10px;color:var(--ink-soft)}
+.small{font-size:14.5px;color:var(--mist)}
+.note{padding:10px 14px;border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);padding:12px 16px;margin:10px 0;min-width:0;overflow-wrap:anywhere}
+.panel h4{margin:0 0 4px;font-size:16.5px}
+.panel p{margin:4px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl .lab{font-size:15px;font-weight:800;flex:0 0 100%}
+.btn.set{font-family:var(--mono);font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:10px 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tw table{min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td a{white-space:nowrap}
+.tw table.lines{min-width:640px}
+table.lines td:first-child{width:210px}
+table.lines td:first-child code{overflow-wrap:normal;word-break:normal}
+.codehead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.codehead .msg{font-size:14px;color:var(--teal);font-weight:800}
+pre.cell{border:1px solid var(--line);max-height:460px;overflow:auto}
+pre.term{background:var(--dark);color:#D5E6E5;border:1px solid #244443}
+.guess{border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;margin:12px 0;background:var(--surface)}
+.guess .gq{margin:0 0 6px;font-weight:800}
+.guess .gq::before{content:"Guess first／先猜：";color:var(--gold-deep)}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:6px 12px;font-size:15px}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-tint)}
+.opt.right{border-color:var(--teal);background:var(--teal-tint)}
+.opt.wrong{border-color:var(--red);background:var(--red-tint)}
+.ans{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--teal-tint)}
+.ans > p:first-child{margin-top:0}
+.ans > p:last-child{margin-bottom:0}
+.qq{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--surface)}
+.qq h3{margin:0 0 6px;font-size:16.5px}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.qbar .yours{font-size:14px;color:var(--mist)}
+.form{display:grid;gap:10px;margin:10px 0}
+.form label{display:block;font-weight:800;font-size:15px}
+.txt{display:block;width:100%;max-width:100%;min-width:0;margin-top:4px;padding:6px 10px;border:2px solid var(--teal);border-radius:10px;background:var(--surface);font-size:15.5px}
+.txt.num{font-family:var(--mono);max-width:240px}
+.big{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.partbar{margin:30px 0 -6px;padding:8px 16px;border-radius:12px;background:var(--dark);color:#F3D08A;font-weight:900;font-size:17px;letter-spacing:.04em}
+nav.toc li.part{margin:8px 0 2px;font-weight:900;color:var(--teal);font-size:14.5px;break-after:avoid}
+.step{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--surface);min-width:0}
+.step h4{margin:0 0 4px;font-size:16.5px}
+.step p{margin:6px 0}
+.cmdrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+.cmdrow .msg{font-size:14px;color:var(--teal);font-weight:800}
+pre.cmd{border:1px solid var(--teal);margin-top:4px}
+.hidden{display:none!important}
+/* 雙語：英文在前，中文（.zh）緊跟在後 */
+.zh{font-family:var(--zh)}
+p.zh{margin-top:0}
+p.lead + p.lead.zh{margin-top:-6px}
+.panel p + p.zh,.ans p + p.zh,.note + .note.zh{margin-top:-2px}
+.zb{display:block;font-size:.9em;color:var(--ink-soft)}
+.hzh{margin:0 0 8px;font-weight:800;color:var(--ink-soft)}
+section.sec h2 + .hzh{font-size:clamp(17px,2.6vw,20px);margin-top:-4px}
+h3 + .hzh{margin-top:-2px}
+.hero .zh,.hero .zb{color:inherit}
+.hero .h1zh{font-size:clamp(21px,3.6vw,30px);font-weight:900;line-height:1.3;margin:-6px 0 12px;color:#E6F2F2}
+.kicker .zb{letter-spacing:.08em;font-size:12.5px;color:#C9A458}
+.legend .zh{color:#9FBDBC;margin-left:3px}
+nav.toc .zb{display:inline;margin-left:6px;font-size:.88em;color:var(--mist)}
+.btn .zb,.opt .zb{font-size:.86em}
+.btn.primary .zb{color:inherit;opacity:.92}
+.btn[aria-pressed="true"] .zb{color:inherit}
+.ctrl .lab .zb{font-weight:700}
+th .zb{font-size:.86em;font-weight:700}
+.form label .zb{display:inline;margin-left:6px;font-weight:700}
+.panel h4 .zb{font-size:15px}
+.qq h3 .zb{font-size:15.5px;margin-top:2px}
+td a{white-space:normal}
+td a .zb{margin-bottom:4px}
+.lab .zh{font-weight:700;opacity:.85}
+.dur .zh{opacity:.85}
+.part > .zh.zb{font-size:16px;font-weight:800;color:#C9DCDB}
+.part b .zh{letter-spacing:.06em}
+.ptoc .zh{margin-left:3px;font-size:.92em;color:var(--mist)}
+.musts h3 .zh,.check .zb{font-weight:700}
+.stop .zh.zb{font-size:13px}
+.progress .btn .zb{display:inline;margin-left:4px}
+.progress .in{padding-top:6px;padding-bottom:6px}
+.progress .ptoc{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:2px;order:9}
+.progress .bar{flex-basis:120px}
+@media (max-width:760px){.progress .btn{font-size:13px;padding:3px 8px}}
+.step h4 .zb{font-size:15px}
+.partbar + .partbar.zh{margin-top:6px;font-size:15px}
+nav.toc li.part .zb{display:inline}
+footer.sec{color:var(--ink-soft);font-size:14.5px}
+footer.sec h2{font-size:20px;color:var(--ink)}
+footer.sec li{margin:4px 0;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .tw::before{content:"← Swipe the table sideways／表格可以左右滑 →";display:block;font-size:13px;color:var(--gold-deep);font-weight:800;text-align:center;padding:3px 0;border-bottom:1px dashed var(--line)}
+  th{white-space:normal}
+}
+@media (max-width:560px){
+  section.sec,footer.sec{padding:16px 13px}
+  body{font-size:15.5px}
+  .panel{padding:10px 12px}
+  pre{font-size:13px}
+}
+/* ===== AIoT 學生頁那一套元件（照 aiot-course/weeks/w13/student.html） ===== */
+.goal{margin:2px 0 4px;font-weight:700}
+.why{margin:2px 0 10px;color:var(--ink-soft)}
+.progress{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.progress .in{max-width:960px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.bar{flex:1 1 160px;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.progress .lbl{font-weight:800;font-size:14.5px;white-space:nowrap}
+.progress .ptoc{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:14px}
+.progress .ptoc a{text-decoration:none}
+.heronav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.heronav a{color:#F3D08A}
+ol.steps{padding-left:0;list-style:none;counter-reset:st;margin:8px 0}
+ol.steps > li{counter-increment:st;position:relative;padding:4px 0 6px 40px;margin:6px 0;min-width:0}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--teal-tint);color:var(--teal);font-weight:900;display:grid;place-items:center;font-size:15px}
+ol.steps > li > p{margin:2px 0}
+ol.steps .type,ol.steps .see{margin:4px 0;min-width:0}
+ol.steps .type > p,ol.steps .see > p{margin:2px 0}
+.lab{display:inline-block;margin-right:8px;padding:0 8px;border-radius:7px;font-size:13px;font-weight:800;letter-spacing:.04em;line-height:1.6;vertical-align:1px}
+.do-l{background:var(--teal-tint);color:var(--teal)}
+.type-l{background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line)}
+.see-l{background:var(--gold-tint);color:var(--gold-deep)}
+.dur-l{background:var(--violet-tint);color:var(--violet)}
+.dur{display:inline-block;margin-left:8px;padding:0 8px;border-radius:7px;background:var(--violet-tint);color:var(--violet);font-size:13.5px;font-weight:700}
+.dur::before{content:"⏱ "}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 2px;padding:10px 14px;border-radius:12px;background:var(--teal-tint);border:1px solid var(--teal);font-weight:700}
+.check input{width:22px;height:22px;margin-top:3px;flex:0 0 auto;accent-color:var(--teal)}
+.check.done{opacity:.75}
+.check > span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.warn{padding:10px 14px;border-left:4px solid var(--red);background:var(--red-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.musts{border:2px solid var(--red);border-radius:16px;padding:12px 16px 6px;margin:14px 0;background:var(--red-tint)}
+.musts h3{margin:0 0 6px;color:var(--red);font-size:18px}
+.musts ol{margin:0;padding-left:0;list-style:none;counter-reset:m}
+.musts li{counter-increment:m;position:relative;padding:2px 0 8px 36px}
+.musts li::before{content:counter(m);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--surface);font-weight:900;display:grid;place-items:center;font-size:14px}
+.pin{display:inline-block;background:var(--red);color:var(--surface);border-radius:7px;padding:0 7px;font-size:13px;font-weight:800;margin-right:6px;vertical-align:1px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.stop{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface-2);text-decoration:none;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.stop b{display:block;color:var(--teal);font-size:13px;letter-spacing:.08em}
+.stop span{display:block;font-weight:800;line-height:1.4}
+.stop small{display:block;color:var(--mist);font-size:13.5px;line-height:1.5;margin-top:4px}
+.flowlab{margin:10px 0 2px;font-weight:800;color:var(--gold-deep)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0}
+.keys > div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;min-width:0}
+.search{width:100%;padding:8px 12px;border:2px solid var(--teal);border-radius:10px;background:var(--surface);font-size:16px}
+.nomatch{display:none;margin:8px 0;color:var(--red);font-weight:700}
+.part{margin:34px 0 -4px;padding:12px 18px;border-radius:16px;background:var(--dark);color:#E6F2F2;scroll-margin-top:64px}
+.part b{display:block;color:#E8B85A;font-size:13px;letter-spacing:.12em}
+.part > span{display:block;font-size:clamp(19px,3vw,23px);font-weight:900;line-height:1.4}
+.sub{border-top:1px dashed var(--line);margin-top:16px;padding-top:4px;scroll-margin-top:64px;min-width:0}
+section.sec{scroll-margin-top:64px}
+#faq-table td:first-child{width:42%}
+@media (max-width:760px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.progress .ptoc{display:none}ol.steps > li{padding-left:34px}.musts li{padding-left:32px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media print{.progress,.search,.codehead{display:none}pre.cell{max-height:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Introduction to AI · Week 13 · Hands-on page<span class="zh zb" lang="zh-Hant-TW">人工智慧概論 · 第 13 週 · 動手頁</span></div>
+    <h1>Hands-on: train a model yourself and submit it to Kaggle</h1>
+    <p class="zh h1zh" lang="zh-Hant-TW">動手：自己訓練一個模型，交上 Kaggle</p>
+    <p>You understood the concept page. Now it is your turn to run it once yourself. Today you do three things: get the same score as the teacher, submit to Kaggle, and change one setting and compare again. If a step is unclear, go back to the <a href="concept.html">concept page</a> to compare.</p>
+<p class="zh" lang="zh-Hant-TW">概念頁看懂了，現在換你自己跑一次。今天做三件事：跑出跟老師一樣的分數、交上 Kaggle、改一個設定再比一次。哪一步看不懂，就回<a href="concept.html">概念頁</a>對照。</p>
+    <p>There are two parts. Part 1 (Sections 1–4): do it once by hand on the Kaggle website. You only need the Kaggle account you used in Week 11 and a web browser. Part 2 (Section 5): use the command line to change one setting and run it again on Kaggle. You need the <code>spaceship</code> folder you made for the Week 11 homework.</p>
+<p class="zh" lang="zh-Hant-TW">分成兩部分。第一部分（第 1–4 節）：在 Kaggle 網頁上親手做一次，只要 W11 用過的 Kaggle 帳號和一個瀏覽器。第二部分（第 5 節）：用命令列改一個設定，送到 Kaggle 上再跑一次，要用到 W11 回家作業建的 <code>spaceship</code> 資料夾。</p>
+    <div class="legend" aria-label="數字的出處">
+      <span>The small tags after numbers are source codes. You can ignore them in class.<span class="zh zb" lang="zh-Hant-TW">數字後面的小標籤是出處代號，上課不用管它。</span></span>
+      <span><span class="wn">⚠️</span> is a reminder: this sentence has not been tested yet, or it is only a general explanation. <span class="zh" lang="zh-Hant-TW"><span class="wn">⚠️</span> 是提醒：這一句還沒實測，或只是一般說法。</span></span>
+    </div>
+    <p class="small" style="color:#9FBDBC">The numbers on this page come from a real run of this code on a Kaggle Notebook on the evening of 2026-11-24 (Python 3.13.18, pandas 2.3.3, scikit-learn 1.6.1; no internet and no GPU needed) <span class="tag">Hands-on spec §〇 B</span>.</p>
+<p class="zh small" style="color:#9FBDBC" lang="zh-Hant-TW">這一頁的數字，是 2026-11-24 晚上把這支程式放到 Kaggle Notebook 上實跑的結果（Python 3.13.18、pandas 2.3.3、scikit-learn 1.6.1；不用開網路、不用 GPU）<span class="tag">動手規格 §〇 B</span>。</p>
+    <nav class="heronav"><a href="concept.html">Concept page <span class="zh" lang="zh-Hant-TW">概念頁</span></a><a href="#faq">Stuck? table <span class="zh" lang="zh-Hant-TW">卡關總表</span></a><a href="#basics">Basics <span class="zh" lang="zh-Hant-TW">基礎知識補給站</span></a><a href="#terms">Glossary <span class="zh" lang="zh-Hant-TW">名詞小抄</span></a></nav>
+  </div>
+</header>
+
+<div class="progress" aria-label="進度"><div class="in">
+  <span class="lbl" id="plbl">完成 0／0</span>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span>
+  <span class="ptoc"><a href="#how">How to read<span class="zh" lang="zh-Hant-TW">怎麼讀</span></a><a href="#s0">0 Get ready<span class="zh" lang="zh-Hant-TW">0 準備</span></a><a href="#p1">Part 1 website<span class="zh" lang="zh-Hant-TW">第一部分 網頁</span></a><a href="#p2">Part 2 command line<span class="zh" lang="zh-Hant-TW">第二部分 命令列</span></a><a href="#wrap">Wrap-up<span class="zh" lang="zh-Hant-TW">收尾</span></a><a href="#faq">Stuck?<span class="zh" lang="zh-Hant-TW">卡住了</span></a><a href="#basics">Basics<span class="zh" lang="zh-Hant-TW">基礎</span></a><a href="#terms">Glossary<span class="zh" lang="zh-Hant-TW">名詞</span></a></span>
+  <button type="button" class="btn" id="preset">Clear ticks<span class="zh zb" lang="zh-Hant-TW">清除勾選</span></button>
+  <button type="button" class="btn" id="themeBtn">Switch dark／light<span class="zh zb" lang="zh-Hant-TW">切換深色／淺色</span></button>
+</div></div>
+
+<main class="wrap">
+
+<!-- ============================== how ============================== -->
+<section class="sec" id="how">
+  <h2>How to read this page: what we do today</h2><p class="zh hzh" lang="zh-Hant-TW">怎麼讀這一頁：今天在做什麼</p>
+  <p class="goal">One picture: Part 1 is all in the web browser; Part 2 does the same thing in a terminal instead.</p>
+<p class="zh goal" lang="zh-Hant-TW">一張圖：第一部分全在瀏覽器裡做；第二部分換成終端機，做同一件事。</p>
+  <div class="flow" role="img" aria-label="流程圖。第一部分：瀏覽器、Kaggle Notebook、答案檔、比賽評分、公開分數。第二部分：終端機把 Notebook 抓下來、改一行、推回去、在 Kaggle 上再跑一次。">
+    <p class="flowlab">Part 1: do it once by hand on the website (Sections 1–4)</p>
+<p class="zh flowlab" lang="zh-Hant-TW">第一部分：在網頁上親手做一次（第 1–4 節）</p>
+    <div class="route">
+      <a class="stop" href="#s1"><b>1</b><span>Browser</span><span class="zh zb" lang="zh-Hant-TW">瀏覽器</span><small>Sign in to Kaggle and open a Notebook<span class="zh zb" lang="zh-Hant-TW">登入 Kaggle、開一本 Notebook</span></small></a>
+      <a class="stop" href="#s3"><b>2</b><span>Kaggle Notebook</span><span class="zh zb" lang="zh-Hant-TW">Kaggle Notebook</span><small>Paste the code and press Run All; training runs on Kaggle's machines<span class="zh zb" lang="zh-Hant-TW">貼上程式、Run All，在 Kaggle 的機器上訓練</span></small></a>
+      <a class="stop" href="#s3"><b>3</b><span>Submission file</span><span class="zh zb" lang="zh-Hant-TW">答案檔</span><small><code>submission.csv</code> (it holds our guesses, not the correct answers)<span class="zh zb" lang="zh-Hant-TW"><code>submission.csv</code>（裡面是我們猜的答案，不是正確答案）</span></small></a>
+      <a class="stop" href="#s4"><b>4</b><span>Competition scoring</span><span class="zh zb" lang="zh-Hant-TW">比賽評分</span><small>Save a version and submit with Submit Prediction<span class="zh zb" lang="zh-Hant-TW">存版本、Submit Prediction 交出去</span></small></a>
+      <a class="stop" href="#s4"><b>5</b><span>Public score</span><span class="zh zb" lang="zh-Hant-TW">公開分數</span><small>See the score on the Submissions tab<span class="zh zb" lang="zh-Hant-TW">Submissions 分頁看分數</span></small></a>
+    </div>
+    <p class="flowlab">Part 2: change one setting with the command line, and run it again on Kaggle (Section 5)</p>
+<p class="zh flowlab" lang="zh-Hant-TW">第二部分：用命令列改一個設定，送到 Kaggle 上再跑一次（第 5 節）</p>
+    <div class="route">
+      <a class="stop" href="#s5"><b>1</b><span>Terminal</span><span class="zh zb" lang="zh-Hant-TW">終端機</span><small>Go back to your Week 11 <code>spaceship</code> folder<span class="zh zb" lang="zh-Hant-TW">回到 W11 的 <code>spaceship</code> 資料夾</span></small></a>
+      <a class="stop" href="#s5"><b>2</b><span>Download</span><span class="zh zb" lang="zh-Hant-TW">抓下來</span><small><code>kernels pull</code>: download the Notebook you just made into <code>w13</code><span class="zh zb" lang="zh-Hant-TW"><code>kernels pull</code>：把你剛做的那本 Notebook 抓到 <code>w13</code></span></small></a>
+      <a class="stop" href="#s5"><b>3</b><span>Change one line</span><span class="zh zb" lang="zh-Hant-TW">改一行</span><small><code>TREES</code> or <code>COLUMNS</code>; change only one line at a time<span class="zh zb" lang="zh-Hant-TW"><code>TREES</code> 或 <code>COLUMNS</code>，一次只改一行</span></small></a>
+      <a class="stop" href="#s5"><b>4</b><span>Push it back</span><span class="zh zb" lang="zh-Hant-TW">推回去</span><small><code>kernels push</code>: run it again on Kaggle's machines<span class="zh zb" lang="zh-Hant-TW"><code>kernels push</code>：在 Kaggle 的機器上再跑一次</span></small></a>
+      <a class="stop" href="#s5"><b>5</b><span>See the result and submit</span><span class="zh zb" lang="zh-Hant-TW">看結果、交出去</span><small><code>kernels logs</code>, <code>kernels output</code>, and submit again<span class="zh zb" lang="zh-Hant-TW"><code>kernels logs</code>、<code>kernels output</code>，再交一次</span></small></a>
+    </div>
+  </div>
+
+  <div class="musts" id="musts">
+    <h3>Five things to remember today <span class="zh" lang="zh-Hant-TW">今天五件一定要記得的事</span></h3>
+    <ol>
+      <li><b>At most 10 submissions a day.</b> The Submit to Competition panel shows how many you have left today <span class="tag">Hands-on spec §〇 B</span> <span class="tag">Hands-on spec §〇 C</span>.<span class="zh zb" lang="zh-Hant-TW"><b>一天最多交 10 次</b>。Submit to Competition 面板上會寫今天還剩幾次 <span class="tag">動手規格 §〇 B</span> <span class="tag">動手規格 §〇 C</span>。</span></li>
+      <li><b>Change only lines 3 and 4 of the code</b> (the two lines that start with <code>TREES =</code> and <code>COLUMNS =</code>): <code>TREES</code> (how many trees in the relay) and <code>COLUMNS</code> (which columns to use). Do not touch the other lines <span class="tag">Hands-on spec §〇 A</span>.<span class="zh zb" lang="zh-Hant-TW"><b>只改程式第 3、4 行</b>（開頭寫著 <code>TREES =</code> 與 <code>COLUMNS =</code> 的那兩行）：<code>TREES</code>（接力幾棵樹）和 <code>COLUMNS</code>（用哪些欄）；其他行不要動 <span class="tag">動手規格 §〇 A</span>。</span></li>
+      <li><b>Change only one setting at a time.</b> Changing two settings at once was not measured, so this page does not say what score those would get <span class="tag">Hands-on spec §〇 B</span>.<span class="zh zb" lang="zh-Hant-TW"><b>一次只改一個設定</b>。兩個設定同時改的組合沒有量過，這一頁不寫它們會拿幾分 <span class="tag">動手規格 §〇 B</span>。</span></li>
+      <li><b>Guess first, then run</b>: before you change a setting, guess whether our own estimate will go up or down, and check after the run.<span class="zh zb" lang="zh-Hant-TW"><b>先猜，再跑</b>：改設定之前，先猜「自己估的分數」會變高還是變低，跑完再對。</span></li>
+      <li><b>There are two scores</b>: our own estimate (the mean of the five rounds, tested on the parts of train.csv held out in turn) and the public score (worked out by Kaggle on the whole of test.csv). With the default settings they are 0.8119 and 0.80126, so they differ <span class="tag">Hands-on spec §〇 B</span> <span class="tag">Hands-on spec §〇 C</span>.<span class="zh zb" lang="zh-Hant-TW"><b>分數有兩個</b>：自己估的分數（五輪平均，用 train.csv 輪流留下來的考題算）與公開分數（Kaggle 用整份 test.csv 算）。預設設定是 0.8119 與 0.80126，兩個不一樣 <span class="tag">動手規格 §〇 B</span> <span class="tag">動手規格 §〇 C</span>。</span></li>
+    </ol>
+  </div>
+
+  <div class="keys">
+    <div>Each step has four columns: <span class="lab do-l">Do</span>, <span class="lab type-l">Type／Press</span>, <span class="lab see-l">See</span>, <span class="lab dur-l">Time</span>.<span class="zh zb" lang="zh-Hant-TW"><b>每一步分四欄</b>：<span class="lab do-l">做什麼</span>、<span class="lab type-l">打什麼／按什麼</span>、<span class="lab see-l">應該看到</span>、<span class="lab dur-l">多久</span>。</span></div>
+    <div>“Time”: “measured” means the teacher really timed it on 11/24; “about N min” is an estimate, and your speed may differ.<span class="zh zb" lang="zh-Hant-TW"><b>「多久」</b>：寫「實測」的，是老師 11/24 實際量到的秒數；寫「約 N 分鐘」的是估計，你的速度可能不一樣。</span></div>
+    <div>Green tick boxes are checkpoints, one each for Get ready, Part 1, Part 2, and Wrap-up. Tick only after you have seen it yourself; the progress bar at the top moves with them. The ticks stay on your screen only and are not saved or uploaded.<span class="zh zb" lang="zh-Hant-TW"><b>綠色勾選框＝檢查點</b>。準備、第一部分、第二部分、收尾各一個，親眼看到了才勾；上面的進度條跟著動。勾選只在你的畫面上，不會存起來、也不會上傳。</span></div>
+    <div>🆘 Stuck? Everything is in the <a href="#faq">Stuck? table</a>, which you can search. For a word you do not know, see <a href="#basics">Basics</a> and the <a href="#terms">Glossary</a>.<span class="zh zb" lang="zh-Hant-TW"><b>🆘 卡住了</b>：全部整理在<a href="#faq">卡關總表</a>，可以搜尋。看不懂某個詞，查<a href="#basics">基礎知識補給站</a>和<a href="#terms">名詞小抄</a>。</span></div>
+  </div>
+</section>
+
+<!-- ============================== s0 ============================== -->
+<section class="sec" id="s0">
+  <h2>0　Get ready</h2><p class="zh hzh" lang="zh-Hant-TW">0　準備</p>
+  <p class="goal">Goal: sign in to Kaggle and make sure you have pressed Join; know which folder Part 2 uses.</p>
+<p class="zh goal" lang="zh-Hant-TW">目標：登入 Kaggle、確認按過 Join；知道第二部分要用哪個資料夾。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Sign in to Kaggle (the account you used in Week 11) and go to the Spaceship Titanic competition page. If you have not pressed Join yet, press Join on the competition page first (we did this in Week 11).<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">登入 Kaggle（W11 用的那個帳號），到比賽頁 Spaceship Titanic。還沒按過 Join 的人，先在比賽頁按 Join（W11 做過）。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <p class="type"><b class="lab type-l">Press <span class="zh" lang="zh-Hant-TW">按什麼</span></b>Nothing to type. If you already pressed Join, you do not need to press it again.<span class="zh zb" lang="zh-Hant-TW">不用打。按過 Join 的人不用再按。</span></p>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>After you sign in, the tabs on the competition page are Overview, Data, Code, Models, Discussion, Leaderboard, Rules, Team, Submissions <span class="tag">Hands-on spec §〇 C</span>.<span class="zh zb" lang="zh-Hant-TW">登入後，比賽頁的分頁是 Overview、Data、Code、Models、Discussion、Leaderboard、Rules、Team、Submissions <span class="tag">動手規格 §〇 C</span>。</span></p></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b><span class="pin">Part 2 only</span>Think about where the uv project folder <code>spaceship</code> from the Week 11 homework is (it has the Kaggle command line, and you already ran <code>kaggle auth login</code>). If you do not have it, rebuild it with steps 0–2 of the Week 11 homework page <span class="tag">Hands-on spec §〇 C2</span>. If you use a classroom computer today and your folder is on another computer, you do not need to rebuild it: do Part 1 first, and in Part 2 go straight to the website backup plan.<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW"><span class="pin">第二部分才用</span>想一下 W11 回家作業建的那個 uv 專案資料夾 <code>spaceship</code> 在哪裡（裡面有 Kaggle 命令列，也已經 <code>kaggle auth login</code>）。沒有的人，照 W11 回家作業頁第 0–2 步重建 <span class="tag">動手規格 §〇 C2</span>。今天用教室電腦、資料夾在另一台電腦的人不用重建：先做第一部分，到第二部分直接走網頁備案。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <p class="type"><b class="lab type-l">Type <span class="zh" lang="zh-Hant-TW">打什麼</span></b>Nothing to type now; you will type in Part 2.<span class="zh zb" lang="zh-Hant-TW">現在不用打，第二部分再打。</span></p>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>You know where the folder is. <span class="wn">⚠️ The teacher has walked this path only on a Mac; it was not tried on Windows</span> (the classroom uses Windows PowerShell 5.1). Week 11 was homework, so it is not certain that the classroom computers have that folder or are signed in <span class="tag">Hands-on spec §〇 C2</span>.<span class="zh zb" lang="zh-Hant-TW">你記得資料夾在哪。<span class="wn">⚠️ 這條路老師只在 Mac 上實走過，沒在 Windows 試過</span>（教室是 Windows PowerShell 5.1）。W11 是回家作業，教室電腦上有沒有那個資料夾與登入狀態不確定 <span class="tag">動手規格 §〇 C2</span>。</span></p></li>
+  </ol>
+  <label class="check"><input type="checkbox" data-ck="s0"><span>Signed in to Kaggle, and the competition page shows the Submissions tab; I know where the <code>spaceship</code> folder is (or know I need to rebuild it).<span class="zh zb" lang="zh-Hant-TW">已經登入 Kaggle，比賽頁看得到 Submissions 分頁；知道 <code>spaceship</code> 資料夾在哪（或知道要重建）。</span></span></label>
+</section>
+
+<div class="part" id="part1"><b>Part 1 (Sections 1–4) <span class="zh" lang="zh-Hant-TW">第一部分（第 1–4 節）</span></b><span>Do it once by hand on the Kaggle website</span><span class="zh zb" lang="zh-Hant-TW">在 Kaggle 網頁上親手做一次</span></div>
+
+<!-- ============================== p1 ============================== -->
+<section class="sec" id="p1">
+  <h2>Part 1: do it once by hand on the website</h2><p class="zh hzh" lang="zh-Hant-TW">第一部分：在網頁上親手做一次</p>
+  <p class="goal">Goal: get the same score as the teacher (our own estimate 0.8119), submit to Kaggle, and see the public score.</p>
+<p class="zh goal" lang="zh-Hant-TW">目標：跑出跟老師一樣的分數（自己估的 0.8119），交上 Kaggle，看到公開分數。</p>
+
+<div class="sub" id="code">
+  <h3>First, what does this code do?</h3><p class="zh hzh" lang="zh-Hant-TW">先看懂這支程式在做什麼</p>
+  <p class="lead">The code has five parts, and the concept page covers each one. You do not need to understand every line. It is enough to know what each part does <span class="tag">Hands-on spec §〇 A</span>.</p>
+<p class="zh lead" lang="zh-Hant-TW">程式分成五段，每一段在概念頁都講過。不用看懂每一行，知道每一段在做什麼就夠了 <span class="tag">動手規格 §〇 A</span>。</p>
+  <div class="tw"><table data-src="動手規格 §〇 A">
+    <tr><th>Part<span class="zh zb" lang="zh-Hant-TW">段</span></th><th>What it does<span class="zh zb" lang="zh-Hant-TW">在做什麼</span></th><th>Concept page<span class="zh zb" lang="zh-Hant-TW">概念頁</span></th></tr>
+    <tr><td>1</td><td>Find the competition data and read in <code>train.csv</code> (with answers) and <code>test.csv</code> (no answers)<span class="zh zb" lang="zh-Hant-TW">找到比賽資料，把 <code>train.csv</code>（有答案）和 <code>test.csv</code>（沒答案）讀進來</span></td><td><a href="concept.html#s1">Section 1: What this competition asks us to guess<span class="zh zb" lang="zh-Hant-TW">第 1 節 這場比賽在猜什麼</span></a></td></tr>
+    <tr><td>2</td><td>Prepare the columns: every column becomes a number, and blanks stay blank. One of the 14 columns in train.csv is the answer; after preparing, the model gets 15 columns <span class="tag cs">Content spec §〇 E</span><span class="zh zb" lang="zh-Hant-TW">整理欄位：每一欄都變成數字，沒填的留空。train.csv 的 14 欄裡有一欄是答案；整理之後，餵給模型的是 15 欄 <span class="tag cs">內容規格 §〇 E</span></span></td><td><a href="concept.html#s6">Section 6: Preparing the columns<span class="zh zb" lang="zh-Hant-TW">第 6 節 整理欄位</span></a></td></tr>
+    <tr><td>3</td><td>The Week 11 hand-written rule (guess transported for people in cryosleep), as a reference<span class="zh zb" lang="zh-Hant-TW">W11 那條規則（冬眠的人猜被傳送）當參考</span></td><td><a href="concept.html#s2">Section 2: One hand-written rule<span class="zh zb" lang="zh-Hant-TW">第 2 節 人寫的一條規則</span></a></td></tr>
+    <tr><td>4</td><td>Split into five parts and take turns holding one out as the test; the mean of the five rounds is “our own estimate”<span class="zh zb" lang="zh-Hant-TW">切五份、輪流留一份當考題；五輪平均就是「自己估的分數」</span></td><td><a href="concept.html#s5">Section 5: Holding out a test<span class="zh zb" lang="zh-Hant-TW">第 5 節 留考題</span></a></td></tr>
+    <tr><td>5</td><td>Train once more on all 8,693 people, guess the people in <code>test.csv</code>, and write the submission file <code>submission.csv</code> (it holds our guesses, not the correct answers)<span class="zh zb" lang="zh-Hant-TW">用全部 8,693 人再訓練一次，猜 <code>test.csv</code> 的人，寫出答案檔 <code>submission.csv</code>（裡面是我們猜的答案，不是正確答案）</span></td><td><a href="concept.html#s11">Section 11: Three scores<span class="zh zb" lang="zh-Hant-TW">第 11 節 三個分數</span></a>、<a href="concept.html#s12">Section 12: How the teacher ran it<span class="zh zb" lang="zh-Hant-TW">第 12 節 老師怎麼跑的</span></a></td></tr>
+  </table></div>
+  <p>The two lines that start with <code>TREES =</code> and <code>COLUMNS =</code> (lines 3 and 4 of the code) are settings: <code>TREES</code> is how many trees work in the relay (<a href="concept.html#s7">concept page, Section 7</a>), and <code>COLUMNS</code> is which columns to use (<a href="concept.html#s6">concept page, Section 6</a>). You will change them only in Part 2 <span class="tag">Hands-on spec §〇 A</span>.</p>
+<p class="zh" lang="zh-Hant-TW">開頭寫著 <code>TREES =</code> 與 <code>COLUMNS =</code> 的那兩行（程式第 3、4 行）是設定：<code>TREES</code> 是接力幾棵樹（<a href="concept.html#s7">概念頁第 7 節</a>），<code>COLUMNS</code> 是用哪些欄（<a href="concept.html#s6">概念頁第 6 節</a>）。第二部分才會改它們 <span class="tag">動手規格 §〇 A</span>。</p>
+</div>
+
+<div class="sub" id="s1">
+  <h3>1　Open a Notebook</h3><p class="zh hzh" lang="zh-Hant-TW">1　開一本 Notebook</p>
+  <p class="lead">A Notebook is a page on the Kaggle website where you can run code directly. The screens and buttons below are the ones the teacher actually clicked through after signing in on the evening of 11/24 (English interface) <span class="tag">Hands-on spec §〇 C</span>.</p>
+<p class="zh lead" lang="zh-Hant-TW">Notebook 是 Kaggle 網站上可以直接跑程式的網頁。下面的畫面與按鈕，是老師 11/24 晚上登入後實際點過的（英文介面）<span class="tag">動手規格 §〇 C</span>。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>On the competition page, click the Code tab and press New Notebook at the top right.<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">在比賽頁點 Code 分頁，按右上的 New Notebook。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <p class="type"><b class="lab type-l">Press <span class="zh" lang="zh-Hant-TW">按什麼</span></b>Code tab → New Notebook.<span class="zh zb" lang="zh-Hant-TW">Code 分頁 → New Notebook。</span></p>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>A new Notebook opens. Its name is notebook plus a string of random characters, and the top left shows Draft saved. In the right sidebar, under Input, COMPETITIONS already has Spaceship Titanic attached, so you do not need to add the data yourself <span class="tag">Hands-on spec §〇 C</span>.<span class="zh zb" lang="zh-Hant-TW">會開一本新的 Notebook，名字是 notebook 加一串亂碼，左上顯示 Draft saved。右邊欄 Input 底下的 COMPETITIONS 已經自動掛好 Spaceship Titanic，不用自己加資料 <span class="tag">動手規格 §〇 C</span>。</span></p></li>
+  </ol>
+</div>
+
+<div class="sub" id="s2">
+  <h3>2　Paste the code</h3><p class="zh hzh" lang="zh-Hant-TW">2　貼上程式</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>The first cell has some sample code that Kaggle put there. Click on the code text in that cell and select all (Ctrl+A; Cmd+A on a Mac); this selects only the text in this cell. Delete it, then paste the whole code below into that one cell <span class="tag">Hands-on spec §〇 C</span>. The lines you may change are the two that start with <code>TREES =</code> and <code>COLUMNS =</code> (lines 3 and 4 of the code). Do not change them yet.<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">第一格裡有 Kaggle 預放的一段範例程式。點一下那一格裡的程式文字，按全選（Ctrl+A；Mac 是 Cmd+A），只會選到這一格裡的字；刪掉，再貼上下面整支程式，一格貼完 <span class="tag">動手規格 §〇 C</span>。可以改的是開頭寫著 <code>TREES =</code> 與 <code>COLUMNS =</code> 的那兩行（程式第 3、4 行），現在先不要改。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <p class="type"><b class="lab type-l">Press <span class="zh" lang="zh-Hant-TW">按什麼</span></b>Press “Copy the code” below, and paste it into that cell on Kaggle (paste is Ctrl+V; Cmd+V on a Mac).<span class="zh zb" lang="zh-Hant-TW">按下面的「複製程式」，到 Kaggle 那一格裡貼上（貼上是 Ctrl+V；Mac 是 Cmd+V）。</span></p>
+      <div class="codehead"><button type="button" class="btn primary" id="copyCode">Copy the code<span class="zh zb" lang="zh-Hant-TW">複製程式</span></button><span class="msg" id="copyCodeMsg" aria-live="polite"></span></div>
+  <pre class="cell" id="codeBox" aria-label="要貼上的程式"># W13 動手：從一條規則到一個模型｜Hands-on: from one rule to a model
+# 整格貼上、按執行。要改只改下面兩行。｜Paste the whole cell and run it. Change only the two lines below.
+TREES = 300         # 接力幾棵樹｜how many trees in the relay: 1, 3, 10, 30, 100, 300, 1000
+COLUMNS = "all15"   # 用哪些欄｜which columns: "raw10", "plus_total", "plus_cabin", "all15"
+
+import glob
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+# 1. 找到比賽資料並讀進來｜find the competition data and read it
+found = [p for p in glob.glob("/kaggle/input/**/train.csv", recursive=True) if "spaceship" in p]
+assert found, "找不到 train.csv：右邊 Input 要有 Spaceship Titanic｜train.csv not found: add Spaceship Titanic under Input"
+folder = found[0].rsplit("/", 1)[0]
+train = pd.read_csv(folder + "/train.csv")
+test = pd.read_csv(folder + "/test.csv")
+print("train.csv", train.shape, " test.csv", test.shape)
+
+# 2. 整理欄位：每一欄都變成數字，沒填的留空｜prepare the columns: every column becomes a number, blanks stay blank
+def prep(df):
+    X = pd.DataFrame(index=df.index)
+    spend = ["RoomService", "FoodCourt", "ShoppingMall", "Spa", "VRDeck"]
+    for c in ["Age"] + spend:
+        X[c] = df[c]
+    X["TotalSpend"] = df[spend].sum(axis=1, min_count=1)          # 五種消費加總｜total of the five kinds of spending
+    X["CryoSleep"] = df["CryoSleep"].map({True: 1.0, False: 0.0})
+    X["VIP"] = df["VIP"].map({True: 1.0, False: 0.0})
+    cabin = df["Cabin"].str.split("/", expand=True)               # 艙房拆三欄｜split the cabin into three columns
+    X["CabinNum"] = pd.to_numeric(cabin[1], errors="coerce")
+    for name, col in [("HomePlanet", df["HomePlanet"]), ("Destination", df["Destination"]), ("Deck", cabin[0]), ("Side", cabin[2])]:
+        codes = col.astype("category").cat.codes.astype(float)    # 文字換成代號｜turn words into code numbers
+        X[name] = codes.where(codes &gt;= 0, np.nan)
+    group = df["PassengerId"].str.split("_", expand=True)[0]
+    X["GroupSize"] = group.map(group.value_counts())              # 同團人數｜how many people in the same group
+    return X
+
+y = train["Transported"].astype(int)
+X_all = prep(pd.concat([train.drop(columns=["Transported"]), test], ignore_index=True))
+raw10 = ["Age", "RoomService", "FoodCourt", "ShoppingMall", "Spa", "VRDeck", "CryoSleep", "VIP", "HomePlanet", "Destination"]
+sets = {"raw10": raw10, "plus_total": raw10 + ["TotalSpend"],
+        "plus_cabin": raw10 + ["TotalSpend", "Deck", "CabinNum", "Side"], "all15": list(X_all.columns)}
+cols = sets[COLUMNS]
+X, X_test = X_all[cols].iloc[: len(train)], X_all[cols].iloc[len(train):]
+print("用了", len(cols), "欄｜columns used:", len(cols), " 接力", TREES, "棵｜trees:", TREES)
+
+# 3. W11 那條規則當參考｜the Week 11 rule, as a reference
+rule = (train["CryoSleep"] == True).astype(int)
+print(f"規則（冬眠的人猜被傳送）｜rule (in cryosleep -&gt; transported) on train.csv: {(rule == y).mean():.4f}")
+
+# 4. 切五份，輪流留一份當考題｜split into five parts and take turns holding one out as the test
+model = HistGradientBoostingClassifier(max_iter=TREES, learning_rate=0.05, random_state=0)
+scores = cross_val_score(model, X, y, cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=0), scoring="accuracy")
+for i, s in enumerate(scores, 1):
+    print(f"第 {i} 輪｜round {i}: {s:.4f}")
+print(f"五輪平均（自己估的分數）｜mean of the five rounds (our own estimate): {scores.mean():.4f}")
+
+# 5. 用全部 8,693 人再訓練一次，猜 test.csv，寫出答案檔｜train once more on all 8,693 people, guess test.csv, write the submission file
+model.fit(X, y)
+pred = model.predict(X_test).astype(bool)
+pd.DataFrame({"PassengerId": test["PassengerId"], "Transported": pred}).to_csv("submission.csv", index=False)
+print("寫出 submission.csv｜wrote submission.csv:", len(pred), "列｜rows")
+</pre>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>The cell holds this code, 62 lines in total. The comments and the printed text are all “中文｜English,” so both classes use the same code <span class="tag">Hands-on spec §〇 A</span>. <span class="wn">⚠️ The teacher has not actually done the paste step</span>.<span class="zh zb" lang="zh-Hant-TW">格子裡是這支程式，一共 62 行。註解和印出來的字都是「中文｜English」，兩班用同一支 <span class="tag">動手規格 §〇 A</span>。<span class="wn">⚠️ 貼上這一下老師沒有實際貼過</span>。</span></p></li>
+  </ol>
+</div>
+
+<div class="sub" id="s3">
+  <h3>3　Run it and check</h3><p class="zh hzh" lang="zh-Hant-TW">3　執行，對答案</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Press Run All on the toolbar. The status changes from Draft Session off (run a cell to start) to Waiting for Jupyter…, and after about 10 to 30 seconds it starts running <span class="tag">Hands-on spec §〇 C</span>. The output is right below that cell; the cell is long, so scroll down to see it.<span class="dur">Time: measured, wait 10 to 30 seconds; the code itself about 8 seconds</span><span class="zh zb" lang="zh-Hant-TW">按工具列上的 Run All。狀態會從 Draft Session off (run a cell to start) 變成 Waiting for Jupyter…，大約十到三十秒後開始跑 <span class="tag">動手規格 §〇 C</span>。輸出在那一格的正下方；格子很長，要往下捲才看得到。<span class="dur">多久：實測，等十到三十秒，程式本身約 8 秒</span></span></p>
+      <p class="type"><b class="lab type-l">Press <span class="zh" lang="zh-Hant-TW">按什麼</span></b>Run All on the toolbar.<span class="zh zb" lang="zh-Hant-TW">工具列的 Run All。</span></p>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>These ten lines are printed below that cell <span class="tag">Hands-on spec §〇 B</span>:<span class="zh zb" lang="zh-Hant-TW">那一格下面印出這十行 <span class="tag">動手規格 §〇 B</span>：</span></p>
+  <pre class="term" id="outBox" aria-label="預設設定應該印出來的字">train.csv (8693, 14)  test.csv (4277, 13)
+用了 15 欄｜columns used: 15  接力 300 棵｜trees: 300
+規則（冬眠的人猜被傳送）｜rule (in cryosleep -&gt; transported) on train.csv: 0.7183
+第 1 輪｜round 1: 0.8148
+第 2 輪｜round 2: 0.8074
+第 3 輪｜round 3: 0.8194
+第 4 輪｜round 4: 0.8078
+第 5 輪｜round 5: 0.8101
+五輪平均（自己估的分數）｜mean of the five rounds (our own estimate): 0.8119
+寫出 submission.csv｜wrote submission.csv: 4277 列｜rows
+</pre>
+      <p>With the default settings, check two things: the mean of the five rounds line is 0.8119, and the last line says it wrote <code>submission.csv</code>. In the right sidebar, <code>submission.csv</code> also appears under /kaggle/working in Output <span class="tag">Hands-on spec §〇 C</span>. If you do not see these, see the <a href="#faq">Stuck? table</a>.</p>
+<p class="zh" lang="zh-Hant-TW">用預設設定時，核對兩件事：五輪平均那一行是 0.8119；最後一行說寫出了 <code>submission.csv</code>。右邊欄 Output 的 /kaggle/working 底下也會出現 <code>submission.csv</code> <span class="tag">動手規格 §〇 C</span>。沒看到這些，查<a href="#faq">卡關總表</a>。</p></li>
+  </ol>
+  <h4>What each line means</h4><p class="zh hzh" lang="zh-Hant-TW">每一行在說什麼</p>
+  <div class="tw"><table class="lines" data-src="動手規格 §〇 B">
+    <tr><th>The line<span class="zh zb" lang="zh-Hant-TW">那一行</span></th><th>What it means<span class="zh zb" lang="zh-Hant-TW">意思</span></th><th>Concept page<span class="zh zb" lang="zh-Hant-TW">概念頁</span></th></tr>
+    <tr><td><code>train.csv (8693, 14)</code><br><code>test.csv (4277, 13)</code></td><td>train has 8,693 people and 14 columns (including the answer column); test has 4,277 people and 13 columns, without the answer column <span class="tag cs">Content spec §〇 A</span><span class="zh zb" lang="zh-Hant-TW">train 有 8,693 人、14 欄（含答案欄）；test 有 4,277 人、13 欄，少了答案欄 <span class="tag cs">內容規格 §〇 A</span></span></td><td><a href="concept.html#s1">Section 1 <span class="zh" lang="zh-Hant-TW">第 1 節</span></a></td></tr>
+    <tr><td><code>columns used: 15</code><br><code>trees: 300</code><span class="zh zb" lang="zh-Hant-TW"><code>用了 15 欄</code><br><code>接力 300 棵</code></span></td><td>After preparing, the model gets 15 columns; 300 trees work in a relay <span class="tag cs">Content spec §〇 E</span> <span class="tag cs">Content spec §〇 F</span><span class="zh zb" lang="zh-Hant-TW">整理後餵給模型 15 欄；300 棵樹接力 <span class="tag cs">內容規格 §〇 E</span> <span class="tag cs">內容規格 §〇 F</span></span></td><td><a href="concept.html#s6">Section 6 <span class="zh" lang="zh-Hant-TW">第 6 節</span></a>、<a href="concept.html#s7">Section 7 <span class="zh" lang="zh-Hant-TW">第 7 節</span></a></td></tr>
+    <tr><td><code>rule … 0.7183</code><span class="zh zb" lang="zh-Hant-TW"><code>規則 … 0.7183</code></span></td><td>The share of people in train.csv that the Week 11 hand-written rule guesses right <span class="tag cs">Content spec §〇 B</span><span class="zh zb" lang="zh-Hant-TW">W11 那條規則在 train.csv 上猜對的比例 <span class="tag cs">內容規格 §〇 B</span></span></td><td><a href="concept.html#s2">Section 2 <span class="zh" lang="zh-Hant-TW">第 2 節</span></a></td></tr>
+    <tr><td><code>round 1</code> to <code>round 5</code><span class="zh zb" lang="zh-Hant-TW"><code>第 1 輪</code> 到 <code>第 5 輪</code></span></td><td>Each round trains on four parts and holds one part out as the test. The scores: 0.8148, 0.8074, 0.8194, 0.8078, 0.8101. They wobble a little from round to round <span class="tag cs">Content spec §〇 D</span><span class="zh zb" lang="zh-Hant-TW">每一輪拿四份訓練、留一份當考題，考出來的分數：0.8148、0.8074、0.8194、0.8078、0.8101，每輪會晃一點 <span class="tag cs">內容規格 §〇 D</span></span></td><td><a href="concept.html#s5">Section 5 <span class="zh" lang="zh-Hant-TW">第 5 節</span></a></td></tr>
+    <tr><td><code>mean of the five rounds … 0.8119</code><span class="zh zb" lang="zh-Hant-TW"><code>五輪平均 … 0.8119</code></span></td><td>Our own estimate, the same as measured on the concept page <span class="tag">Hands-on spec §〇 B</span><span class="zh zb" lang="zh-Hant-TW">自己估的分數，跟概念頁量的一樣 <span class="tag">動手規格 §〇 B</span></span></td><td><a href="concept.html#s5">Section 5 <span class="zh" lang="zh-Hant-TW">第 5 節</span></a>、<a href="concept.html#s11">Section 11 <span class="zh" lang="zh-Hant-TW">第 11 節</span></a></td></tr>
+    <tr><td><code>wrote submission.csv</code><br><code>4277 rows</code><span class="zh zb" lang="zh-Hant-TW"><code>寫出 submission.csv</code><br><code>4277 列</code></span></td><td>The submission file is written, one row for each of the 4,277 people in test <span class="tag">Hands-on spec §〇 A</span><span class="zh zb" lang="zh-Hant-TW">答案檔寫好了，test 的 4,277 人一人一列 <span class="tag">動手規格 §〇 A</span></span></td><td><a href="concept.html#s11">Section 11 <span class="zh" lang="zh-Hant-TW">第 11 節</span></a></td></tr>
+  </table></div>
+</div>
+
+<div class="sub" id="s4">
+  <h3>4　Save a version, submit, and see the public score</h3><p class="zh hzh" lang="zh-Hant-TW">4　存版本、交出去、看公開分數</p>
+  <p class="lead">To submit, first save the Notebook as a version, then submit the <code>submission.csv</code> written by that version. Below are the screens the teacher actually clicked through <span class="tag">Hands-on spec §〇 C</span>. You can submit at most 10 times a day <span class="tag">Hands-on spec §〇 B</span>.</p>
+<p class="zh lead" lang="zh-Hant-TW">交件要先把 Notebook 存成一個版本，再把那個版本寫出的 <code>submission.csv</code> 交出去。下面是老師實際點過的畫面 <span class="tag">動手規格 §〇 C</span>。一天最多交 10 次 <span class="tag">動手規格 §〇 B</span>。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Save a version: press Save Version at the top right, and the Save version panel opens. Version Type is already Save &amp; Run All (Commit) by default (small text below it: Run a fresh copy of your notebook and save the output); just press Save at the bottom right.<span class="dur">Time: measured, a little over a minute</span><span class="zh zb" lang="zh-Hant-TW">存版本：按右上 Save Version，會跳出 Save version 面板。Version Type 預設就是 Save &amp; Run All (Commit)（底下小字：Run a fresh copy of your notebook and save the output），直接按右下 Save。<span class="dur">多久：實測一分多鐘</span></span></p>
+      <p class="type"><b class="lab type-l">Press <span class="zh" lang="zh-Hant-TW">按什麼</span></b>Save Version → Save.<span class="zh zb" lang="zh-Hant-TW">Save Version → Save。</span></p>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>A list pops up at the bottom left. That version first shows Running; in the teacher's run it changed to Successful after a little over a minute <span class="tag">Hands-on spec §〇 C</span>.<span class="zh zb" lang="zh-Hant-TW">左下會跳出一個清單，那一版先顯示 Running，老師那次一分多鐘後變成 Successful <span class="tag">動手規格 §〇 C</span>。</span></p></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Wait until that version from the previous step shows Successful (the teacher waited for Successful before opening the panel). Submit: go back to the competition page and press Submit Prediction at the top right. The Submit to Competition panel opens and shows how many submissions you have left today (for example: You have 9 submissions remaining today. This resets in 9 hours.).<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">等上一步那一版顯示 Successful 再做（老師是等到 Successful 才開面板的）。交出去：回比賽頁，按右上的 Submit Prediction，會開 Submit to Competition 面板，上面寫今天還剩幾次（例：You have 9 submissions remaining today. This resets in 9 hours.）。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <p class="type"><b class="lab type-l">Press <span class="zh" lang="zh-Hant-TW">按什麼</span></b>The panel has three tabs: File Upload, Notebook, MCP. Choose the Notebook tab and check the three fields first: Select Notebook is the notebook you just used, Notebook Version is the latest version you just saved, and Output File is <code>submission.csv</code>. If all three are right, press the submit button at the very bottom of the panel.<span class="zh zb" lang="zh-Hant-TW">面板有三個分頁：File Upload、Notebook、MCP。選 Notebook 分頁，先核對三個欄位：Select Notebook 是剛才那一本、Notebook Version 是剛存的最新版本、Output File 是 <code>submission.csv</code>；都對了，再按面板最下面的送出鈕。</span></p>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>The three fields Select Notebook, Notebook Version, and Output File fill in by themselves with the notebook you just saved, its latest version, and <code>submission.csv</code>. Below them, you can write one sentence in Submission Description <span class="tag">Hands-on spec §〇 C</span>. <span class="wn">⚠️ The teacher did not press submit, so the screen after pressing it has not been seen</span>.<span class="zh zb" lang="zh-Hant-TW">Select Notebook、Notebook Version、Output File 三個欄位會自動帶出剛存的那一本、最新版本、<code>submission.csv</code>；底下的 Submission Description 可以填一句話 <span class="tag">動手規格 §〇 C</span>。<span class="wn">⚠️ 老師沒有按下送出，按下送出之後的畫面沒看過</span>。</span></p></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>See the score: go to the Submissions tab of the competition page.<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">看分數：到比賽頁的 Submissions 分頁。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <p class="type"><b class="lab type-l">Press <span class="zh" lang="zh-Hant-TW">按什麼</span></b>The Submissions tab.<span class="zh zb" lang="zh-Hant-TW">Submissions 分頁。</span></p>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>There are three filters at the top: All, Successful, Errors <span class="tag">Hands-on spec §〇 C</span>. What is the score? Guess first, then look below. Find the submission you just made, and write down the score once it shows; if you cannot find it, or it is under Errors, raise your hand.<span class="zh zb" lang="zh-Hant-TW">上面有 All、Successful、Errors 三個篩選 <span class="tag">動手規格 §〇 C</span>。分數多少，先猜再看下面。找到剛交的那一筆，分數出現後記下來；找不到，或那一筆出現在 Errors，就舉手。</span></p></li>
+  </ol>
+  <p class="small">Another way to submit: on the File Upload tab of the panel, drag <code>submission.csv</code> in or press Browse Files; the panel says “Your submission should be a CSV file with 4277 rows and a header.” This way was not used <span class="tag">Hands-on spec §〇 C</span>.</p>
+<p class="zh small" lang="zh-Hant-TW">另一條交法：面板的 File Upload 分頁，把 <code>submission.csv</code> 拖進去或按 Browse Files；面板寫「Your submission should be a CSV file with 4277 rows and a header.」這一條沒有用到 <span class="tag">動手規格 §〇 C</span>。</p>
+  <div class="guess">
+    <p class="gq">If you submit with the default settings, what score do you think you will get?<span class="zh zb" lang="zh-Hant-TW">用預設設定交出去，你覺得會拿幾分？</span></p>
+    <div class="opts">
+      <button type="button" class="opt">0.8119, the same as our own estimate<span class="zh zb" lang="zh-Hant-TW">0.8119，跟自己估的一樣</span></button>
+      <button type="button" class="opt" data-ok="1">0.80126, the same as the teacher's submission<span class="zh zb" lang="zh-Hant-TW">0.80126，跟老師交的一樣</span></button>
+      <button type="button" class="opt">Different for everyone<span class="zh zb" lang="zh-Hant-TW">每個人都不一樣</span></button>
+      <button type="button" class="opt">0.72550, the same as the Week 11 hand-written rule<span class="zh zb" lang="zh-Hant-TW">0.72550，跟 W11 那條規則一樣</span></button>
+    </div>
+    <div class="ans" hidden><p>It should be 0.80126 <span class="tag cs">Content spec §〇 J</span>. In the real run, the submission file from the default settings was exactly the same as the one the teacher submitted on the afternoon of 11/24 (the hashes match), so Kaggle should give the same score <span class="tag">Hands-on spec §〇 B</span>.</p>
+<p class="zh" lang="zh-Hant-TW">應該是 0.80126 <span class="tag cs">內容規格 §〇 J</span>。實跑時，預設設定產出的答案檔跟老師 11/24 下午交上去的那一份完全相同（雜湊相同），所以 Kaggle 評的分數也應該一樣 <span class="tag">動手規格 §〇 B</span>。</p><p>The two scores test different questions. Our own estimate of 0.8119 is the mean of the five rounds, tested on the parts of train.csv held out in turn. The public score is worked out by Kaggle on the whole of test.csv; the Leaderboard page of the competition says “This leaderboard is calculated with all of the test data.” <span class="tag">Hands-on spec §〇 C</span>. So the two are different (<a href="concept.html#s11">concept page, Section 11</a>). Compared with 0.72550 for the Week 11 hand-written rule, it is clearly higher <span class="tag cs">Content spec §〇 J</span>.</p>
+<p class="zh" lang="zh-Hant-TW">兩個分數考的題不同：自己估的 0.8119 是 train.csv 裡輪流留下來的考題算的五輪平均；公開分數是 Kaggle 用整份 test.csv 算的，比賽的 Leaderboard 頁寫著「This leaderboard is calculated with all of the test data.」<span class="tag">動手規格 §〇 C</span>。所以兩個不一樣（<a href="concept.html#s11">概念頁第 11 節</a>）。跟 W11 那條規則的 0.72550 比，高了一截 <span class="tag cs">內容規格 §〇 J</span>。</p><p>The public score can be higher than our own estimate, or lower: the Week 11 hand-written rule guessed 0.7183 right on train.csv and got a public score of 0.72550 (the public one is higher); this model has our own estimate 0.8119 and a public score of 0.80126 (the public one is lower) <span class="tag cs">Content spec §〇 B</span> <span class="tag cs">Content spec §〇 J</span>. The two scores test different people, so they differ a little, and the direction is not fixed.</p>
+<p class="zh" lang="zh-Hant-TW">公開分數可能比自己估的高，也可能比較低：W11 那條規則在 train.csv 上猜對 0.7183、公開分數 0.72550（公開的比較高）；這次的模型自己估的 0.8119、公開分數 0.80126（公開的比較低） <span class="tag cs">內容規格 §〇 B</span> <span class="tag cs">內容規格 §〇 J</span>。兩個分數考的是不同的人，差一點、方向不一定。</p></div>
+  </div>
+</div>
+  <p class="note">That finishes Part 1: you got the same score as the teacher by hand, and you submitted once. If you are stuck, see the <a href="#faq">Stuck? table</a>.</p>
+<p class="zh note" lang="zh-Hant-TW">到這裡，第一部分做完了：你親手跑出跟老師一樣的分數，也交了一次。卡住了查<a href="#faq">卡關總表</a>。</p>
+  <label class="check"><input type="checkbox" data-ck="p1"><span>The mean of the five rounds is 0.8119; I submitted, and the Submissions tab shows the public score of this submission.<span class="zh zb" lang="zh-Hant-TW">五輪平均是 0.8119；交出去了，Submissions 分頁看得到這一次的公開分數。</span></span></label>
+</section>
+
+<div class="part" id="part2"><b>Part 2 (Section 5) <span class="zh" lang="zh-Hant-TW">第二部分（第 5 節）</span></b><span>Change one setting with the command line, and run it again on Kaggle</span><span class="zh zb" lang="zh-Hant-TW">用命令列改一個設定，送到 Kaggle 上再跑一次</span></div>
+
+<!-- ============================== p2 ============================== -->
+<section class="sec" id="p2">
+  <h2>Part 2: change one setting with the command line, and run it again</h2><p class="zh hzh" lang="zh-Hant-TW">第二部分：用命令列改一個設定，再跑一次</p>
+  <p class="goal">Goal: download the Notebook you just made, change one line, push it back to run, check the “mean of the five rounds” line, and submit once more.</p>
+<p class="zh goal" lang="zh-Hant-TW">目標：把你剛做的那本 Notebook 抓下來、改一行、推回去跑，對「五輪平均」那一行，再交一次。</p>
+  <div class="warn"><b>If the command line does not work, a backup plan</b>: if the classroom computer does not have the Week 11 <code>spaceship</code> folder, you are not signed in, or a command gives an error, you do not need to get stuck here. Go back to the Notebook from Part 1, change line 3 or line 4 of the code right on the website (the line that starts with <code>TREES =</code> or <code>COLUMNS =</code>; change only one line at a time), then do Run All (Step 3) and Save Version and submit (Step 4) of Part 1 once more. It runs the same code on the same data, so the “mean of the five rounds” should match the number for the same setting in the table below <span class="tag">Hands-on spec §〇 C2</span>. <span class="wn">⚠️ The buttons this backup plan uses were all walked through in Part 1 (except the final press of submit), but the teacher has not actually done the combination “change a setting, then run it from the website” (the numbers for the ten settings were measured by pushing with the command line)</span>.</div>
+<div class="zh warn" id="fallback" lang="zh-Hant-TW"><b>命令列走不通時的備案</b>：教室電腦沒有 W11 的 <code>spaceship</code> 資料夾、沒登入、或指令出錯的人，不必卡在這裡。回到第一部分那本 Notebook，在網頁上直接改程式第 3 行或第 4 行（開頭寫著 <code>TREES =</code> 或 <code>COLUMNS =</code> 的那一行，一次只改一行），再照第一部分的 Run All（第 3 步）、Save Version 與交出去（第 4 步）做一次。跑的是同一支程式、同一份資料，「五輪平均」應該跟下面表上同一種設定的數字一樣 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 這條備案用到的按鈕都在第一部分走過（最後按下送出除外），但「改了設定再從網頁跑」這個組合老師沒有實際做過（十種設定的數字是用命令列推上去量的）</span>。</div>
+<div class="sub" id="s5">
+  <p class="lead">Just now you did every step with the mouse. The same thing can be done with a few lines of text; later, running it ten more times, or handing it to an AI agent, both depend on this. This time you download the Notebook you just made, change one line, and push it back. The training still runs on Kaggle's machines: your computer does not need training packages, does not download the data, and you do not create any files yourself <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh lead" lang="zh-Hant-TW">剛才每一步都用滑鼠點。同樣的事可以用幾行字交代；之後要重跑十次，或交給 AI agent 代做，都靠這個。這次把你剛做的那本 Notebook 抓下來、改一行、推回去，訓練一樣在 Kaggle 的機器上跑；你的電腦不用裝訓練套件、不用下載資料、不用自己建任何檔 <span class="tag">動手規格 §〇 C2</span>。</p>
+  <p>Open a terminal (the same one you used for the Week 11 homework) and go into the uv project folder <code>spaceship</code> that you made for the Week 11 homework (see Section 0). Type all the commands below in this folder, with <code>uv run</code> in front <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh" lang="zh-Hant-TW">打開終端機（跟 W11 回家作業用的同一個），進到 W11 回家作業建的那個 uv 專案資料夾 <code>spaceship</code>（第 0 節講過）。下面的指令都在這個資料夾裡打，前面帶 <code>uv run</code> <span class="tag">動手規格 §〇 C2</span>。</p>
+  <p class="note"><span class="wn">⚠️ The teacher has walked this path only on a Mac; it was not tried on Windows</span> (the classroom uses Windows PowerShell 5.1) <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh note" lang="zh-Hant-TW"><span class="wn">⚠️ 這條路老師只在 Mac 上實走過，沒在 Windows 試過</span>（教室是 Windows PowerShell 5.1）<span class="tag">動手規格 §〇 C2</span>。</p>
+
+  <h3>Pick a setting, guess first, then reveal</h3><p class="zh hzh" lang="zh-Hant-TW">選一個設定，先猜再揭曉</p>
+  <p>Change only one line at a time. Press one button below to pick a setting (★ is the default; picking it means no change), and guess whether our own estimate will be higher or lower than the default 0.8119, then reveal it. Then really run it with the six steps below, and check the number on the “mean of the five rounds” line <span class="tag">Hands-on spec §〇 B</span>.</p>
+<p class="zh" lang="zh-Hant-TW">一次只改一行。點下面一顆按鈕選一個設定（★ 是預設，選它等於沒改），猜「自己估的分數」會比預設的 0.8119 高還是低，再揭曉；然後照下面六步真的去跑，對「五輪平均」那一行的數字 <span class="tag">動手規格 §〇 B</span>。</p>
+  <div class="tw"><table data-src="動手規格 §〇 A">
+    <tr><th><code>COLUMNS</code></th><th>Columns used<span class="zh zb" lang="zh-Hant-TW">用哪些欄</span></th></tr>
+    <tr><td><code>"raw10"</code></td><td>The original 10 columns<span class="zh zb" lang="zh-Hant-TW">原本的 10 欄</span></td></tr>
+    <tr><td><code>"plus_total"</code></td><td>Plus total spend (11 columns)<span class="zh zb" lang="zh-Hant-TW">再加總消費（11 欄）</span></td></tr>
+    <tr><td><code>"plus_cabin"</code></td><td>Plus the three columns split from the cabin (14 columns)<span class="zh zb" lang="zh-Hant-TW">再加艙房拆出的三欄（14 欄）</span></td></tr>
+    <tr><td><code>"all15"</code></td><td>Plus group size (15 columns, the version the teacher submitted)<span class="zh zb" lang="zh-Hant-TW">再加同團人數（15 欄，老師交出去的版本）</span></td></tr>
+  </table></div>
+  <div class="ctrl" role="group" aria-label="改 TREES" id="setTrees">
+    <span class="lab">Change <code>TREES</code> (<code>COLUMNS</code> stays <code>"all15"</code>):<span class="zh zb" lang="zh-Hant-TW">改 <code>TREES</code>（<code>COLUMNS</code> 不動，還是 <code>"all15"</code>）：</span></span>
+    <button type="button" class="btn set" data-i="0" aria-pressed="false">TREES = 1</button>
+    <button type="button" class="btn set" data-i="1" aria-pressed="false">TREES = 3</button>
+    <button type="button" class="btn set" data-i="2" aria-pressed="false">TREES = 10</button>
+    <button type="button" class="btn set" data-i="3" aria-pressed="false">TREES = 30</button>
+    <button type="button" class="btn set" data-i="4" aria-pressed="false">TREES = 100</button>
+    <button type="button" class="btn set" data-i="5" aria-pressed="false">TREES = 300 ★</button>
+    <button type="button" class="btn set" data-i="6" aria-pressed="false">TREES = 1000</button>
+  </div>
+  <div class="ctrl" role="group" aria-label="改 COLUMNS" id="setCols">
+    <span class="lab">Change <code>COLUMNS</code> (<code>TREES</code> stays 300):<span class="zh zb" lang="zh-Hant-TW">改 <code>COLUMNS</code>（<code>TREES</code> 不動，還是 300）：</span></span>
+    <button type="button" class="btn set" data-i="7" aria-pressed="false">COLUMNS = "raw10"</button>
+    <button type="button" class="btn set" data-i="8" aria-pressed="false">COLUMNS = "plus_total"</button>
+    <button type="button" class="btn set" data-i="9" aria-pressed="false">COLUMNS = "plus_cabin"</button>
+  </div>
+  <p class="small">★ = default (<code>TREES = 300</code>, <code>COLUMNS = "all15"</code>). Only the ten settings that were really measured are listed. Changing two settings at once was not measured, so this page does not say what score those would get <span class="tag">Hands-on spec §〇 D</span>.</p>
+<p class="zh small" lang="zh-Hant-TW">★＝預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>）。這裡只列實際量過的十種；兩個設定同時改的組合沒有量過，這一頁不寫它們會拿幾分 <span class="tag">動手規格 §〇 D</span>。</p>
+  <div class="guess hidden" id="pickGuess">
+    <p class="gq" id="pickQ">Will our own estimate be higher or lower than the default 0.8119?<span class="zh zb" lang="zh-Hant-TW">自己估的分數，會比預設的 0.8119 高還是低？</span></p>
+    <div class="opts" id="pickOpts">
+      <button type="button" class="opt" data-dir="up" aria-pressed="false">Higher<span class="zh zb" lang="zh-Hant-TW">變高</span></button>
+      <button type="button" class="opt" data-dir="down" aria-pressed="false">Lower<span class="zh zb" lang="zh-Hant-TW">變低</span></button>
+      <button type="button" class="opt" data-dir="same" aria-pressed="false">No change<span class="zh zb" lang="zh-Hant-TW">不變</span></button>
+    </div>
+    <div class="ans" id="pickRes" hidden>
+      <div id="pickOut" aria-live="polite"></div>
+      <p>Next, follow the six steps below and really run it.</p>
+<p class="zh" lang="zh-Hant-TW">接著照下面六步，真的跑一次。</p>
+    </div>
+  </div>
+
+
+  <h3>Your Notebook ID</h3><p class="zh hzh" lang="zh-Hant-TW">你的 Notebook 代號</p>
+  <div class="form">
+    <label for="nbId">ID (the part after kaggle.com/code/ in the browser address)<span class="zh zb" lang="zh-Hant-TW">代號（瀏覽器網址 kaggle.com/code/ 後面那一段）</span><input id="nbId" class="txt" type="text" autocomplete="off" spellcheck="false" placeholder="你的帳號/名字"></label>
+  </div>
+  <p class="small">After you fill it in, the commands below switch to your ID. You can also paste the whole address; only that part is kept. When it is empty, they show the placeholder “你的帳號/名字” (your account/name). This box is not saved and not sent anywhere.</p>
+<p class="zh small" lang="zh-Hant-TW">填了之後，下面的指令會自動換成你的代號。整段網址貼進來也可以，會自動只留那一段。沒填時顯示示意字樣「你的帳號/名字」。這一格不會存起來、也不會送出。</p>
+
+  <h3>Six steps</h3><p class="zh hzh" lang="zh-Hant-TW">六步</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Find the ID of your own Notebook: the part after <code>kaggle.com/code/</code> in the browser address looks like <code>你的帳號/notebook</code> plus a string of random characters (if you did not rename it). Or type the line below to list your own Notebooks <span class="tag">Hands-on spec §〇 C2</span>.<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">找到自己那本 Notebook 的代號：瀏覽器網址 <code>kaggle.com/code/</code> 後面那一段，長得像 <code>你的帳號/notebook</code> 加一串亂碼（沒改名的話）。也可以打下面這一行，列出自己的 Notebook <span class="tag">動手規格 §〇 C2</span>。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <div class="type"><p><b class="lab type-l">Type <span class="zh" lang="zh-Hant-TW">打什麼</span></b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdList">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdList" data-tpl="uv run kaggle kernels list --mine">uv run kaggle kernels list --mine</pre></div>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>Your Notebooks, one per line; the first column, <code>ref</code>, is the ID. Fill it into the box above.<span class="zh zb" lang="zh-Hant-TW">自己的 Notebook 一行一本，第一欄 <code>ref</code> 就是代號。把它填進上面那一格。</span></p></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Download it.<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">抓下來。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <div class="type"><p><b class="lab type-l">Type <span class="zh" lang="zh-Hant-TW">打什麼</span></b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdPull">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdPull" data-tpl="uv run kaggle kernels pull {id} -p w13 -m">uv run kaggle kernels pull 你的帳號/名字 -p w13 -m</pre></div>
+      <div class="see"><p><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b></p>
+      <pre class="term">Source code and metadata downloaded to w13</pre>
+      <p>The <code>w13</code> folder will have two files: <code class="ipynb">w13/名字.ipynb</code> (the code) and <code>kernel-metadata.json</code> (the settings; the competition data, private, and no internet are already filled in, so do not change it) <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh" lang="zh-Hant-TW"><code>w13</code> 資料夾裡會有兩個檔：<code class="ipynb">w13/名字.ipynb</code>（程式）與 <code>kernel-metadata.json</code>（設定；比賽資料、不公開、不開網路都已經填好，不用改）<span class="tag">動手規格 §〇 C2</span>。</p></div></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Change one line: open <code class="ipynb">w13/名字.ipynb</code> under the <code>spaceship</code> folder in an editor, change it as below, and save <span class="tag">Hands-on spec §〇 C2</span>.<span class="dur">Time: about 2 min</span><span class="zh zb" lang="zh-Hant-TW">改一行：用編輯器打開 <code>spaceship</code> 資料夾底下的 <code class="ipynb">w13/名字.ipynb</code>，照下面改，存檔 <span class="tag">動手規格 §〇 C2</span>。<span class="dur">多久：約 2 分鐘</span></span></p>
+      <div class="type"><p><b class="lab type-l">Type <span class="zh" lang="zh-Hant-TW">打什麼</span></b></p>
+      <div class="panel" id="editHow" aria-live="polite">First pick a setting above.<span class="zh zb" lang="zh-Hant-TW"><p>先在上面選一個設定。</p></span></div></div>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>The file is saved, and only that one line is different. <span class="wn">⚠️ Editing this file in Notepad, and the encoding it saves with: not tried on Windows</span>.<span class="zh zb" lang="zh-Hant-TW">檔案存好了，只有那一行不一樣。<span class="wn">⚠️ 用記事本改這個檔、存檔的編碼，沒在 Windows 試過</span>。</span></p></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Push it back and run it.<span class="dur">Time: about 1 min</span><span class="zh zb" lang="zh-Hant-TW">推回去跑。<span class="dur">多久：約 1 分鐘</span></span></p>
+      <div class="type"><p><b class="lab type-l">Type <span class="zh" lang="zh-Hant-TW">打什麼</span></b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdPush">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdPush" data-tpl="uv run kaggle kernels push -p w13">uv run kaggle kernels push -p w13</pre></div>
+      <div class="see"><p><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b>(the version number goes up by one each time you push)<span class="zh zb" lang="zh-Hant-TW">（版本號每推一次加一）</span></p>
+      <pre class="term" id="seePush" data-tpl="Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/{id}">Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/你的帳號/名字</pre></div></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Wait until it finishes, and see the result. Type <code>status</code> first; when you see <code>COMPLETE</code>, type <code>logs</code>.<span class="dur">Time: measured, about 50 seconds</span><span class="zh zb" lang="zh-Hant-TW">等它跑完、看結果。先打 <code>status</code>，看到 <code>COMPLETE</code> 再打 <code>logs</code>。<span class="dur">多久：實測約 50 秒</span></span></p>
+      <div class="type"><p><b class="lab type-l">Type <span class="zh" lang="zh-Hant-TW">打什麼</span></b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdStatus">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdStatus" data-tpl="uv run kaggle kernels status {id}">uv run kaggle kernels status 你的帳號/名字</pre>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdLogs">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdLogs" data-tpl="uv run kaggle kernels logs {id}">uv run kaggle kernels logs 你的帳號/名字</pre></div>
+      <div class="see"><p><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b><code>status</code> first shows <code>has status "KernelWorkerStatus.RUNNING"</code>; in the teacher's run it changed to <code>KernelWorkerStatus.COMPLETE</code> after about 50 seconds <span class="tag">Hands-on spec §〇 C2</span>.<span class="zh zb" lang="zh-Hant-TW"><code>status</code> 先是 <code>has status "KernelWorkerStatus.RUNNING"</code>，老師那次大約 50 秒後變成 <code>KernelWorkerStatus.COMPLETE</code> <span class="tag">動手規格 §〇 C2</span>。</span></p>
+      <p><code>logs</code> prints the run log, one record per line, each wrapped in <code>{"stream_name":"stdout","time":…,"data":"…"}</code>; the ten lines the code prints are all in <code>data</code>. The few <code>stderr</code> lines after them with SyntaxWarning and NbConvertApp are printed by Kaggle's own file conversion; they are not errors <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh" lang="zh-Hant-TW"><code>logs</code> 印出執行紀錄，一行一筆，外面包著 <code>{"stream_name":"stdout","time":…,"data":"…"}</code>，程式印的十行都在 <code>data</code> 裡。後面幾行 <code>stderr</code> 的 SyntaxWarning 與 NbConvertApp 是 Kaggle 自己轉檔印的，不是錯誤 <span class="tag">動手規格 §〇 C2</span>。</p>
+      <div class="panel" id="logExpect" aria-live="polite">First pick a setting above; this box will tell you which two numbers to check in <code>data</code>.<span class="zh zb" lang="zh-Hant-TW"><p>先在上面選一個設定，這裡會告訴你 <code>data</code> 裡要對哪兩個數字。</p></span></div>
+      <p class="small"><span class="wn">⚠️ Whether logs prints Chinese to a Windows terminal as garbled text: not tried on Windows</span>. If you cannot read it or get an error, open the address printed in the previous step (Part 2, Step 4, push) and see the output on the web page <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh small" lang="zh-Hant-TW"><span class="wn">⚠️ logs 把中文印到 Windows 終端機會不會亂碼，沒在 Windows 試過</span>。看不懂或出錯，就打開上一步（第二部分第 4 步 push）印出來的網址，在網頁上看輸出 <span class="tag">動手規格 §〇 C2</span>。</p></div></li>
+    <li><p class="do"><b class="lab do-l">Do <span class="zh" lang="zh-Hant-TW">做什麼</span></b>Download the submission file and submit. To submit and see the score, use the Week 11 commands (checked in Week 11 and on the afternoon of 11/24; the teacher did not submit again this time).<span class="dur">Time: about 2 min</span><span class="zh zb" lang="zh-Hant-TW">抓答案檔、交出去。交出去與看分數，沿用 W11 的指令（W11 與 11/24 下午驗過，這次老師沒有再交）。<span class="dur">多久：約 2 分鐘</span></span></p>
+      <div class="type"><p><b class="lab type-l">Type <span class="zh" lang="zh-Hant-TW">打什麼</span></b></p>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdOutput">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdOutput" data-tpl="uv run kaggle kernels output {id} -p w13/out">uv run kaggle kernels output 你的帳號/名字 -p w13/out</pre>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdSubmit">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdSubmit" data-tpl="uv run kaggle competitions submit -c spaceship-titanic -f w13/out/submission.csv -m &quot;{label}&quot;">uv run kaggle competitions submit -c spaceship-titanic -f w13/out/submission.csv -m "你選的設定"</pre>
+      <div class="cmdrow"><button type="button" class="btn cpy" data-for="cmdSubs">Copy<span class="zh zb" lang="zh-Hant-TW">複製</span></button><span class="msg" aria-live="polite"></span></div>
+      <pre class="cmd" id="cmdSubs" data-tpl="uv run kaggle competitions submissions -c spaceship-titanic">uv run kaggle competitions submissions -c spaceship-titanic</pre></div>
+      <p class="see"><b class="lab see-l">See <span class="zh" lang="zh-Hant-TW">應該看到</span></b><code>output</code> downloads <code>submission.csv</code> and a <code>.log</code> file <span class="tag">Hands-on spec §〇 C2</span>. You can also go back to the website and submit with the panel from Section 4 (choose the latest version under Notebook Version) <span class="tag">Hands-on spec §〇 C2</span>. The teacher measured the public score only for the default settings; the others are yours to measure <span class="tag">Hands-on spec §〇 B</span>. At most 10 submissions a day. Write what you changed, this mean of the five rounds, and this public score in the <a href="#s6">record card</a>.<span class="zh zb" lang="zh-Hant-TW"><code>output</code> 會下載 <code>submission.csv</code> 與一個 <code>.log</code> 檔 <span class="tag">動手規格 §〇 C2</span>。也可以回網頁，用第 4 節的面板交（Notebook Version 選最新那一版）<span class="tag">動手規格 §〇 C2</span>。老師只量過預設設定的公開分數，其他的是你自己量的 <span class="tag">動手規格 §〇 B</span>。一天最多交 10 次。把改了什麼、這次的五輪平均、這次的公開分數填進<a href="#s6">記錄卡</a>。</span></p></li>
+  </ol>
+</div>
+  <p class="note">If you are stuck, see the <a href="#faq">Stuck? table</a> (the command-line group).</p>
+<p class="zh note" lang="zh-Hant-TW">卡住了查<a href="#faq">卡關總表</a>（命令列那一組）。</p>
+  <label class="check"><input type="checkbox" data-ck="p2"><span>In <code>logs</code> (or, if you used the backup plan, the output on the Notebook web page), I matched the “mean of the five rounds” for this setting; I submitted this one too.<span class="zh zb" lang="zh-Hant-TW">在 <code>logs</code>（走備案的人看 Notebook 網頁的輸出）對到了這個設定的「五輪平均」；這一次也交出去了。</span></span></label>
+</section>
+
+<!-- ============================== wrap ============================== -->
+<section class="sec" id="wrap">
+  <h2>Wrap-up: record card and questions</h2><p class="zh hzh" lang="zh-Hant-TW">收尾：記錄卡、想一想</p>
+<div class="sub" id="s6">
+  <h3>Record card</h3><p class="zh hzh" lang="zh-Hant-TW">記錄卡</p>
+  <p class="lead">Fill in three boxes yourself: what I changed, our own estimate, and the public score. The difference is worked out below. This card is not saved and not uploaded. Press “Copy the record” to turn the whole card into text, and paste it where the teacher says. The teacher will explain in class how to hand it in.</p>
+<p class="zh lead" lang="zh-Hant-TW">自己填三格：我改了什麼、自己估的分數、公開分數。下面會自動算兩者差多少。這張卡不會存起來、也不會上傳；按「複製記錄」把整張卡變成文字，貼到老師說的地方。怎麼交，聽老師當堂說明。</p>
+  <div class="form">
+    <label for="recWhat">What I changed<span class="zh zb" lang="zh-Hant-TW">我改了什麼</span><input id="recWhat" class="txt" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. TREES = 100"></label>
+    <label for="recEst">Our own estimate (mean of the five rounds)<span class="zh zb" lang="zh-Hant-TW">自己估的分數（五輪平均）</span><input id="recEst" class="txt num" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.8119"></label>
+    <label for="recPub">Public score (given by Kaggle)<span class="zh zb" lang="zh-Hant-TW">公開分數（Kaggle 給的）</span><input id="recPub" class="txt num" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.80126"></label>
+  </div>
+  <div class="panel" aria-live="polite"><p>Our own estimate minus the public score: <span class="zh" lang="zh-Hant-TW">自己估的減公開分數：</span><span class="big" id="recDiff">—</span></p><p class="small" id="recHint">When both scores are filled in, the difference shows here.<span class="zh zb" lang="zh-Hant-TW">兩格分數都填了，這裡就會算出差多少。</span></p></div>
+  <div class="form">
+    <label for="recNote">In one sentence: can we trust our own estimate?<span class="zh zb" lang="zh-Hant-TW">一句話：自己估的分數靠得住嗎？</span><input id="recNote" class="txt" type="text" autocomplete="off"></label>
+  </div>
+  <p class="small">For comparison: with the default version, our own estimate was 0.8119 and the public score 0.80126, so our own estimate was about 0.011 higher <span class="tag cs">Content spec §〇 J</span>.</p>
+<p class="zh small" lang="zh-Hant-TW">對照：預設那一份，自己估的 0.8119、公開分數 0.80126，自己估的高約 0.011 <span class="tag cs">內容規格 §〇 J</span>。</p>
+  <div class="codehead"><button type="button" class="btn primary" id="copyRec">Copy the record<span class="zh zb" lang="zh-Hant-TW">複製記錄</span></button><span class="msg" id="copyRecMsg" aria-live="polite"></span></div>
+</div>
+<div class="sub" id="s8">
+  <h3>Think about it (three questions: guess first, then reveal)</h3><p class="zh hzh" lang="zh-Hant-TW">想一想（三題，先猜再揭曉）</p>
+  <p class="lead">The answers are all in the numbers on this page or the concept page. Pick one first, then press “Reveal.”</p>
+<p class="zh lead" lang="zh-Hant-TW">答案都在這一頁或概念頁的數字裡。先選一個，再按「揭曉」。</p>
+  <div class="qq">
+    <h3>1. With 100 trees our own estimate is 0.8139, higher than 0.8119 with 300 trees. After you submit, will the public score surely be higher?<span class="zh zb" lang="zh-Hant-TW">1. 100 棵自己估的 0.8139，比 300 棵的 0.8119 高。交上去，公開分數一定比較高嗎？</span></h3>
+    <div class="opts">
+      <button type="button" class="opt" aria-pressed="false">Surely higher<span class="zh zb" lang="zh-Hant-TW">一定比較高</span></button>
+      <button type="button" class="opt" data-ok="1" aria-pressed="false">Not necessarily<span class="zh zb" lang="zh-Hant-TW">不一定</span></button>
+      <button type="button" class="opt" aria-pressed="false">Surely lower<span class="zh zb" lang="zh-Hant-TW">一定比較低</span></button>
+    </div>
+    <div class="qbar"><button type="button" class="btn primary rv">Reveal<span class="zh zb" lang="zh-Hant-TW">揭曉</span></button><span class="yours"></span></div>
+    <div class="ans" hidden><p>Not necessarily. The two differ by only 0.002, which is smaller than the wobble from changing the split (about 0.004 <span class="tag cs">Content spec §〇 D</span>), so our own estimate alone cannot tell which one is better <span class="tag cs">Content spec §〇 F</span> (<a href="concept.html#s5">concept page, Section 5</a>, <a href="concept.html#s7">Section 7</a>). The teacher has not measured what 100 trees get after submitting; you will only know when you submit it yourselves <span class="tag">Hands-on spec §〇 D</span>.</p>
+<p class="zh" lang="zh-Hant-TW">不一定。兩個只差 0.002，比換切法造成的晃動（0.004 左右 <span class="tag cs">內容規格 §〇 D</span>）還小，只憑自己估的分數分不出誰比較好 <span class="tag cs">內容規格 §〇 F</span>（<a href="concept.html#s5">概念頁第 5 節</a>、<a href="concept.html#s7">第 7 節</a>）。100 棵交上去拿幾分，老師沒有量過，要你們自己交了才知道 <span class="tag">動手規格 §〇 D</span>。</p></div>
+  </div>
+  <div class="qq">
+    <h3>2. Why should everyone who submits with the default settings get the same public score?<span class="zh zb" lang="zh-Hant-TW">2. 為什麼用預設設定，大家交上去的公開分數應該都一樣？</span></h3>
+    <div class="opts">
+      <button type="button" class="opt" aria-pressed="false">Kaggle averages the scores of the same class<span class="zh zb" lang="zh-Hant-TW">Kaggle 會把同一班的分數平均</span></button>
+      <button type="button" class="opt" data-ok="1" aria-pressed="false">Same code, same data, same settings: the submission file it writes is the same<span class="zh zb" lang="zh-Hant-TW">同一支程式、同一份資料、同一個設定，寫出來的答案檔都一樣</span></button>
+      <button type="button" class="opt" aria-pressed="false">Because everyone submits from the same account<span class="zh zb" lang="zh-Hant-TW">因為大家用同一個帳號交</span></button>
+    </div>
+    <div class="qbar"><button type="button" class="btn primary rv">Reveal<span class="zh zb" lang="zh-Hant-TW">揭曉</span></button><span class="yours"></span></div>
+    <div class="ans" hidden><p>In the code, the random seed for the split and for the model is fixed at 0 (<code>random_state=0</code>), so the same code, data, and settings give the same result every time <span class="wn">⚠️ general explanation</span>. In the real run, the submission file from the default settings was exactly the same as the one the teacher submitted (the hashes match) <span class="tag">Hands-on spec §〇 B</span>, so submitting it should also give 0.80126 <span class="tag cs">Content spec §〇 J</span>.</p>
+<p class="zh" lang="zh-Hant-TW">程式裡切法和模型的亂數種子都固定是 0（<code>random_state=0</code>），同樣的程式、資料和設定，每次算出一樣的結果 <span class="wn">⚠️ 一般說法</span>。實跑時，預設設定產出的答案檔跟老師交的那一份完全相同（雜湊相同）<span class="tag">動手規格 §〇 B</span>，所以交出去應該也是 0.80126 <span class="tag cs">內容規格 §〇 J</span>。</p></div>
+  </div>
+  <div class="qq">
+    <h3>3. With 1000 trees our own estimate is 0.8003, lower than 0.8119 with 300 trees. Why is it lower with more trees?<span class="zh zb" lang="zh-Hant-TW">3. 1000 棵自己估的 0.8003，比 300 棵的 0.8119 還低。樹多了，為什麼反而低？</span></h3>
+    <div class="opts">
+      <button type="button" class="opt" aria-pressed="false">The 1000 trees did not finish running<span class="zh zb" lang="zh-Hant-TW">1000 棵沒跑完</span></button>
+      <button type="button" class="opt" data-ok="1" aria-pressed="false">Too many trees: it starts memorizing the practice questions (overfitting)<span class="zh zb" lang="zh-Hant-TW">樹太多，開始把練習題背起來（過度擬合）</span></button>
+      <button type="button" class="opt" aria-pressed="false">The 1000-tree version uses fewer columns<span class="zh zb" lang="zh-Hant-TW">1000 棵用的欄比較少</span></button>
+    </div>
+    <div class="qbar"><button type="button" class="btn primary rv">Reveal<span class="zh zb" lang="zh-Hant-TW">揭曉</span></button><span class="yours"></span></div>
+    <div class="ans" hidden><p>With 1000 trees, the practice-question score jumps to 0.9825 <span class="tag cs">Content spec §〇 F</span>, but the score on unseen questions drops to 0.8003 <span class="tag">Hands-on spec §〇 B</span>. The practice score keeps rising while the unseen score falls: that is memorizing, also called overfitting (<a href="concept.html#s4">concept page, Section 4</a>, <a href="concept.html#s7">Section 7</a>).</p>
+<p class="zh" lang="zh-Hant-TW">1000 棵在練習題上衝到 0.9825 <span class="tag cs">內容規格 §〇 F</span>，沒看過的題反而掉到 0.8003 <span class="tag">動手規格 §〇 B</span>。練習題越來越高、沒看過的題往下掉，就是背答案，也就是過度擬合（<a href="concept.html#s4">概念頁第 4 節</a>、<a href="concept.html#s7">第 7 節</a>）。</p></div>
+  </div>
+</div>
+  <label class="check"><input type="checkbox" data-ck="wrap"><span>The three boxes of the record card are filled in and copied; all three questions have been revealed.<span class="zh zb" lang="zh-Hant-TW">記錄卡三格填好、複製了；想一想三題都揭曉過。</span></span></label>
+</section>
+
+<!-- ============================== faq ============================== -->
+<section class="sec" id="faq">
+  <h2>Stuck? table (searchable)</h2><p class="zh hzh" lang="zh-Hant-TW">卡關總表（可以搜尋）</p>
+  <p class="why">First find the case that looks most like your screen: paste the words on your screen into the search box. If it still does not work after you follow it, raise your hand.</p>
+<p class="zh why" lang="zh-Hant-TW">先找跟你畫面最像的那一種：把畫面上的字貼進搜尋框找。照做還是不行，請舉手。</p>
+  <input type="search" class="search" id="q" placeholder="Paste an error message or a keyword, e.g. train.csv, red text, RUNNING, Authentication／貼上錯誤訊息或關鍵字" aria-label="搜尋卡關對照">
+  <p class="nomatch" id="nomatch">Not in the table: paste the full error message to an AI agent (following the three rules below), or raise your hand.<span class="zh zb" lang="zh-Hant-TW">表上沒有這一條：把完整的錯誤訊息貼給 AI agent（照下面三條），或舉手叫老師。</span></p>
+  <div class="tw"><table id="faq-table">
+    <tr><th>What you see<span class="zh zb" lang="zh-Hant-TW">看到什麼</span></th><th>Do this first<span class="zh zb" lang="zh-Hant-TW">先做這個</span></th></tr>
+    <tr><td colspan="2"><b>The website part <span class="zh" lang="zh-Hant-TW">網頁那一部分</span></b></td></tr>
+    <tr><td>The red text ends with “train.csv not found”: <code>AssertionError: 找不到 train.csv：右邊 Input 要有 Spaceship Titanic｜train.csv not found: add Spaceship Titanic under Input</code> <span class="tag">Hands-on spec §〇 A</span><span class="zh zb" lang="zh-Hant-TW">紅字最後寫「找不到 train.csv」：<code>AssertionError: 找不到 train.csv：右邊 Input 要有 Spaceship Titanic｜train.csv not found: add Spaceship Titanic under Input</code> <span class="tag">動手規格 §〇 A</span></span></td><td>A new Notebook opened from the Code tab of the competition page has Spaceship Titanic attached under Input in the right sidebar by itself; if it does not, raise your hand <span class="tag">Hands-on spec §〇 C</span>.<span class="zh zb" lang="zh-Hant-TW">從比賽頁 Code 分頁開的新 Notebook，右邊欄 Input 底下會自動掛好 Spaceship Titanic；沒有的話請舉手 <span class="tag">動手規格 §〇 C</span>。</span></td></tr>
+    <tr><td>Some other red text<span class="zh zb" lang="zh-Hant-TW">出現別的紅字</span></td><td>Maybe some lines went missing or extra text got in when you pasted. Delete the whole cell, go back to <a href="#s2">Step 2</a>, press “Copy the code,” paste again, and run it.<span class="zh zb" lang="zh-Hant-TW">可能是貼的時候少了幾行或多了字。把整格刪掉，回<a href="#s2">第 2 步</a>按「複製程式」重貼一次，再執行。</span></td></tr>
+    <tr><td>Red text after you changed a setting<span class="zh zb" lang="zh-Hant-TW">改完設定之後出現紅字</span></td><td>Look at those two lines first. After <code>TREES</code> comes a whole number from the list in Part 2, with no quotation marks. After <code>COLUMNS</code> comes a lowercase word from the list, with straight double quotation marks on both sides, for example <code>"raw10"</code> <span class="tag">Hands-on spec §〇 A</span>. If it still does not work, clear the code cell, paste the original code again, and change only one thing.<span class="zh zb" lang="zh-Hant-TW">先看那兩行。<code>TREES</code> 後面是第二部分列的整數，不加引號；<code>COLUMNS</code> 後面是清單上的小寫字，兩邊要有半形雙引號，例如 <code>"raw10"</code> <span class="tag">動手規格 §〇 A</span>。還是不行，就把程式格清空，重貼原本的程式，再只改一個地方。</span></td></tr>
+    <tr><td>You pressed run but see no output<span class="zh zb" lang="zh-Hant-TW">按了執行，看不到輸出</span></td><td>The output is right below that cell; the cell is long, so scroll down to see it. After you press Run All, first wait through Waiting for Jupyter…; it starts running after about 10 to 30 seconds <span class="tag">Hands-on spec §〇 C</span>.<span class="zh zb" lang="zh-Hant-TW">輸出在那一格的正下方；格子很長，要往下捲才看得到。按下 Run All 之後要先等 Waiting for Jupyter…，大約十到三十秒後才開始跑 <span class="tag">動手規格 §〇 C</span>。</span></td></tr>
+    <tr><td>The score is not 0.80126<span class="zh zb" lang="zh-Hant-TW">分數不是 0.80126</span></td><td>Check three things first: whether the two setting lines are back to the default (<code>TREES = 300</code>, <code>COLUMNS = "all15"</code>); whether the output is from the latest run (the mean of the five rounds is 0.8119) <span class="tag">Hands-on spec §〇 B</span>; and whether you submitted the version you just saved (Notebook Version on the panel is the latest version) <span class="tag">Hands-on spec §〇 C</span>. 0.80126 is the check value for the default settings; if you changed a setting, the public score may differ, so write down the one Kaggle actually gives (Part 2).<span class="zh zb" lang="zh-Hant-TW">先核對三件事：兩行設定有沒有改回預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>）；輸出是不是最新一次（五輪平均是 0.8119）<span class="tag">動手規格 §〇 B</span>；交的是不是剛存的那個版本（面板的 Notebook Version 是最新那一版）<span class="tag">動手規格 §〇 C</span>。0.80126 是預設設定的核對值；有改過設定，公開分數可能不一樣，記下 Kaggle 實際給的那個（第二部分）。</span></td></tr>
+    <tr><td>Cannot submit<span class="zh zb" lang="zh-Hant-TW">交不出去</span></td><td>First look at how many submissions the Submit to Competition panel says you have left today <span class="tag">Hands-on spec §〇 C</span>. If it says 0, you have used all 10; submit again tomorrow <span class="tag">Hands-on spec §〇 B</span>. If you still have some left but cannot submit, keep the error text and raise your hand.<span class="zh zb" lang="zh-Hant-TW">先看 Submit to Competition 面板上寫今天還剩幾次 <span class="tag">動手規格 §〇 C</span>。剩 0 次就是交滿 10 次了，明天再交 <span class="tag">動手規格 §〇 B</span>；還有次數卻交不出去，把錯誤原文留著，舉手。</span></td></tr>
+    <tr><td colspan="2"><b>The command-line part <span class="zh" lang="zh-Hant-TW">命令列那一部分</span></b></td></tr>
+    <tr><td>The command line does not work (no <code>spaceship</code> folder, not signed in, a command gives an error)<span class="zh zb" lang="zh-Hant-TW">命令列走不通（沒有 <code>spaceship</code> 資料夾、沒登入、指令出錯）</span></td><td>If the classroom computer does not have the Week 11 <code>spaceship</code> folder, you are not signed in, or a command gives an error, you do not need to get stuck here. Go back to the Notebook from Part 1, change line 3 or line 4 of the code right on the website (the line that starts with <code>TREES =</code> or <code>COLUMNS =</code>; change only one line at a time), then do Run All (Step 3) and Save Version and submit (Step 4) of Part 1 once more. It runs the same code on the same data, so the “mean of the five rounds” should match the number for the same setting in the Part 2 table <span class="tag">Hands-on spec §〇 C2</span>. <span class="wn">⚠️ The buttons this backup plan uses were all walked through in Part 1 (except the final press of submit), but the teacher has not actually done the combination “change a setting, then run it from the website” (the numbers for the ten settings were measured by pushing with the command line)</span>.<span class="zh zb" lang="zh-Hant-TW">教室電腦沒有 W11 的 <code>spaceship</code> 資料夾、沒登入、或指令出錯的人，不必卡在這裡。回到第一部分那本 Notebook，在網頁上直接改程式第 3 行或第 4 行（開頭寫著 <code>TREES =</code> 或 <code>COLUMNS =</code> 的那一行，一次只改一行），再照第一部分的 Run All（第 3 步）、Save Version 與交出去（第 4 步）做一次。跑的是同一支程式、同一份資料，「五輪平均」應該跟第二部分表上同一種設定的數字一樣 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 這條備案用到的按鈕都在第一部分走過（最後按下送出除外），但「改了設定再從網頁跑」這個組合老師沒有實際做過（十種設定的數字是用命令列推上去量的）</span>。</span></td></tr>
+    <tr><td>It prints <code>Authentication required</code><span class="zh zb" lang="zh-Hant-TW">印出 <code>Authentication required</code></span></td><td>You are not signed in yet. As in step 2 of Week 11, type <code>uv run kaggle auth login</code> <span class="tag">Hands-on spec §〇 C2</span>.<span class="zh zb" lang="zh-Hant-TW">還沒登入。照 W11 第 2 步，打 <code>uv run kaggle auth login</code> <span class="tag">動手規格 §〇 C2</span>。</span></td></tr>
+    <tr><td><code>kaggle</code> or <code>uv</code> not found<span class="zh zb" lang="zh-Hant-TW">找不到 <code>kaggle</code> 或 <code>uv</code></span></td><td>Maybe you are not in the <code>spaceship</code> folder, or this computer never had them installed. Go into that folder first and type it again; if this computer does not have it, rebuild it with steps 0–2 of the Week 11 homework page <span class="tag">Hands-on spec §〇 C2</span>. <span class="wn">⚠️ Whether the classroom Windows computers have that Week 11 folder: not tried on Windows</span>.<span class="zh zb" lang="zh-Hant-TW">可能不在 <code>spaceship</code> 資料夾裡，或這台電腦沒裝過。先進到那個資料夾再打；這台電腦沒有，就照 W11 回家作業頁第 0–2 步重建 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 教室的 Windows 電腦上有沒有 W11 那個資料夾，沒在 Windows 試過</span>。</span></td></tr>
+    <tr><td><code>status</code> stays RUNNING<span class="zh zb" lang="zh-Hant-TW"><code>status</code> 一直是 RUNNING</span></td><td>The teacher's run finished in about 50 seconds. Wait a minute and type it again; <code>TREES = 1000</code> takes longer <span class="tag">Hands-on spec §〇 C2</span> <span class="tag">Hands-on spec §〇 B</span>.<span class="zh zb" lang="zh-Hant-TW">老師那次大約 50 秒跑完。等一分鐘再打一次；<code>TREES = 1000</code> 比較久 <span class="tag">動手規格 §〇 C2</span> <span class="tag">動手規格 §〇 B</span>。</span></td></tr>
+    <tr><td>logs shows lots of symbols or garbled text<span class="zh zb" lang="zh-Hant-TW">logs 一堆符號或亂碼</span></td><td>Lots of symbols is normal: each line is wrapped in <code>{"stream_name":…}</code>, and the text the code prints is in <code>data</code>. If you cannot read it or it is garbled, open the address printed in the previous step (Part 2, Step 4, push) and see the output on the web page <span class="tag">Hands-on spec §〇 C2</span>. <span class="wn">⚠️ Whether Chinese is garbled in a Windows terminal: not tried on Windows</span>.<span class="zh zb" lang="zh-Hant-TW">一堆符號是正常的：每一行外面包著 <code>{"stream_name":…}</code>，程式印的字在 <code>data</code> 裡。看不懂或亂碼，就打開上一步（第二部分第 4 步 push）印出來的網址，在網頁上看輸出 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 中文在 Windows 終端機會不會亂碼，沒在 Windows 試過</span>。</span></td></tr>
+    <tr><td>Cannot submit from the command line<span class="zh zb" lang="zh-Hant-TW">命令列交不出去</span></td><td>Maybe you already used all 10 submissions today; go back to the Submit to Competition panel on the website to see how many are left <span class="tag">Hands-on spec §〇 B</span>. If you still have some left but cannot submit, keep the error text and raise your hand.<span class="zh zb" lang="zh-Hant-TW">可能是今天已經交滿 10 次；回網頁的 Submit to Competition 面板看還剩幾次 <span class="tag">動手規格 §〇 B</span>。還有次數卻交不出去，把錯誤原文留著，舉手。</span></td></tr>
+  </table></div>
+  <h3>Asking AI is fine, but follow these three rules</h3><p class="zh hzh" lang="zh-Hant-TW">問 AI 可以，但照這三條</p>
+  <ol>
+    <li><b>Give the full facts</b>: the full command you typed (or which button you pressed), what you expected to see, the full error text you actually saw, and which setting line you changed.<span class="zh zb" lang="zh-Hant-TW"><b>把事實給足</b>：你打的完整指令（或按了哪個鈕）、原本預期看到什麼、實際看到的完整錯誤原文、你改了哪一行設定。</span></li>
+    <li><b>Do not give your account password or sign-in keys to AI.</b> Before you paste a command or an error message, take a look and cover up anything like that; you can change the ID part back to “你的帳號/名字”.<span class="zh zb" lang="zh-Hant-TW"><b>帳號密碼、登入用的金鑰不給 AI。</b>貼指令或錯誤訊息之前先看一眼，有這類東西就遮掉；代號那一段可以換回「你的帳號/名字」。</span></li>
+    <li><b>Guess and fill in the record card yourself</b>: you can ask AI “what does this error mean,” but do not ask it for the score. The record card is for numbers you measured yourself.<span class="zh zb" lang="zh-Hant-TW"><b>先猜、記錄卡自己來</b>：可以問 AI「這個錯誤是什麼意思」，別叫它直接給分數——記錄卡要寫的是你自己量到的數字。</span></li>
+  </ol>
+</section>
+
+<!-- ============================== basics ============================== -->
+<section class="sec" id="basics">
+  <h2>Basics: look up a word you do not know</h2><p class="zh hzh" lang="zh-Hant-TW">基礎知識補給站：看不懂某個詞，來這裡查</p>
+  <p class="why">You do not need to read this section before doing the steps. For the interactive version, go to the <a href="concept.html">concept page</a>.</p>
+<p class="zh why" lang="zh-Hant-TW">做步驟的時候不用先讀完這一節。想看會動的版本，去<a href="concept.html">概念頁</a>。</p>
+  <h3>Notebook</h3>
+  <p>A page on the Kaggle website where you can run code directly. The code runs on Kaggle's machines; this code needs no internet and no GPU <span class="tag">Hands-on spec §〇 B</span>. A new Notebook opened from the Code tab of the competition page already has the competition data attached <span class="tag">Hands-on spec §〇 C</span>.</p>
+<p class="zh" lang="zh-Hant-TW">Kaggle 網站上可以直接跑程式的網頁。程式在 Kaggle 的機器上跑，這支程式不用開網路、不用 GPU <span class="tag">動手規格 §〇 B</span>。從比賽頁 Code 分頁開的新 Notebook，比賽資料已經自動掛好 <span class="tag">動手規格 §〇 C</span>。</p>
+  <h3>Save a version (Save Version)</h3><p class="zh hzh" lang="zh-Hant-TW">存版本（Save Version）</p>
+  <p>Version Type is Save &amp; Run All (Commit) by default, and the small text below it says Run a fresh copy of your notebook and save the output: it runs the whole notebook again and saves the output. A submission uses the <code>submission.csv</code> written by one version, so save a version first, then submit <span class="tag">Hands-on spec §〇 C</span>.</p>
+<p class="zh" lang="zh-Hant-TW">Version Type 預設是 Save &amp; Run All (Commit)，底下小字寫 Run a fresh copy of your notebook and save the output：整本重新跑一次，把輸出存下來。交件交的是某一個版本寫出的 <code>submission.csv</code>，所以要先存版本再交 <span class="tag">動手規格 §〇 C</span>。</p>
+  <h3>Submission file (submission.csv)</h3><p class="zh hzh" lang="zh-Hant-TW">答案檔（submission.csv）</p>
+  <p>The file written by the last part of the code: one row for each of the 4,277 people in test.csv. It holds our guesses, not the correct answers. The submit panel says “Your submission should be a CSV file with 4277 rows and a header.” <span class="tag">Hands-on spec §〇 A</span> <span class="tag">Hands-on spec §〇 C</span> (<a href="concept.html#s11">concept page, Section 11</a>).</p>
+<p class="zh" lang="zh-Hant-TW">程式最後一段寫出的檔：test.csv 的 4,277 人一人一列，裡面是我們猜的答案，不是正確答案。交件面板寫「Your submission should be a CSV file with 4277 rows and a header.」<span class="tag">動手規格 §〇 A</span> <span class="tag">動手規格 §〇 C</span>（<a href="concept.html#s11">概念頁第 11 節</a>）。</p>
+  <h3>Our own estimate and the public score</h3><p class="zh hzh" lang="zh-Hant-TW">自己估的分數與公開分數</p>
+  <p>Our own estimate = split train.csv into five parts, take turns holding one out as the test, and take the mean of the five rounds. The public score = worked out by Kaggle on the whole of test.csv. The two test different people, so they differ: with the default settings they are 0.8119 and 0.80126 <span class="tag">Hands-on spec §〇 B</span> <span class="tag">Hands-on spec §〇 C</span> (<a href="concept.html#s5">concept page, Section 5</a>, <a href="concept.html#s11">Section 11</a>).</p>
+<p class="zh" lang="zh-Hant-TW">自己估的分數＝把 train.csv 切五份、輪流留一份當考題，五輪的平均；公開分數＝Kaggle 用整份 test.csv 算的。兩個考的是不同的人，所以不一樣：預設設定是 0.8119 與 0.80126 <span class="tag">動手規格 §〇 B</span> <span class="tag">動手規格 §〇 C</span>（<a href="concept.html#s5">概念頁第 5 節</a>、<a href="concept.html#s11">第 11 節</a>）。</p>
+  <h3>The command line and <code>uv run</code></h3><p class="zh hzh" lang="zh-Hant-TW">命令列與 <code>uv run</code></p>
+  <p>The command line means typing commands in a terminal instead of clicking with the mouse. All the commands on this page are typed in your Week 11 <code>spaceship</code> folder, with <code>uv run</code> in front, so they use the Kaggle command line in that folder (the teacher tested version 2.2.5) <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh" lang="zh-Hant-TW">命令列是在終端機裡打字下指令，不用滑鼠點。這一頁的指令都在 W11 的 <code>spaceship</code> 資料夾裡打，前面帶 <code>uv run</code>，用的是那個資料夾裡的 Kaggle 命令列（老師實測的版本是 2.2.5）<span class="tag">動手規格 §〇 C2</span>。</p>
+  <h3><code>.ipynb</code> and <code>kernel-metadata.json</code></h3><p class="zh hzh" lang="zh-Hant-TW"><code>.ipynb</code> 與 <code>kernel-metadata.json</code></p>
+  <p>The two files that <code>kernels pull</code> downloads: <code>.ipynb</code> is the code of the Notebook, and <code>kernel-metadata.json</code> is the settings (the competition data, private, and no internet are already filled in). In the <code>.ipynb</code> there is a backslash before each quotation mark, like <code>COLUMNS = \"all15\"</code>; change only the word inside the quotation marks <span class="tag">Hands-on spec §〇 C2</span>.</p>
+<p class="zh" lang="zh-Hant-TW"><code>kernels pull</code> 抓下來的兩個檔：<code>.ipynb</code> 是 Notebook 的程式，<code>kernel-metadata.json</code> 是設定（比賽資料、不公開、不開網路都已經填好）。<code>.ipynb</code> 裡引號前面有反斜線，像 <code>COLUMNS = \"all15\"</code>，只改引號裡面的字 <span class="tag">動手規格 §〇 C2</span>。</p>
+</section>
+
+<!-- ============================== terms ============================== -->
+<section class="sec" id="terms">
+  <h2>Glossary</h2><p class="zh hzh" lang="zh-Hant-TW">名詞小抄</p>
+  <div class="tw"><table id="terms-table">
+    <tr><th>Term<span class="zh zb" lang="zh-Hant-TW">名詞</span></th><th>English<span class="zh zb" lang="zh-Hant-TW">英文</span></th><th>In one sentence<span class="zh zb" lang="zh-Hant-TW">一句話</span></th></tr>
+    <tr><td>Notebook<span class="zh zb" lang="zh-Hant-TW">筆記本</span></td><td>Notebook</td><td>A page on Kaggle where you can run code directly<span class="zh zb" lang="zh-Hant-TW">Kaggle 上可以直接跑程式的網頁</span></td></tr>
+    <tr><td>Save a version<span class="zh zb" lang="zh-Hant-TW">存版本</span></td><td>Save Version</td><td>Runs the whole notebook again and saves the output<span class="zh zb" lang="zh-Hant-TW">整本重新跑一次、把輸出存下來</span></td></tr>
+    <tr><td>Submission file<span class="zh zb" lang="zh-Hant-TW">答案檔</span></td><td>submission file</td><td><code>submission.csv</code>, one row per person in test.csv<span class="zh zb" lang="zh-Hant-TW"><code>submission.csv</code>，test.csv 一人一列</span></td></tr>
+    <tr><td>Our own estimate<span class="zh zb" lang="zh-Hant-TW">自己估的分數</span></td><td>our own estimate</td><td>The mean of the five rounds, taking turns holding one of five parts out as the test<span class="zh zb" lang="zh-Hant-TW">切五份、輪流留一份當考題的五輪平均</span></td></tr>
+    <tr><td>Public score<span class="zh zb" lang="zh-Hant-TW">公開分數</span></td><td>public score</td><td>The score Kaggle works out on the whole of test.csv<span class="zh zb" lang="zh-Hant-TW">Kaggle 用整份 test.csv 算的分數</span></td></tr>
+    <tr><td>Round<span class="zh zb" lang="zh-Hant-TW">輪</span></td><td>round</td><td>One test after splitting into five parts; five rounds in all<span class="zh zb" lang="zh-Hant-TW">切五份之後的一次考試；一共五輪</span></td></tr>
+    <tr><td>How many trees in the relay<span class="zh zb" lang="zh-Hant-TW">接力幾棵樹</span></td><td><code>TREES</code></td><td>The setting on line 3 of the code<span class="zh zb" lang="zh-Hant-TW">程式第 3 行的設定</span></td></tr>
+    <tr><td>Which columns<span class="zh zb" lang="zh-Hant-TW">用哪些欄</span></td><td><code>COLUMNS</code></td><td>The setting on line 4 of the code<span class="zh zb" lang="zh-Hant-TW">程式第 4 行的設定</span></td></tr>
+    <tr><td>Overfitting<span class="zh zb" lang="zh-Hant-TW">過度擬合</span></td><td>overfitting</td><td>Memorizing the practice questions, then doing worse on questions it has not seen<span class="zh zb" lang="zh-Hant-TW">把練習題背起來，沒看過的題反而變差</span></td></tr>
+    <tr><td>Command line, terminal<span class="zh zb" lang="zh-Hant-TW">命令列、終端機</span></td><td>command line、terminal</td><td>Where you type commands<span class="zh zb" lang="zh-Hant-TW">打字下指令的地方</span></td></tr>
+    <tr><td>Download／push back<span class="zh zb" lang="zh-Hant-TW">抓下來／推回去</span></td><td>pull／push</td><td><code>kernels pull</code> downloads the Notebook to your computer; <code>kernels push</code> sends it back to Kaggle to run<span class="zh zb" lang="zh-Hant-TW"><code>kernels pull</code> 抓 Notebook 到自己的電腦；<code>kernels push</code> 送回 Kaggle 跑</span></td></tr>
+    <tr><td>Run log<span class="zh zb" lang="zh-Hant-TW">執行紀錄</span></td><td>logs</td><td>What <code>kernels logs</code> prints; the text the code prints is in <code>data</code><span class="zh zb" lang="zh-Hant-TW"><code>kernels logs</code> 印出來的東西，程式印的字在 <code>data</code> 裡</span></td></tr>
+  </table></div>
+</section>
+
+<footer class="sec" id="refs">
+  <h2>Not verified, and sources</h2><p class="zh hzh" lang="zh-Hant-TW">沒驗的與出處</p>
+  <h3>Six things not verified</h3><p class="zh hzh" lang="zh-Hant-TW">沒驗的六件</p>
+  <ol>
+    <li>The website path: the paste step and the screen after pressing submit were not actually done (the rest was walked through). The command-line path: not tried on Windows <span class="tag">Hands-on spec §〇 D</span>.<span class="zh zb" lang="zh-Hant-TW">網頁那條路：貼上程式的那一下、按下送出之後的畫面，沒有實際做過（其餘已實走）。命令列那條路：沒在 Windows 試過 <span class="tag">動手規格 §〇 D</span>。</span></li>
+    <li>Kaggle’s help says phone verification is needed to turn on Internet or GPU in a Notebook; this code uses neither. Whether an account without phone verification can run a Notebook and submit was not tested <span class="tag">Hands-on spec §〇 C</span> <span class="tag">Hands-on spec §〇 D</span>.<span class="zh zb" lang="zh-Hant-TW">沒做手機驗證的帳號，能不能執行 Notebook、能不能交件，沒試過；官方說明寫，Notebook 要開網路或用 GPU 才需要先做手機驗證，這支程式兩樣都不用 <span class="tag">動手規格 §〇 C</span> <span class="tag">動手規格 §〇 D</span>。</span></li>
+    <li>Whether 30 to 40 people running at the same time in one class will have to wait or be limited: not tried <span class="tag">Hands-on spec §〇 D</span>.<span class="zh zb" lang="zh-Hant-TW">三四十人同一堂課同時跑，會不會排隊或被限流，沒試過 <span class="tag">動手規格 §〇 D</span>。</span></li>
+    <li>The public scores of the nine settings other than the default: not measured <span class="tag">Hands-on spec §〇 D</span>.<span class="zh zb" lang="zh-Hant-TW">預設以外的九種設定，交上去的公開分數沒有量過 <span class="tag">動手規格 §〇 D</span>。</span></li>
+    <li>Changing two settings at once: not measured <span class="tag">Hands-on spec §〇 D</span>.<span class="zh zb" lang="zh-Hant-TW">兩個設定同時改的組合沒有量過 <span class="tag">動手規格 §〇 D</span>。</span></li>
+    <li>Competition rule 8 (code that is shared must be public on Kaggle): this page puts the code directly on the course website. The safest reading of the rule is for the teacher to publish it as a public Notebook under this competition, and students press “copy and edit.” Whether to make it public is the teacher's decision and is not decided yet <span class="tag">Hands-on spec §〇 D</span>.<span class="zh zb" lang="zh-Hant-TW">比賽規則第 8 條（程式要分享須公開在 Kaggle）：這一頁把程式直接放在課程網，嚴格照字面最穩的做法是老師把它發成這場比賽底下的公開 Notebook，學生按「複製再改」。要不要公開由老師決定，還沒定 <span class="tag">動手規格 §〇 D</span>。</span></li>
+  </ol>
+  <h3>Sources</h3><p class="zh hzh" lang="zh-Hant-TW">出處</p>
+  <ul>
+    <li>The code, numbers, printed text, and commands on this page come only from §〇 of <code>動手頁規格.md</code> (v5, 2026-11-30) in the same folder. The tags “Hands-on spec §〇 A” to “§〇 D” point to that cell.<span class="zh zb" lang="zh-Hant-TW">本頁的程式、數字、輸出字樣、指令只取自同資料夾 <code>動手頁規格.md</code>（v5，2026-11-30）§〇，標籤「動手規格 §〇 A」到「§〇 D」就是那一格。</span></li>
+    <li>The original code: <code>handson_cell.py</code> in the same folder. Results of the real run: <code>runs/handson-verify.json</code> (run on a Kaggle Notebook on the evening of 2026-11-24: the mean of the five rounds for the ten settings, and the full text printed with the default settings).<span class="zh zb" lang="zh-Hant-TW">程式正本：同資料夾 <code>handson_cell.py</code>。實跑結果：<code>runs/handson-verify.json</code>（2026-11-24 晚在 Kaggle Notebook 上跑，十種設定的五輪平均與預設設定印出的全文）。</span></li>
+    <li>The purple tags “Content spec §〇 x” point to that cell of <code>內容規格.md</code>, the spec of the concept page (concept page: <a href="concept.html">concept.html</a>).<span class="zh zb" lang="zh-Hant-TW">紫色標籤「內容規格 §〇 x」是概念頁那份 <code>內容規格.md</code> 的那一格（概念頁：<a href="concept.html">concept.html</a>）。</span></li>
+  </ul>
+  <p>This page links to no outside resources and collects no data. The record card and the ID box stay on your screen only and are not saved.</p>
+<p class="zh" lang="zh-Hant-TW">這一頁沒有連任何外部資源、不收集任何資料；記錄卡和代號那一格只在你的畫面上，不會存起來。</p>
+</footer>
+</main>
+
+<script>
+"use strict";
+/* DATA-BEGIN：嚴格 JSON，check_handson.py 會逐值對 runs/handson-verify.json */
+const D = {
+ "runs": [
+  {"trees": 1, "columns": "all15", "mean": "0.7837", "seconds": 1.3},
+  {"trees": 3, "columns": "all15", "mean": "0.7896", "seconds": 0.5},
+  {"trees": 10, "columns": "all15", "mean": "0.7919", "seconds": 0.6},
+  {"trees": 30, "columns": "all15", "mean": "0.8011", "seconds": 1.2},
+  {"trees": 100, "columns": "all15", "mean": "0.8139", "seconds": 3.2},
+  {"trees": 300, "columns": "all15", "mean": "0.8119", "seconds": 7.8},
+  {"trees": 1000, "columns": "all15", "mean": "0.8003", "seconds": 23.6},
+  {"trees": 300, "columns": "raw10", "mean": "0.7921", "seconds": 7.0},
+  {"trees": 300, "columns": "plus_total", "mean": "0.7912", "seconds": 7.2},
+  {"trees": 300, "columns": "plus_cabin", "mean": "0.8095", "seconds": 7.6}],
+ "default_index": 5,
+ "wobble": "0.004",
+ "n_columns": {"raw10": 10, "plus_total": 11, "plus_cabin": 14, "all15": 15}
+};
+/* DATA-END */
+
+/* LOGIC-BEGIN：純邏輯，不碰畫面、不含要顯示的字 */
+const toUnits = s => Math.round(Number(s) * 10000);
+function compareDir(mean, base) {
+  const a = toUnits(mean), b = toUnits(base);
+  return a > b ? "up" : (a < b ? "down" : "same");
+}
+function gap3(mean, base) {
+  return (Math.round(Math.abs(toUnits(mean) - toUnits(base)) / 10) / 1000).toFixed(3);
+}
+function withinWobble(mean, base, wobble) {
+  return Math.abs(toUnits(mean) - toUnits(base)) < toUnits(wobble);
+}
+function settingLabel(r, def) {
+  return r.columns === def.columns ? "TREES = " + r.trees : "COLUMNS = \"" + r.columns + "\"";
+}
+/* 第 3 步：在 .ipynb 裡要找哪一串字、改成什麼（.ipynb 裡的引號前面有反斜線）；預設那一種不用改 → null */
+function editPair(r, def) {
+  if (r.trees === def.trees && r.columns === def.columns) return null;
+  if (r.columns === def.columns) return { kind: "trees", find: "TREES = " + def.trees, to: "TREES = " + r.trees };
+  return { kind: "columns", find: "COLUMNS = \\\"" + def.columns + "\\\"", to: "COLUMNS = \\\"" + r.columns + "\\\"" };
+}
+/* 交件指令 -m 後面那一句 */
+function submitLabel(r, def) {
+  return r.columns === def.columns ? "trees " + r.trees : "columns " + r.columns;
+}
+/* 使用者填的代號：去掉前後空白；貼整個網址也接受，只留 kaggle.com/code/ 後面兩段 */
+function normId(text) {
+  let t = String(text).trim();
+  const k = t.indexOf("kaggle.com/code/");
+  if (k >= 0) t = t.slice(k + "kaggle.com/code/".length);
+  t = t.split(/[?#\s]/)[0].replace(/^\/+|\/+$/g, "");
+  const parts = t.split("/").filter(Boolean);
+  return parts.length >= 2 ? parts[0] + "/" + parts[1] : "";
+}
+function fillTpl(tpl, id, label) {
+  return tpl.split("{id}").join(id).split("{label}").join(label);
+}
+function parseScore(text) {
+  const t = String(text).trim().replace(",", ".");
+  const m = /^(0|1)?\.(\d{1,6})$/.exec(t) || /^(0|1)$/.exec(t);
+  if (!m) return null;
+  const dec = m[2] ? m[2].length : 0;
+  const v = Math.round(Number(t.startsWith(".") ? "0" + t : t) * Math.pow(10, dec));
+  if (v > Math.pow(10, dec)) return null;
+  return { v, dec };
+}
+function scoreDiff(estText, pubText) {
+  const a = parseScore(estText), b = parseScore(pubText);
+  if (!a || !b) return null;
+  const dec = Math.max(a.dec, b.dec);
+  const d = a.v * Math.pow(10, dec - a.dec) - b.v * Math.pow(10, dec - b.dec);
+  const s = (Math.abs(d) / Math.pow(10, dec)).toFixed(dec);
+  return (d > 0 ? "+" : (d < 0 ? "-" : "")) + s;
+}
+/* LOGIC-END */
+
+/* STR-BEGIN：畫面上會顯示的字（雙語版：英文在前、中文跟在後；中文與 student-ab.html 的 S 逐字相同） */
+const S = {
+  tagTitles: {
+    "動手規格 §〇 A": "動手頁規格 §〇 A．學生貼的程式",
+    "動手規格 §〇 B": "動手頁規格 §〇 B．在 Kaggle Notebook 上實跑的結果",
+    "動手規格 §〇 C": "動手頁規格 §〇 C．Kaggle 網頁上的操作（實際點過）",
+    "動手規格 §〇 C2": "動手頁規格 §〇 C2．用命令列改設定、送到 Kaggle 上再跑一次（實際走過）",
+    "動手規格 §〇 D": "動手頁規格 §〇 D．沒驗的",
+    "內容規格 §〇 A": "概念頁的內容規格 §〇 A．比賽與資料",
+    "內容規格 §〇 B": "概念頁的內容規格 §〇 B．人寫的規則拿幾分",
+    "內容規格 §〇 D": "概念頁的內容規格 §〇 D．留考題",
+    "內容規格 §〇 E": "概念頁的內容規格 §〇 E．整理欄位",
+    "內容規格 §〇 F": "概念頁的內容規格 §〇 F．很多棵樹接力",
+    "內容規格 §〇 J": "概念頁的內容規格 §〇 J．交上 Kaggle 的分數",
+    "Hands-on spec §〇 A": "Hands-on page spec §〇 A: the code students paste",
+    "Hands-on spec §〇 B": "Hands-on page spec §〇 B: results of the real run on a Kaggle Notebook",
+    "Hands-on spec §〇 C": "Hands-on page spec §〇 C: steps on the Kaggle website (actually clicked through)",
+    "Hands-on spec §〇 C2": "Hands-on page spec §〇 C2: change a setting with the command line and run it again on Kaggle (actually walked through)",
+    "Hands-on spec §〇 D": "Hands-on page spec §〇 D: not verified",
+    "Content spec §〇 A": "Content spec of the concept page §〇 A: competition and data",
+    "Content spec §〇 B": "Content spec of the concept page §〇 B: scores of hand-written rules",
+    "Content spec §〇 D": "Content spec of the concept page §〇 D: holding out a test",
+    "Content spec §〇 E": "Content spec of the concept page §〇 E: preparing the columns",
+    "Content spec §〇 F": "Content spec of the concept page §〇 F: many trees in a relay",
+    "Content spec §〇 J": "Content spec of the concept page §〇 J: scores on Kaggle"
+  },
+  copied: "Copied. Paste it into the cell on Kaggle.／已複製。到 Kaggle 的格子裡貼上。",
+  idPh: "你的帳號/名字",
+  namePh: "名字",
+  labelPh: "你選的設定",
+  copiedCmd: "Copied. Paste it into the terminal.／已複製。貼到終端機。",
+  copiedRec: "Copied. Paste it where the teacher says.／已複製。貼到老師說的地方。",
+  copyFail: "Could not copy automatically: select the text with the mouse, then press Ctrl+C (⌘+C on a Mac).／沒辦法自動複製：請用滑鼠選取，再按 Ctrl+C（Mac 是 ⌘+C）。",
+  dirName: { up: { en: "higher", zh: "變高" }, down: { en: "lower", zh: "變低" }, same: { en: "no change", zh: "不變" } },
+  pickQ: lab => `You picked ${lab}. Will our own estimate be higher or lower than the default 0.8119?<span class="zh zb" lang="zh-Hant-TW">你選的是 ${lab}。自己估的分數，會比預設的 0.8119 高還是低？</span>`,
+  result: (lab, r, dir, gap, small, secs, tg) =>
+    `<h4>${lab}: our own estimate ${r.mean} ${tg("Hands-on spec §〇 B")}<span class="zh zb" lang="zh-Hant-TW">${lab}：自己估的分數 ${r.mean} ${tg("動手規格 §〇 B")}</span></h4>` +
+    `<p>The default is 0.8119. ` +
+    (dir === "same" ? `This is the default, the same as in Section 3. ` : `It is ${dir === "up" ? "higher" : "lower"}, by about ${gap}. `) +
+    (small ? `This gap is smaller than the wobble from changing the split (about 0.004), so this score alone cannot tell which one is better ${tg("Content spec §〇 D")}. ` : ``) +
+    `That run took about ${secs} seconds.</p>` +
+    `<p class="zh" lang="zh-Hant-TW">預設是 0.8119。` +
+    (dir === "same" ? `這就是預設，跟第 3 節一樣。` : `${dir === "up" ? "變高" : "變低"}了，差約 ${gap}。`) +
+    (small ? `這個差距比換切法造成的晃動（0.004 左右）還小，只憑這個分數分不出誰比較好 ${tg("內容規格 §〇 D")}。` : ``) +
+    `那一次大約跑 ${secs} 秒。</p>`,
+  verdict: (guess, ok) => `<p>Your guess: “${guess.en}”. ${ok ? "You got it right." : "Not this time. Compare with the numbers above."}</p>` +
+    `<p class="zh" lang="zh-Hant-TW">你猜「${guess.zh}」：${ok ? "猜對了。" : "沒猜中，再對照上面的數字。"}</p>`,
+  editNone: `<p>First pick a setting above.</p><p class="zh" lang="zh-Hant-TW">先在上面選一個設定。</p>`,
+  editDefault: `<p>You picked the default (<code>TREES = 300</code>, <code>COLUMNS = "all15"</code>), so this step needs no change. To see how the score changes, pick another setting above.</p>` +
+    `<p class="zh" lang="zh-Hant-TW">你選的是預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>），這一步不用改。想看分數怎麼變，在上面換一個設定。</p>`,
+  editTrees: (find, to) => `<p>Find <code class="find">${find}</code> (it appears only once in the whole file) and change it to <code class="to">${to}</code>.</p>` +
+    `<p class="zh" lang="zh-Hant-TW">找到 <code class="find">${find}</code>（整個檔只出現一次），改成 <code class="to">${to}</code>。</p>`,
+  editCols: (find, to) => `<p>Find <code class="find">${find}</code> and change it to <code class="to">${to}</code>. In this file there is a backslash <code>\\</code> before each quotation mark; change only the word inside the quotation marks.</p>` +
+    `<p class="zh" lang="zh-Hant-TW">找到 <code class="find">${find}</code>，改成 <code class="to">${to}</code>。這個檔裡引號前面有反斜線 <code>\\</code>，只改引號裡面的字。</p>`,
+  logNone: `<p>First pick a setting above; this box will tell you which two numbers to check in <code>data</code>.</p><p class="zh" lang="zh-Hant-TW">先在上面選一個設定，這裡會告訴你 <code>data</code> 裡要對哪兩個數字。</p>`,
+  logExpect: (r, ncol, isTrees, tg) => `<p>Check two numbers in <code>data</code>: ${isTrees ? `“接力 ${r.trees} 棵” (trees: ${r.trees})` : `“用了 ${ncol} 欄” (columns used: ${ncol})`}, and “五輪平均…${r.mean}” (mean of the five rounds) ${tg("Hands-on spec §〇 B")}. When the teacher changed 300 to 100, <code>data</code> showed “接力 100 棵” and “五輪平均…0.8139” ${tg("Hands-on spec §〇 C2")}.</p>` +
+    `<p class="zh" lang="zh-Hant-TW">對一下 <code>data</code> 裡的兩個數字：${isTrees ? `「接力 ${r.trees} 棵」` : `「用了 ${ncol} 欄」`}，與「五輪平均…${r.mean}」${tg("動手規格 §〇 B")}。老師實測把 300 改成 100，<code>data</code> 裡就是「接力 100 棵」與「五輪平均…0.8139」${tg("動手規格 §〇 C2")}。</p>`,
+  recEmpty: "—",
+  recNeed: `When both scores are filled in, the difference shows here.<span class="zh zb" lang="zh-Hant-TW">兩格分數都填了，這裡就會算出差多少。</span>`,
+  recBad: `Write a score as a number like 0.8119 (between 0 and 1).<span class="zh zb" lang="zh-Hant-TW">分數要寫成像 0.8119 這樣的數字（0 到 1 之間）。</span>`,
+  recOk: `Positive = our own estimate is higher; negative = the public score is higher.<span class="zh zb" lang="zh-Hant-TW">正的＝自己估的比較高；負的＝公開分數比較高。</span>`,
+  recTitle: "W13 hands-on record card／W13 動手記錄卡",
+  recWhat: "What I changed／我改了什麼",
+  recEst: "Our own estimate／自己估的分數",
+  recPub: "Public score／公開分數",
+  recDiff: "Our own estimate minus the public score／自己估的減公開分數",
+  recNote: "Can we trust our own estimate?／自己估的分數靠得住嗎",
+  recBlank: "(empty)／（沒填）",
+  picked: "Picked. Press “Reveal” to see the answer.／選好了，按「揭曉」看答案。",
+  noPick: "You can see the answer without picking.／沒選也可以看答案。",
+  right: "This option is right.／這個選項對。",
+  wrong: "Compare with the explanation below.／再對照下面的解釋。",
+  progress: (n, all) => `Done ${n}/${all}／完成 ${n}／${all}`
+};
+/* STR-END */
+
+/* 畫面 */
+const $ = q => document.querySelector(q);
+const $$ = q => Array.from(document.querySelectorAll(q));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+const tg = cell => `<span class="tag${cell.indexOf("§〇") > 0 && !/^動手|^Hands/.test(cell) ? " cs" : ""}" title="${esc(S.tagTitles[cell] || cell)}">${esc(cell)}</span>`;
+function titleTags() { $$(".tag").forEach(t => { if (!t.title) t.title = S.tagTitles[t.textContent.trim()] || t.textContent.trim(); }); }
+
+$("#themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+});
+
+/* 複製 */
+function copyText(text, msgEl, okMsg) {
+  const done = ok => { msgEl.textContent = ok ? okMsg : S.copyFail; };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    done(ok);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => done(true), fallback);
+  } else {
+    fallback();
+  }
+}
+$("#copyCode").addEventListener("click", () => copyText($("#codeBox").textContent, $("#copyCodeMsg"), S.copied));
+$$(".btn.cpy").forEach(b => b.addEventListener("click", () => {
+  copyText(document.getElementById(b.getAttribute("data-for")).textContent, b.parentElement.querySelector(".msg"), S.copiedCmd);
+}));
+
+/* 先猜再揭曉（第 4 節：點選項就揭曉） */
+$$(".guess").forEach(g => {
+  if (g.id === "pickGuess") return;
+  const opts = Array.from(g.querySelectorAll(".opt"));
+  opts.forEach(b => b.addEventListener("click", () => {
+    opts.forEach(x => {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      x.classList.toggle("right", x.hasAttribute("data-ok"));
+      x.classList.toggle("wrong", x === b && !x.hasAttribute("data-ok"));
+    });
+    g.querySelector(".ans").hidden = false;
+  }));
+});
+
+/* 第 5 節：選設定、代號、六步的指令 */
+const DEF = D.runs[D.default_index];
+let cur = -1;
+function renderSteps() {
+  const id = normId($("#nbId").value);
+  const shownId = id || S.idPh;
+  const name = id ? id.split("/")[1] : S.namePh;
+  const r = cur >= 0 ? D.runs[cur] : null;
+  const label = r ? submitLabel(r, DEF) : S.labelPh;
+  $$("[data-tpl]").forEach(el => { el.textContent = fillTpl(el.getAttribute("data-tpl"), shownId, label); });
+  $$("code.ipynb").forEach(el => { el.textContent = "w13/" + name + ".ipynb"; });
+  if (!r) {
+    $("#editHow").innerHTML = S.editNone;
+    $("#logExpect").innerHTML = S.logNone;
+    return;
+  }
+  const e = editPair(r, DEF);
+  $("#editHow").innerHTML = !e ? S.editDefault : (e.kind === "trees" ? S.editTrees(esc(e.find), esc(e.to)) : S.editCols(esc(e.find), esc(e.to)));
+  $("#logExpect").innerHTML = S.logExpect(r, D.n_columns[r.columns], r.columns === DEF.columns, tg);
+}
+function resetPick() {
+  $$("#pickOpts .opt").forEach(x => { x.setAttribute("aria-pressed", "false"); x.classList.remove("right", "wrong"); });
+  $("#pickRes").hidden = true;
+  $("#pickOut").innerHTML = "";
+}
+$$(".btn.set").forEach(b => b.addEventListener("click", () => {
+  cur = Number(b.getAttribute("data-i"));
+  $$(".btn.set").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  const r = D.runs[cur];
+  $("#pickQ").innerHTML = S.pickQ(esc(settingLabel(r, DEF)));
+  $("#pickGuess").classList.remove("hidden");
+  resetPick();
+  renderSteps();
+  if (!$("#recWhat").value.trim() || $("#recWhat").dataset.auto === "1") {
+    $("#recWhat").value = settingLabel(r, DEF);
+    $("#recWhat").dataset.auto = "1";
+  }
+}));
+$$("#pickOpts .opt").forEach(b => b.addEventListener("click", () => {
+  if (cur < 0) return;
+  const r = D.runs[cur];
+  const dir = compareDir(r.mean, DEF.mean);
+  const g = b.getAttribute("data-dir");
+  $$("#pickOpts .opt").forEach(x => {
+    x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    x.classList.toggle("right", x.getAttribute("data-dir") === dir);
+    x.classList.toggle("wrong", x === b && g !== dir);
+  });
+  const small = dir !== "same" && withinWobble(r.mean, DEF.mean, D.wobble);
+  $("#pickOut").innerHTML = S.result(esc(settingLabel(r, DEF)), r, dir, gap3(r.mean, DEF.mean), small, Math.round(r.seconds), tg) + S.verdict(S.dirName[g], g === dir);
+  $("#pickRes").hidden = false;
+}));
+$("#nbId").addEventListener("input", renderSteps);
+renderSteps();
+
+/* 第 6 節：記錄卡（不存、不送出） */
+function updateRec() {
+  const e = $("#recEst").value, p = $("#recPub").value;
+  if (!e.trim() || !p.trim()) { $("#recDiff").textContent = S.recEmpty; $("#recHint").innerHTML = S.recNeed; return; }
+  const d = scoreDiff(e, p);
+  if (d === null) { $("#recDiff").textContent = S.recEmpty; $("#recHint").innerHTML = S.recBad; return; }
+  $("#recDiff").textContent = d;
+  $("#recHint").innerHTML = S.recOk;
+}
+["#recEst", "#recPub"].forEach(id => $(id).addEventListener("input", updateRec));
+$("#recWhat").addEventListener("input", () => { $("#recWhat").dataset.auto = "0"; });
+$("#copyRec").addEventListener("click", () => {
+  const v = id => $(id).value.trim() || S.recBlank;
+  const text = [S.recTitle,
+    S.recWhat + "：" + v("#recWhat"),
+    S.recEst + "：" + v("#recEst"),
+    S.recPub + "：" + v("#recPub"),
+    S.recDiff + "：" + $("#recDiff").textContent,
+    S.recNote + "：" + v("#recNote")].join("\n");
+  copyText(text, $("#copyRecMsg"), S.copiedRec);
+});
+updateRec();
+
+/* 進度條：勾選只留在畫面上，不存、不上傳 */
+const ckBoxes = $$("input[data-ck]");
+function paintProgress() {
+  let n = 0;
+  ckBoxes.forEach(b => { b.parentNode.classList.toggle("done", b.checked); if (b.checked) n++; });
+  $("#plbl").textContent = S.progress(n, ckBoxes.length);
+  $("#pbar").style.width = (ckBoxes.length ? 100 * n / ckBoxes.length : 0) + "%";
+}
+ckBoxes.forEach(b => b.addEventListener("change", paintProgress));
+$("#preset").addEventListener("click", () => { ckBoxes.forEach(b => { b.checked = false; }); paintProgress(); });
+paintProgress();
+
+/* 卡關總表搜尋（分組標題列跟著顯示） */
+$("#q").addEventListener("input", () => {
+  const v = $("#q").value.trim().toLowerCase();
+  const rows = $$("#faq-table tr").slice(1);
+  let shown = 0;
+  rows.forEach(r => {
+    const head = r.cells.length === 1;
+    const txt = r.textContent.toLowerCase();
+    const hit = !v || head || txt.indexOf(v) >= 0 || v.split(/\s+/).filter(w => w.length > 1).some(w => txt.indexOf(w) >= 0);
+    r.style.display = hit ? "" : "none";
+    if (hit && !head) shown++;
+  });
+  $("#nomatch").style.display = (v && !shown) ? "block" : "none";
+});
+
+/* 第 8 節：三題 */
+$$(".qq").forEach(div => {
+  const opts = Array.from(div.querySelectorAll(".opt"));
+  let pk = null;
+  opts.forEach(b => b.addEventListener("click", () => {
+    pk = b;
+    opts.forEach(x => { x.setAttribute("aria-pressed", x === b ? "true" : "false"); x.classList.remove("right", "wrong"); });
+    div.querySelector(".ans").hidden = true;
+    div.querySelector(".yours").textContent = S.picked;
+  }));
+  div.querySelector(".rv").addEventListener("click", () => {
+    opts.forEach(x => {
+      x.classList.toggle("right", x.hasAttribute("data-ok"));
+      x.classList.toggle("wrong", x === pk && !x.hasAttribute("data-ok"));
+    });
+    div.querySelector(".yours").textContent = !pk ? S.noPick : (pk.hasAttribute("data-ok") ? S.right : S.wrong);
+    div.querySelector(".ans").hidden = false;
+  });
+});
+titleTags();
+</script>
+</body>
+</html>
