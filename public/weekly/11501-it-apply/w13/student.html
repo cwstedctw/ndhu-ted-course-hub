@@ -161,7 +161,7 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
 <div class="progress" aria-label="進度"><div class="in">
   <span class="lbl" id="plbl">完成 0／0</span>
   <span class="bar" aria-hidden="true"><i id="pbar"></i></span>
-  <span class="toc"><a href="#how">怎麼讀</a><a href="#s0">0 準備</a><a href="#demo">示範</a><a href="#p1">1 裝工具</a><a href="#p2">2 文獻</a><a href="#p3">3 資料</a><a href="#p4">4 寫＋抓錯</a><a href="#wrap">交件</a><a href="#faq">卡住了</a><a href="#basics">基礎</a><a href="#terms">名詞</a></span>
+  <span class="toc"><a href="#how">怎麼讀</a><a href="#s0">0 準備</a><a href="#demo">示範</a><a href="#p1">1 裝工具</a><a href="#p2">2 文獻</a><a href="#p3">3 資料</a><a href="#p4">4 寫＋抓錯</a><a href="#wrap">收尾</a><a href="#faq">卡住了</a><a href="#basics">基礎</a><a href="#terms">名詞</a></span>
   <button type="button" class="btn" id="preset">清除勾選</button>
 </div></div>
 
@@ -170,6 +170,7 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
 <section class="sec" id="how">
   <h2>怎麼讀這一頁：今天在做什麼</h2>
   <p>你會拿到一個「<b>預設資料夾</b>」（資料夾名叫 <code>w13-paper-kit</code>）：寫論文要用的工具都放在裡面，打開以後請 AI 照說明把缺的工具裝好，就能從一篇空白的論文開始做。</p>
+  <p class="note"><b>今天不收作業、不計分。</b>點名用老師投影的 QR code，開場時用手機掃。今天的目標是照這一頁、靠 AI agent 的幫忙把每一步做完；做不完的，課後自己接著做。</p>
   <p>今天會碰到兩個不一樣的東西，先分清楚：<b>示範論文</b>是老師寫好的一整篇（大學生的睡眠時間與考試成績，接上週，r = 0.74），給你看完整的樣子、每一節不會寫時拿來對照；<b>現成題目</b>是你從空白論文開始時選的題目，預設是「每天滑手機的時間與睡眠時數」（老師用同一個種子 20261130 做出來 r = -0.16）。你也可以自己訂題目。</p>
   <p>AI 自己不會查資料庫、不會算統計、不會畫圖。它能做的是<b>叫工具去做</b>：在終端機打一行指令（這叫命令列，CLI），或直接呼叫登記在它身上的工具（這叫 MCP）。今天每一步，你都要說得出「這是哪個工具做的」。</p>
 
@@ -213,7 +214,7 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
     </ol>
   </div>
 
-  <h3>兩條路線，最後都交 PDF（先選一條）</h3>
+  <h3>兩條路線，最後都做出 PDF（先選一條）</h3>
   <div class="routes">
     <div class="a"><h4>路線 A：自己筆電有 AI agent</h4><p>Codex、Claude、Antigravity 其中一個，能在資料夾裡改檔、跑指令。</p><p>agent 幫你裝工具、跑工具；這台沒有 LaTeX 也沒關係，最後上傳 Overleaf 編。</p></div>
     <div class="b"><h4>路線 B：教室電腦（不能裝東西）</h4><p>用 Overleaf＋兩個網頁小工具（<a href="paper-tool.html">搜文獻</a>、<a href="data-tool.html">練習資料</a>）＋聊天 AI。</p><p>網頁小工具代替命令列的工具；聊天 AI 寫文字，你貼回 Overleaf、自己按 Recompile。</p></div>
@@ -231,7 +232,7 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
       <p class="see"><b class="lab see-l">應該看到</b>一個 <code>w13-paper-kit</code> 資料夾，裡面有 <code>README.md</code>、<code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>GEMINI.md</code>、<code>SETUP.md</code>、<code>WORKFLOW.md</code>、<code>給AI的話.txt</code>、<code>build.py</code>、<code>source</code>、<code>tools</code>、<code>練習</code>。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>用你的 agent 打開<b>這個資料夾</b>（不是它的上一層）。<span class="dur">課堂排 1 分</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>Codex、Claude Code：在這個資料夾開終端機再啟動（Windows：在資料夾裡的空白處按右鍵，選「在終端機中開啟」；Mac：開「終端機」，打 <code>cd</code> 和一個空格，把資料夾拖進視窗，按 Enter），再打 <code>codex</code> 或 <code>claude</code>；Antigravity：「開啟資料夾」選它。今天要貼的話全部在 <code>給AI的話.txt</code>，也都在這一頁。</p>
-      <p class="small">任何 agent 都可以：Codex、Claude、Antigravity、Gemini 打開這個資料夾，都會讀到同一份規則（<code>AGENTS.md</code>；<code>CLAUDE.md</code>、<code>GEMINI.md</code> 只是叫它去讀 <code>AGENTS.md</code>）。<code>SETUP.md</code> 是給 AI 的安裝說明，<code>WORKFLOW.md</code> 是從裝工具到交 PDF 的逐步流程，<code>README.md</code> 是給你看的說明。</p>
+      <p class="small">任何 agent 都可以：Codex、Claude、Antigravity、Gemini 打開這個資料夾，都會讀到同一份規則（<code>AGENTS.md</code>；<code>CLAUDE.md</code>、<code>GEMINI.md</code> 只是叫它去讀 <code>AGENTS.md</code>）。<code>SETUP.md</code> 是給 AI 的安裝說明，<code>WORKFLOW.md</code> 是從裝工具到做出 PDF 的逐步流程，<code>README.md</code> 是給你看的說明。</p>
       <p class="see"><b class="lab see-l">應該看到</b>agent 的畫面上寫著目前的資料夾是 <code>w13-paper-kit</code>。下一步在第 1 部分。</p></li>
   </ol>
   <h3>路線 B（教室電腦）</h3>
@@ -529,23 +530,24 @@ CHECK OK refs=3 ok=3</pre></div>
       <div class="note"><b>抓錯三問</b>：①這個數字是代號嗎？代號對得到 <code>numbers.tex</code> 嗎？②這篇文獻在 <code>refs.bib</code> 嗎？它說的事，摘要裡真的有寫嗎？③有沒有「證明」「導致」「會提升」這種因果的字？有沒有把練習資料講成真的調查？</div>
       <p class="see"><b class="lab see-l">應該看到</b>至少找到一個要改的地方（很多人會在摘要找到，因為摘要最常被忘記改）。</p></li>
   </ol>
-  <div class="late"><b>來不及的時候</b>：結果那一節（A6 或路線 B 的「結果」）一定做；前言、討論（A7、A8）做不完留到課後（算不算分老師定）。練習 2 至少找到三個錯。</div>
+  <div class="late"><b>來不及的時候</b>：結果那一節（A6 或路線 B 的「結果」）一定做；前言、討論（A7、A8）做不完留到課後自己接著做。練習 2 至少找到三個錯。</div>
   <label class="check"><input type="checkbox" data-ck="p4"><span>結果那一節改過、我讀過每一句；練習 2 的五個錯找到至少三個，也說得出哪一個會被擋下、哪一個只會被提醒、哪三個要靠人讀。</span></label>
 </section>
 
-<div class="part" id="partw"><b>收尾　17:55–18:00（5 分）</b><span>交 PDF＋一句話「AI 哪裡錯了」</span></div>
+<div class="part" id="partw"><b>收尾　17:55–18:00（5 分）</b><span>最後編一次，PDF 自己留著</span></div>
 
 <section class="sec" id="wrap">
-  <h2>交件</h2>
+  <h2>收尾</h2>
+  <p class="why">今天不收作業、不計分。PDF 是你自己的，留著；沒掃到點名 QR 的，現在補掃。</p>
   <ol class="steps">
-    <li><p class="do"><b class="lab do-l">做什麼</b>最後編一次，確認三件事，再拿到 PDF。<span class="dur">課堂排 2 分</span></p>
+    <li><p class="do"><b class="lab do-l">做什麼</b>最後編一次，三件事自己看一遍，PDF 自己留著。<span class="dur">課堂排 2 分</span></p>
       <p class="see"><b class="lab see-l">應該看到</b>①最上面的練習資料聲明框還在（印著你的種子）②沒有 <code>??</code>、<code>[?]</code> ③作者欄改成你的稱呼（可用化名；路線 A 請 AI 改 <code>main.tex</code> 的 <code>\author{}</code> 那一行，路線 B 在 Overleaf 自己改那一行）、AI 使用聲明改成你真的做過的事。Overleaf 下載 PDF：PDF 預覽旁的下載鈕（位置以現場畫面為準）。</p></li>
-    <li><p class="do"><b class="lab do-l">做什麼</b>交到 e學苑 本週的作業。<span class="dur">課堂排 3 分</span></p>
-      <p class="type"><b class="lab type-l">說什麼按什麼</b>上傳 PDF；在「線上文字」寫一句話：<b>AI 在你的論文裡哪裡錯了、你怎麼發現的</b>（找不到，就寫練習 1 或練習 2 你抓到的那一個）。</p>
-      <p class="see"><b class="lab see-l">應該看到</b>作業頁顯示已繳交。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>回答自己一題：<b>AI 在你的論文裡哪裡錯了、你怎麼發現的？</b><span class="dur">課堂排 3 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>自己在心裡回答一次，或跟旁邊同學講，不用交。找不到，就講練習 1 或練習 2 你抓到的那一個。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>你說得出一個具體的錯（哪一句、錯在哪），和你是怎麼發現的（看了哪個檔、哪一行、哪篇摘要）。</p></li>
   </ol>
-  <div class="late"><b>來不及的時候</b>：交到哪就交到哪，至少交示範 PDF（第 1 部分編出來的那份）＋一句話。</div>
-  <label class="check"><input type="checkbox" data-ck="wrap"><span>PDF 和一句話都交了。</span></label>
+  <div class="late"><b>來不及的時候</b>：做到哪就到哪，課後照這一頁接著做。預設資料夾和 Overleaf 專案都留著，下次打開接著貼下一段給 AI 的話。</div>
+  <label class="check"><input type="checkbox" data-ck="wrap"><span>最後一版 PDF 我自己存好了，也說得出 AI 在哪裡錯了一次。</span></label>
 </section>
 
 <section class="sec" id="faq">

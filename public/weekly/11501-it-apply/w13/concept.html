@@ -345,7 +345,7 @@ var STEPS = [
   ["做練習資料", "source/make_data.py", "命令列 <code>uv run source/make_data.py --seed …</code>；MCP 工具 <code>make_data</code>", "<code>source/data/practice_data.csv</code>（照 <code>topic.json</code> 的設定抽出來，不是真的調查）", "做好了：source/data/practice_data.csv（40 筆，種子 20261130）。這是練習資料，不是真的調查。"],
   ["編 PDF", "build.py：analyze.py 算數字 → gnuplot 畫圖 → xelatex＋bibtex 排版", "命令列 <code>uv run build.py</code>；MCP 工具 <code>build_paper</code>", "<code>output/numbers.tex</code>、<code>table1.tex</code>、<code>fig1.png</code>、<code>main.pdf</code>（沒有 xelatex 就沒有）、<code>overleaf.zip</code>", "BUILD OK pdf=output/main.pdf pages=2 cites=0 refs=3 hand_numbers=0 overleaf=output/overleaf.zip\n（cites=0：還沒有在正文引用，所以還沒有參考文獻一節）"],
   ["寫文字", "沒有工具：AI 自己寫字", "你貼「給 AI 的話」，它改 <code>main.tex</code> 的一節，再跑一次 build", "<code>source/main.tex</code> 的那一節", "build 只會擋下編出來的引用代號（BUILD FAILED）、提醒手打的數字（hand_numbers 不是 0）；其他要你讀"],
-  ["你核對", "沒有工具：你自己讀", "抓錯三問：數字是代號嗎？文獻在 refs.bib、摘要真的有寫嗎？有因果的字、說成真的調查嗎？", "改過的 <code>main.tex</code>，和你交件時的一句話「AI 哪裡錯了」", "（沒有最後一行：這一步靠你）"]
+  ["你核對", "沒有工具：你自己讀", "抓錯三問：數字是代號嗎？文獻在 refs.bib、摘要真的有寫嗎？有因果的字、說成真的調查嗎？", "改過的 <code>main.tex</code>，和你說得出的一句「AI 哪裡錯了」", "（沒有最後一行：這一步靠你）"]
 ];
 var p7 = $("pipe7"), cur = 0;
 STEPS.forEach(function(st, i){
