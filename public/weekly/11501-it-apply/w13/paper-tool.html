@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 搜文獻小工具｜搜尋、查 DOI、做 refs.bib</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5E7676;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#D9A441; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --dark:#062524; --red:#B4553F; --red-tint:#F7E4DE;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+    --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --dark:#041716; --red:#E58B74; --red-tint:#3A2019; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+  --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --dark:#041716; --red:#E58B74; --red-tint:#3A2019; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+header{background:var(--dark);color:#E6F2F2;padding:22px 0 16px}
+header .in,main{max-width:960px;margin:0 auto;padding:0 16px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.16em;color:var(--gold)}
+h1{font-size:clamp(24px,4.6vw,36px);margin:4px 0 8px;line-height:1.3}
+header p{margin:4px 0;color:#BFD6D5}
+header code{background:rgba(255,255,255,.12);color:#E6F2F2}
+h2{font-size:21px;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px;line-height:1.45}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.warn{padding:10px 14px;border-left:4px solid var(--red);background:var(--red-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.note{padding:10px 14px;border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:0 10px 10px 0;margin:10px 0}
+label{display:flex;flex-direction:column;font-size:14px;font-weight:700;color:var(--ink-soft);min-width:0}
+input,select{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0;width:100%}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:8px 16px;font-weight:800}
+button.sub{background:var(--surface-2);color:var(--ink);border-color:var(--line);font-weight:700}
+button:disabled{opacity:.55;cursor:progress}
+:root[data-theme="dark"] button:not(.sub){color:#062524}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button:not(.sub){color:#062524}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+pre{margin:6px 0;white-space:pre-wrap;word-break:break-all;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13.5px/1.6 var(--mono);max-height:420px;overflow:auto}
+code{font-family:var(--mono);background:var(--surface-2);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+a{color:var(--teal)}
+.status{min-height:1.75em;font-weight:700;color:var(--ink-soft)}
+.status.busy::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;border:3px solid var(--teal);border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.status.busy::before{animation:none}}
+.status.err{color:var(--red)}
+.status.ok{color:var(--teal)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.meta{font-size:14.5px;color:var(--ink-soft);margin:2px 0}
+.meta b{color:var(--ink)}
+.small{font-size:14px;color:var(--mist)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pair > div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface-2);min-width:0}
+.pair h4{margin:0 0 4px;font-size:14px;color:var(--gold-deep)}
+.pair dl{margin:0;font-size:14.5px}
+.pair dt{font-weight:800;color:var(--ink-soft);font-size:13px;margin-top:4px}
+.pair dd{margin:0}
+.verdict{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--red-tint);border-left:4px solid var(--red);font-weight:700}
+.verdict.mid{background:var(--gold-tint);border-left-color:var(--gold)}
+.verdict.good{background:var(--teal-tint);border-left-color:var(--teal)}
+ol.practice{list-style:none;margin:0;padding:0}
+.count{font-weight:800}
+footer{max-width:960px;margin:0 auto;padding:10px 16px 40px;font-size:13.5px;color:var(--mist)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:560px){.pair{grid-template-columns:1fr}section{padding:14px 14px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="kicker">資訊科技與應用　W13　路線 B 用的小工具</div>
+  <h1>搜文獻小工具：搜尋、查 DOI、做 refs.bib</h1>
+  <p>這一頁幫你找文獻、確認一篇文獻是不是真的、把選好的文獻變成 Overleaf 要的 <code>refs.bib</code>。資料來自 Crossref（公開的學術書目資料庫）。</p>
+  <p>只有你按下按鈕時，這一頁才會連到 <code>api.crossref.org</code> 與 <code>doi.org</code> 查資料；不會送出你的姓名、信箱或任何個人資料。跟預設資料夾的 <code>tools/papers.py</code> 用同一套規則。</p>
+</div></header>
+<main>
+
+<section id="search-sec" aria-labelledby="h-search">
+  <h2 id="h-search">1　搜尋：用英文關鍵字找候選</h2>
+  <form id="search-form" class="row" novalidate>
+    <label style="flex:1 1 280px">英文關鍵字（例如 sleep academic performance college students）
+      <input id="q" type="search" autocomplete="off" spellcheck="false" value="sleep academic performance college students">
+    </label>
+    <label style="flex:0 1 110px">幾筆
+      <select id="rows"><option value="5" selected>5 筆</option><option value="10">10 筆</option></select>
+    </label>
+    <label style="flex:0 1 170px">排序
+      <select id="sort"><option value="relevance" selected>最相關</option><option value="cited">被引用次數多</option></select>
+    </label>
+    <button type="submit" id="search-btn">搜尋</button>
+  </form>
+  <div class="warn">這些是候選，不代表相關。被引用 0 次、沒聽過的期刊要小心。加進清單之前，先點 DOI 打開那一篇，讀摘要。</div>
+  <p class="small">「被引用次數多」＝先向 Crossref 要最相關的 20 筆，再照被引用次數由多到少排（一樣多的照原本相關度），列出前 5 或 10 筆。這樣也會混進離題的，排完還是要自己看題目。</p>
+  <p id="search-status" class="status" role="status" aria-live="polite"></p>
+  <div id="search-out"></div>
+</section>
+
+<section id="doi-sec" aria-labelledby="h-doi">
+  <h2 id="h-doi">2　查一個 DOI：這篇文獻真的存在嗎？</h2>
+  <p>DOI（數位物件識別碼）是一篇文獻的身分證號碼。可以貼整條網址（<code>https://doi.org/10.…</code>），前後有空白也沒關係。</p>
+  <form id="doi-form" class="row" novalidate>
+    <label style="flex:1 1 320px">DOI
+      <input id="doi" autocomplete="off" spellcheck="false" placeholder="10.1038/s41539-019-0055-z">
+    </label>
+    <button type="submit" id="doi-btn">查這個 DOI</button>
+  </form>
+  <p id="doi-status" class="status" role="status" aria-live="polite"></p>
+  <div id="doi-out"></div>
+
+  <h3 style="margin-top:18px">練習 1：AI 給的五篇，一篇一篇查</h3>
+  <p class="small">清單是 <code>練習/AI給的文獻清單.txt</code>。左邊是清單寫的，右邊是查到的。題目、第一作者、年份三樣，自己比一比。</p>
+  <ol class="practice" id="practice"></ol>
+</section>
+
+<section id="list-sec" aria-labelledby="h-list">
+  <h2 id="h-list">3　我的文獻清單 → refs.bib</h2>
+  <p>目前 <span class="count" id="list-count">0</span> 篇。代號＝第一作者的姓（小寫）＋年份，同一個代號第二篇起加 b、c。論文裡用 <code>\cite{代號}</code> 引用。</p>
+  <div class="note">書目是 Crossref 給的，可能缺卷期或頁數，自己對一次原文頁。</div>
+  <div class="row">
+    <button type="button" class="sub" id="copy-bib">整份複製</button>
+    <button type="button" class="sub" id="dl-bib">下載 refs.bib</button>
+    <span id="list-status" class="status" role="status" aria-live="polite"></span>
+  </div>
+  <div id="list-out"></div>
+  <p class="small">放進 Overleaf：打開專案的 <code>refs.bib</code>，把內容換成這一份（或下載後上傳、覆蓋同名檔），再 Recompile。清單存在這台電腦的瀏覽器裡；換電腦、清除瀏覽資料就不見，記得下載。</p>
+  <pre id="bib-all" aria-label="refs.bib 全文"></pre>
+</section>
+
+<section aria-labelledby="h-help">
+  <h2 id="h-help">連不上的時候</h2>
+  <p>全班同時按，Crossref 會說「太多人在查」（被限流）。這一頁一次只送一個查詢、被限流會自己等幾秒再試，畫面會寫「排隊中」「再等幾秒」。試完還是不行，搜尋會改列離線候選（預設資料夾附的、2026-11-30 從 Crossref 抓回來的一小批），畫面會明講。</p>
+  <p>被限流、連不上，都不代表文獻是編的。出現「連不上」「被限流」「太久沒回應」：等半分鐘再按一次。還是不行，就手動查：打開 <a href="https://doi.org/" target="_blank" rel="noopener">https://doi.org/</a>，把 DOI 貼進去，看會跳到哪一篇，對題目、第一作者、年份。學校網路連不上的話，可以改用手機熱點。</p>
+</section>
+</main>
+<footer>國立東華大學　資訊科技與應用（115-1）W13。這一頁不接 AI、不收集任何資料；只有按按鈕時向 Crossref 與 doi.org 查書目。</footer>
+
+<script type="application/json" id="offline-pack">
+<!--OFFLINE_PACK_START-->{"說明":"預設資料夾附的離線候選：連不上 Crossref 或被限流時，tools/papers.py 的 search、show、add 改用這裡。每一篇都是 2026-11-30 用 tools/papers.py 同一個 User-Agent 從 api.crossref.org 查回來的原始紀錄（只留書目欄位）。摘要只留開放授權（Creative Commons）的那幾篇，並在 license、license_name 註明；其他篇不附摘要（出版社保留權利），請打開 DOI 讀。license＝Crossref 的授權網址（沒有就空字串）。 not_found 是練習 1 兩個假 DOI 在 2026-11-30 查過、Crossref 與 doi.org 都沒有的紀錄。","fetched":"2026-11-30","source":"https://api.crossref.org/works/\u003cDOI>（摘要後備：Europe PMC REST search）","topics":[{"name":"大學生的睡眠與學業成績（示範論文那四篇＋其他）","query":"sleep duration academic performance college students","dois":["10.1038/s41539-019-0055-z","10.1073/pnas.2209123120","10.2147/nss.s62907","10.1016/j.smrv.2005.11.001","10.1080/07448481.2010.483708","10.1007/s11325-009-0282-2","10.1016/j.sleepx.2019.100005"]},{"name":"大學生滑手機與睡眠（從空的示範用的題目）","query":"smartphone use sleep duration college students","dois":["10.2196/77796","10.4103/shb.shb_44_18","10.3389/fpubh.2026.1894257","10.1038/s41598-026-42454-7","10.1080/15402002.2025.2544969","10.26689/ijgpn.v3ispecial.13938"]},{"name":"大學生使用社群媒體與焦慮","query":"social media use anxiety university students","dois":["10.3389/fcomm.2022.900257","10.1177/00332941231190326","10.1097/md.0000000000050740","10.1016/j.addbeh.2025.108515","10.3390/healthcare14203537","10.3389/fpsyg.2026.1995747"]},{"name":"大學生的運動量與憂鬱症狀","query":"physical activity depressive symptoms college students","dois":["10.1123/jpah.5.4.516","10.3389/fpsyg.2026.1704433","10.3389/fpsyg.2025.1726761","10.3390/ijerph18105121","10.3390/ijerph21040401","10.1080/07448481.2023.2252503"]}],"works":{"10.1038/s41539-019-0055-z":{"DOI":"10.1038/s41539-019-0055-z","type":"journal-article","title":["Sleep quality, duration, and consistency are associated with better academic performance in college students"],"author":[{"given":"Kana","family":"Okano"},{"given":"Jakub R.","family":"Kaczmarzyk"},{"given":"Neha","family":"Dave"},{"given":"John D. E.","family":"Gabrieli"},{"given":"Jeffrey C.","family":"Grossman"}],"issued":{"date-parts":[[2019,10,1]]},"published":{"date-parts":[[2019,10,1]]},"container-title":["npj Science of Learning"],"volume":"4","issue":"1","article-number":"16","is-referenced-by-count":272,"abstract":"Abstract Although numerous survey studies have reported connections between sleep and cognitive function, there remains a lack of quantitative data using objective measures to directly assess the association between sleep and academic performance. In this study, wearable activity trackers were distributed to 100 students in an introductory college chemistry class (88 of whom completed the study), allowing for multiple sleep measures to be correlated with in-class performance on quizzes and midterm examinations. Overall, better quality, longer duration, and greater consistency of sleep correlated with better grades. However, there was no relation between sleep measures on the single night before a test and test performance; instead, sleep duration and quality for the month and the week before a test correlated with better grades. Sleep measures accounted for nearly 25% of the variance in academic performance. These findings provide quantitative, objective evidence that better quality, longer duration, and greater consistency of sleep are strongly associated with better academic performance in college. Gender differences are discussed.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0","license_name":"CC BY 4.0","abstract_clean":true},"10.1073/pnas.2209123120":{"DOI":"10.1073/pnas.2209123120","type":"journal-article","title":["Nightly sleep duration predicts grade point average in the first year of college"],"author":[{"given":"J. David","family":"Creswell"},{"given":"Michael J.","family":"Tumminia"},{"given":"Stephen","family":"Price"},{"given":"Yasaman","family":"Sefidgar"},{"given":"Sheldon","family":"Cohen"},{"given":"Yiyi","family":"Ren"},{"given":"Jennifer","family":"Brown"},{"given":"Anind K.","family":"Dey"},{"given":"Janine M.","family":"Dutcher"},{"given":"Daniella","family":"Villalba"},{"given":"Jennifer","family":"Mankoff"},{"given":"Xuhai","family":"Xu"},{"given":"Kasey","family":"Creswell"},{"given":"Afsaneh","family":"Doryab"},{"given":"Stephen","family":"Mattingly"},{"given":"Aaron","family":"Striegel"},{"given":"David","family":"Hachen"},{"given":"Gonzalo","family":"Martinez"},{"given":"Marsha C.","family":"Lovett"}],"issued":{"date-parts":[[2023,2,13]]},"published":{"date-parts":[[2023,2,13]]},"container-title":["Proceedings of the National Academy of Sciences"],"volume":"120","issue":"8","article-number":"e2209123120","is-referenced-by-count":51,"abstract":"Academic achievement in the first year of college is critical for setting students on a pathway toward long-term academic and life success, yet little is known about the factors that shape early college academic achievement. Given the important role sleep plays in learning and memory, here we extend this work to evaluate whether nightly sleep duration predicts change in end-of-semester grade point average (GPA). First-year college students from three independent universities provided sleep actigraphy for a month early in their winter/spring academic term across five studies. Findings showed that greater early-term total nightly sleep duration predicted higher end-of-term GPA, an effect that persisted even after controlling for previous-term GPA and daytime sleep. Specifically, every additional hour of average nightly sleep duration early in the semester was associated with an 0.07 increase in end-of-term GPA. Sensitivity analyses using sleep thresholds also indicated that sleeping less than 6 h each night was a period where sleep shifted from helpful to harmful for end-of-term GPA, relative to previous-term GPA. Notably, predictive relationships with GPA were specific to total nightly sleep duration, and not other markers of sleep, such as the midpoint of a student’s nightly sleep window or bedtime timing variability. These findings across five studies establish nightly sleep duration as an important factor in academic success and highlight the potential value of testing early academic term total sleep time interventions during the formative first year of college.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","license_name":"CC BY-NC-ND 4.0","abstract_clean":true},"10.2147/nss.s62907":{"DOI":"10.2147/nss.s62907","type":"journal-article","title":["Causes and consequences of sleepiness among college students"],"author":[{"given":"Shelley","family":"Hershner"},{"given":"Ron","family":"Chervin"}],"issued":{"date-parts":[[2014,6]]},"published":{"date-parts":[[2014,6]]},"container-title":["Nature and Science of Sleep"],"page":"73","is-referenced-by-count":552,"abstract":"Daytime sleepiness, sleep deprivation, and irregular sleep schedules are highly prevalent among college students, as 50% report daytime sleepiness and 70% attain insufficient sleep. The consequences of sleep deprivation and daytime sleepiness are especially problematic to college students and can result in lower grade point averages, increased risk of academic failure, compromised learning, impaired mood, and increased risk of motor vehicle accidents. This article reviews the current prevalence of sleepiness and sleep deprivation among college students, contributing factors for sleep deprivation, and the role of sleep in learning and memory. The impact of sleep and sleep disorders on academics, grade point average, driving, and mood will be examined. Most importantly, effective and viable interventions to decrease sleepiness and sleep deprivation through sleep education classes, online programs, encouragement of naps, and adjustment of class time will be reviewed. This paper highlights that addressing sleep issues, which are not often considered as a risk factor for depression and academic failure, should be encouraged. Promotion of university and college policies and class schedules that encourage healthy and adequate sleep could have a significant impact on the sleep, learning, and health of college students. Future research to investigate effective and feasible interventions, which disseminate both sleep knowledge and encouragement of healthy sleep habits to college students in a time and cost effective manner, is a priority.","abstract_source":"Europe PMC","license":"http://creativecommons.org/licenses/by-nc/3.0/","license_name":"CC BY-NC 3.0","abstract_clean":true},"10.1016/j.smrv.2005.11.001":{"DOI":"10.1016/j.smrv.2005.11.001","type":"journal-article","title":["Sleep loss, learning capacity and academic performance"],"author":[{"given":"G","family":"CURCIO"},{"given":"M","family":"FERRARA"},{"given":"L","family":"DEGENNARO"}],"issued":{"date-parts":[[2006,10]]},"published":{"date-parts":[[2006,10]]},"container-title":["Sleep Medicine Reviews"],"volume":"10","issue":"5","page":"323-337","is-referenced-by-count":1027,"license":"https://www.elsevier.com/tdm/userlicense/1.0/"},"10.1080/07448481.2010.483708":{"DOI":"10.1080/07448481.2010.483708","type":"journal-article","title":["The Prevalence of Sleep Disorders in College Students: Impact on Academic Performance"],"author":[{"given":"Jane F.","family":"Gaultney"}],"issued":{"date-parts":[[2010,9,23]]},"published":{"date-parts":[[2010,9,23]]},"container-title":["Journal of American College Health"],"volume":"59","issue":"2","page":"91-97","is-referenced-by-count":465,"license":""},"10.1007/s11325-009-0282-2":{"DOI":"10.1007/s11325-009-0282-2","type":"journal-article","title":["Early to bed, early to rise! Sleep habits and academic performance in college students"],"author":[{"given":"Arne H.","family":"Eliasson"},{"given":"Christopher J.","family":"Lettieri"},{"given":"Arn H.","family":"Eliasson"}],"issued":{"date-parts":[[2009,7,15]]},"published":{"date-parts":[[2009,7,15]]},"container-title":["Sleep and Breathing"],"volume":"14","issue":"1","page":"71-75","is-referenced-by-count":116,"license":"http://www.springer.com/tdm"},"10.1016/j.sleepx.2019.100005":{"DOI":"10.1016/j.sleepx.2019.100005","type":"journal-article","title":["Insomnia, sleep duration and academic performance: a national survey of Norwegian college and university students"],"author":[{"given":"Øystein","family":"Vedaa"},{"given":"Eilin K.","family":"Erevik"},{"given":"Mari","family":"Hysing"},{"given":"Amie C.","family":"Hayley"},{"given":"Børge","family":"Sivertsen"}],"issued":{"date-parts":[[2019,12]]},"published":{"date-parts":[[2019,12]]},"container-title":["Sleep Medicine: X"],"volume":"1","page":"100005","article-number":"100005","is-referenced-by-count":54,"abstract":"Objective The aim of this study was to evaluate the associations between insomnia, sleep duration and self-reported academic performance/failure in a large sample of Norwegian college and university students. Methods This cross-sectional survey comprised 50,054 full-time students (69% women) aged 18-35 years (mean age 23.2, standard deviation (SD) = 3.3), with a response rate of 31%. Binary logistic regression analyses were conducted to examine the associations between the independent variables, an approximation of the insomnia disorder and sleep duration, and the dependent variables, failed examinations and delayed study progress. Results The results showed that insomnia was associated with a higher risk of failed examinations (adjusted for background variables, odds ratio (OR adjusted ) = 1.31, 95% confidence interval (CI) 1.25-1.37, p adjusted = 1.32, 95% CI: 1.22-1.42, p adjusted = 1.46, 95% CI: 1.33-1.63, p adjusted = 1.53, 95% CI: 1.33-1.75, p \u003c 0.001, respectively). Insomnia and deviations from an optimal sleep duration may have notable consequences for academic success in higher education.","abstract_source":"Europe PMC","license":"http://creativecommons.org/licenses/by-nc-nd/4.0/","license_name":"CC BY-NC-ND 4.0","abstract_clean":true},"10.2196/77796":{"DOI":"10.2196/77796","type":"journal-article","title":["Associations Between Both Smartphone Addiction and Objectively Measured Smartphone Use and Sleep Quality and Duration Among University Students: Cross-Sectional Study"],"author":[{"given":"Jian","family":"Yin"},{"given":"Xuanyi","family":"Tang"},{"given":"Zeshi","family":"Liu"},{"given":"Yangyang","family":"Gong"},{"given":"Hui","family":"Yang"},{"given":"Yanping","family":"Zhang"}],"issued":{"date-parts":[[2025,11,25]]},"published":{"date-parts":[[2025,11,25]]},"container-title":["JMIR Mental Health"],"volume":"12","page":"e77796-e77796","article-number":"v12i4e77796","is-referenced-by-count":20,"abstract":"Abstract Background The impact of smartphone use on sleep remains intensely debated. Most existing studies have used self-reported smartphone use data. Moreover, few studies have simultaneously examined associations between both smartphone addiction and objectively measured smartphone use and sleep, and the dose-response relationship between smartphone use and risk of poor sleep has been consistently overlooked, requiring systematic and further research on this topic. Objective This study aimed to examine the associations between smartphone addiction and objectively measured smartphone use and sleep quality and duration. Methods This cross-sectional study enrolled 17,713 participants from a university in China. We assessed objective smartphone screen time and unlocks by collecting screenshots of use records and measured smartphone addiction using a validated questionnaire. Sleep quality and duration were estimated via the Pittsburgh Sleep Quality Index. Binary logistic regression, linear regression, and restricted cubic spline regression models were used for the analyses. Results A total of 14.3% (2533/17,713) of the participants met the criterion for poor sleep, with a mean sleep duration of 507.1 (SD 103.2) minutes per night. Notably, university students with smartphone addiction exhibited 184% higher risk of poor sleep (odds ratio [OR] 2.84, 95% CI 2.59-3.11) and a 15.47-minute–shorter nighttime sleep duration (β = –15.47, 95% CI −18.53 to −12.42) compared to those without smartphone addiction. Regarding objectively measured smartphone use, participants with ≥63 hours per week of smartphone screen time had 22% higher odds of poor sleep (OR 1.22, 95% CI 1.08-1.37) and a 6.66-minute–shorter nighttime sleep duration (β = –6.66, 95% CI −10.19 to −3.13) compared to those with 0 to 21 hours of screen time per week, whereas those with approximately 21 to 42 hours per week of smartphone screen time had a 5.47-minute–longer nighttime sleep duration (β = 5.47, 95% CI 1.28-9.65). Similarly, compared to those with 0 to 50 smartphone unlocks per week, participants with ≥400 smartphone unlocks per week showed 61% higher odds of poor sleep (OR 1.61, 95% CI 1.41-1.85) accompanied by a 4.09-minute–shorter nighttime sleep duration (β = –4.09, 95% CI −8.08 to −0.09), whereas those with approximately 50 to 150 smartphone unlocks per week had a 5.84-minute–longer sleep duration (β = 5.84, 95% CI 2.32-9.36). An inverted U–shaped association between smartphone screen time and sleep duration was observed ( P \u003c.001 for nonlinearity). Conclusions Smartphone addiction, excessive objectively measured smartphone screen time, and unlocks are positively associated with both sleep quality and duration. Restricted cubic spline analyses revealed different nuanced dose-response relationships, with an inverted U–shaped association observed between smartphone screen time and sleep duration.","abstract_source":"Crossref","license":"","license_epmc":"cc by","license_name":"CC BY（Europe PMC 標示，沒寫版本）","abstract_clean":true},"10.4103/shb.shb_44_18":{"DOI":"10.4103/shb.shb_44_18","type":"journal-article","title":["Relationships among Health-Related Behaviors, Smartphone Dependence, and Sleep Duration in Female Junior College Students"],"author":[{"given":"Shang-Yu","family":"Yang"},{"given":"Kai-Li","family":"Chen"},{"given":"Pin-Hsuan","family":"Lin"},{"given":"Po-Yu","family":"Wang"}],"issued":{"date-parts":[[2019,1]]},"published":{"date-parts":[[2019,1]]},"container-title":["Asian Journal of Social Health and Behavior"],"volume":"2","issue":"1","page":"26-31","is-referenced-by-count":22,"license":""},"10.3389/fpubh.2026.1894257":{"DOI":"10.3389/fpubh.2026.1894257","type":"journal-article","title":["The chain mediation effect of self-regulation and pre-sleep smartphone use on the relationship between smartphone dependence and bedtime procrastination among college students"],"author":[{"given":"Wangqing","family":"Liu"},{"given":"Zhou","family":"Yuan"},{"given":"Shangfu","family":"Li"},{"given":"Yun","family":"Chen"},{"given":"Hangjiang","family":"Liu"}],"issued":{"date-parts":[[2026,8,4]]},"published":{"date-parts":[[2026,8,4]]},"container-title":["Frontiers in Public Health"],"volume":"14","article-number":"1894257","is-referenced-by-count":1,"abstract":"Smartphone dependence and bedtime procrastination are prevalent behavioral issues among college students, yet the psychological mechanisms linking them remain underexplored. This study investigated the chain mediating roles of self-regulation and pre-sleep smartphone use in the relationship between smartphone dependence and bedtime procrastination. A sample of 1,482 Chinese college students completed validated measures of smartphone dependence, self-regulation, pre-sleep smartphone use, and bedtime procrastination. Structural equation modeling and bootstrap analyses (5,000 resamples) were employed, controlling for gender and academic year. Results revealed that smartphone dependence positively predicted bedtime procrastination (standardized total effect of 0.56; direct effect of 0.21, p \u003c 0.001). Both self-regulation and pre-sleep smartphone use served as significant independent mediators. More importantly, the serial mediation pathway—smartphone dependence → self-regulation → pre-sleep smartphone use → bedtime procrastination—was also significant, with a total indirect effect; the aggregate total indirect effect across all three mediation pathways was 0.35. Critically, the serial indirect pathway—smartphone dependence → self-regulation → pre-sleep smartphone use → bedtime procrastination—was statistically significant with a modest standardized coefficient of 0.07. Robustness checks supported the stability of the model. Multi-group analyses further showed that the path from smartphone dependence to pre-sleep smartphone use was stronger among female students than among male students (β = 0.55 vs. β = 0.42), whereas the effects of smartphone dependence on self-regulation (β = −0.35 vs. β = −0.15) and pre-sleep smartphone use (β = 0.60 vs. β = 0.40) were stronger among lower-grade students than among higher-grade students. These findings clarify the multi-path behavioral mechanism from smartphone dependence to bedtime procrastination, highlighting self-regulation and pre-sleep smartphone use as critical intervention targets. Limitations include cross-sectional design and self-report data, warranting future longitudinal and objective assessments.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.1038/s41598-026-42454-7":{"DOI":"10.1038/s41598-026-42454-7","type":"journal-article","title":["Impact of smartphone use duration before bedtime on university students’ sleep quality, total and concentration performances, and reaction time"],"author":[{"given":"Zohreh","family":"Fallahmorad"},{"given":"Ali Safari","family":"Variani"},{"given":"Mohammad Amin","family":"Hematgar"},{"given":"Mehrdad","family":"Kouhi"},{"given":"Sakineh","family":"Varmazyar"}],"issued":{"date-parts":[[2026,5,14]]},"published":{"date-parts":[[2026,5,14]]},"container-title":["Scientific Reports"],"volume":"16","issue":"1","article-number":"22149","is-referenced-by-count":0,"abstract":"From a neurophysiological perspective, using a smartphone before bedtime may impact sleep quality and cognitive performance. This is because it can suppress melatonin production due to exposure to light. These effects can impact attention, information processing, and reaction time. This study aimed to investigate the impact of smartphone usage duration before bedtime on the sleep quality, total performance, concentration, and reaction time of university students. A total of 263 university students participated in the study. After applying inclusion and exclusion criteria, a final sample of 187 participants was selected for analysis. The PSQI questionnaire was used to assess the participants' sleep quality. Reaction time was evaluated through the ruler drop test. Total and concentration performances were measured using the U-cancellation software. Total performance (TP) is defined as the total number of items presented minus the number of errors (misses and false alarms). On average, students spend 75.78 min using their smartphones with the light on before bedtime, and 38.50 min with the light off. 70.1% (n = 131) of students reported poor sleep quality (score ≥ 5). The mean total and concentration performances were evaluated in the letter test (281.32 and 134.63) and picture test (281.49 and 135.63), respectively. 39.6% of students had reaction times categorized as below average or average. There was a significant positive correlation of moderate and weak strength between the duration of smartphone use before bedtime in both situations with the light on/off and sleep quality (r = 0.49, r = 0.33, p = 0.000) as well as reaction time (r = 0.47, r = 0.37, p = 0.000). Additionally, a significant inverse relationship was found between smartphone usage before bedtime and total performance (r = - 0.15, p = 0.037) and concentration (r = - 0.19, p = 0.009) letters. Students who use smartphones for over 1 h before bedtime with the light on, or for over 30 min with the light off, have 2.4 (CI:1.131-5.340; p = 0.023) to 3.7 (CI: 1.753-8.105; p = 0.001) times higher odds of experiencing poor sleep quality. In this sample, using smartphones for more than 60 min before bedtime, with the lights on, and for more than 30 min with the lights off, can be associated with higher odds of lower sleep quality. Furthermore, long-term smartphone use may be linked with prolonged reaction times, leading to slower responses among students. Additionally, smartphone usage may have a negative impact on their total performance and concentration. These thresholds should be interpreted with caution as they are derived from a specific sample and require further validation in larger and more diverse populations to confirm their generalizability.","abstract_source":"Europe PMC","license":"https://creativecommons.org/licenses/by-nc-nd/4.0","license_name":"CC BY-NC-ND 4.0","abstract_clean":true},"10.1080/15402002.2025.2544969":{"DOI":"10.1080/15402002.2025.2544969","type":"journal-article","title":["The Interaction of Chronotype and Sleep Duration in the Association Between Smartphone Usage Time and Problematic Smartphone Use in Early Adolescents"],"author":[{"given":"Jaejin","family":"Kang"},{"given":"Boram","family":"Kwon"},{"given":"Il-Hyun","family":"Lee"},{"given":"Gyungjoo","family":"Lee"}],"issued":{"date-parts":[[2025,8,29]]},"published":{"date-parts":[[2025,8,29]]},"container-title":["Behavioral Sleep Medicine"],"volume":"23","issue":"6","page":"893-905","is-referenced-by-count":0,"license":""},"10.26689/ijgpn.v3ispecial.13938":{"DOI":"10.26689/ijgpn.v3ispecial.13938","type":"journal-article","title":["The Impact of Smartphone Use before Bedtime on Sleep Quality among College Students: A Review"],"author":[{"given":"Guhui","family":"Zhang"},{"given":"Shiqi","family":"Huang"}],"issued":{"date-parts":[[2025,12,31]]},"published":{"date-parts":[[2025,12,31]]},"container-title":["International Journal of General Practice Nursing"],"volume":"3","issue":"Special","page":"166-173","is-referenced-by-count":1,"license":""},"10.3389/fcomm.2022.900257":{"DOI":"10.3389/fcomm.2022.900257","type":"journal-article","title":["The Mediating Effect of Social Anxiety on the Relationship Between Social Media Use and Body Dissatisfaction Among University Students"],"author":[{"given":"Yosra","family":"Jarrar"},{"given":"Ayodeji O.","family":"Awobamise"},{"given":"Gabriel E.","family":"Nweke"}],"issued":{"date-parts":[[2022,4,29]]},"published":{"date-parts":[[2022,4,29]]},"container-title":["Frontiers in Communication"],"volume":"7","article-number":"900257","is-referenced-by-count":12,"abstract":"Body dissatisfaction has become increasingly common among women and young adults and has only become worse in the digital age, where people have increased access to social media and are in constant competition and comparisons with their “friends” on their different social media platforms. While several studies have looked at the relationship between social media and body dissatisfaction, there is an obvious dearth of empirical studies on the mediating role of social anxiety- a gap this study hoped to address. Using a cross-sectional research design, this study examined the mediating role of social anxiety on the relationship between social media usage and body dissatisfaction. The sample consisted of 432 students from Kampala International University and Victoria University in Uganda. The findings show a significant positive relationship between social media usage and body dissatisfaction. The findings prove that heavy users of social media are significantly more likely to suffer from body dissatisfaction. In a similar vein, the findings show that there is a significant positive relationship between social media usage and social anxiety. This suggests that people that frequently make use of social media have a much higher chance of suffering from social anxiety, that is the inability or difficulty to engage in social interactions, than people that rarely or moderately make use of social media. Finally, findings show that social anxiety mediates the relationship between social media usage and body dissatisfaction. It indicates that people with high levels of social anxiety are more likely to suffer from body dissatisfaction as a direct result of heavy social media usage. These findings imply that although heavy users of social media tend to have a more negative perception of their body, if these same users can properly engage in social interactions, then this might mitigate the negative effects of social media usage (in terms of body dissatisfaction).","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.1177/00332941231190326":{"DOI":"10.1177/00332941231190326","type":"journal-article","title":["Effects of Social Anxiety and Subjective Well-Being on Problematic Mobile Social Media Use in First-Year University Students: The Mediating Role of Self-Esteem"],"author":[{"given":"Xiao","family":"Luo"}],"issued":{"date-parts":[[2023,7,20]]},"published":{"date-parts":[[2023,7,20]]},"container-title":["Psychological Reports"],"volume":"128","issue":"4","page":"2463-2483","is-referenced-by-count":11,"license":"https://journals.sagepub.com/page/policies/text-and-data-mining-license"},"10.1097/md.0000000000050740":{"DOI":"10.1097/md.0000000000050740","type":"journal-article","title":["The relationship between problematic social media use and psychological factors among university students with evaluation of ADHD, social anxiety and self-esteem"],"author":[{"given":"Gamze","family":"Gürcan"},{"given":"Latife Büşra","family":"Çokaslan"}],"issued":{"date-parts":[[2026,9,18]]},"published":{"date-parts":[[2026,9,18]]},"container-title":["Medicine"],"volume":"105","issue":"38","page":"e50740","is-referenced-by-count":0,"abstract":"Problematic social media use (PSMU) has been increasingly associated with various psychological vulnerabilities; however, findings remain mixed, particularly among university students and in non-Western contexts. This study aimed to examine the associations between PSMU and psychological factors including attention-deficit/hyperactivity disorder (ADHD) symptoms, social anxiety, and self-esteem among university students, as well as to explore the role of selected sociodemographic and usage-related characteristics. This cross-sectional study included 179 university students aged 18 to 25 years. Participants completed a sociodemographic and clinical information form, the Social Media Addiction Scale–Adult Form, Adult Attention-Deficit/Hyperactivity Disorder Self-Report Scale, Liebowitz Social Anxiety Scale, and Rosenberg Self-Esteem Scale–Short Form. Statistical analyses were conducted using SPSS v22.0. Spearman correlation analyses and group comparisons were performed, with statistical significance set at P \u003c .05. Mean daily screen time was 352.29 ± 156.41 minutes, significantly higher than the global average. Social media addiction scale scores positively correlated with ADHD symptoms ( r = 0.412, P \u003c .001), social anxiety ( r = 0.395, P \u003c .001), and low self-esteem ( r = 0.221, P = .03). Participants who found it easier to communicate on social media exhibited higher social anxiety scores. The use of social media with hidden identities or fake accounts was associated with increased screen time, social media addiction severity, and social anxiety. The findings indicate that problematic social media use among university students is closely associated with psychological vulnerabilities, particularly ADHD symptoms and social anxiety, whereas the role of self-esteem appears more nuanced. These results support the conceptualization of PSMU as a multidimensional phenomenon influenced by individual psychological traits and usage-related behaviors rather than by time spent online alone. By providing data from a non-Western university student population, this study contributes to the cultural generalizability of existing literature and highlights the importance of considering multiple psychological domains when addressing problematic social media use.","abstract_source":"Crossref","license":"http://creativecommons.org/licenses/by-nc/4.0/","license_name":"CC BY-NC 4.0","abstract_clean":true},"10.1016/j.addbeh.2025.108515":{"DOI":"10.1016/j.addbeh.2025.108515","type":"journal-article","title":["Reciprocal relationships among problematic social media use, depression, and social anxiety of Chinese university students: Disentangling between- and within-person effects"],"author":[{"given":"Ziwei","family":"Ren"},{"given":"Hui","family":"Lu"},{"given":"Peng","family":"Zheng"},{"given":"Huijuan","family":"Lu"},{"given":"Zixin","family":"Su"},{"given":"Ziyou","family":"Huang"},{"given":"Yun","family":"Wu"}],"issued":{"date-parts":[[2026,1]]},"published":{"date-parts":[[2026,1]]},"container-title":["Addictive Behaviors"],"volume":"172","page":"108515","article-number":"108515","is-referenced-by-count":10,"license":"https://www.elsevier.com/tdm/userlicense/1.0/"},"10.3390/healthcare14203537":{"DOI":"10.3390/healthcare14203537","type":"journal-article","title":["Problematic Social Media Use and Insomnia Severity Among Saudi University Students: Cross-Sectional Indirect-Association Analyses Involving Fatigue and Anxiety"],"author":[{"given":"Mohammad Saud","family":"Alotaibi"}],"issued":{"date-parts":[[2026,10,20]]},"published":{"date-parts":[[2026,10,20]]},"container-title":["Healthcare"],"volume":"14","issue":"20","page":"3537","is-referenced-by-count":0,"abstract":"Purpose: This study sought to examine cross-sectional associations of problematic social media use with insomnia severity and to estimate indirect associations involving fatigue and anxiety under a hypothesized statistical ordering among Saudi university students. Methods: A cross-sectional online survey of 430 Saudi undergraduate social media users used the Bergen Social Media Addiction Scale, Fatigue Severity Scale, Depression Anxiety Stress Scales anxiety subscale, and Athens Insomnia Scale. Gender and daily social media-use duration were included as covariates in the primary observed-score regression path models; age was examined as a sensitivity covariate. Bootstrapped indirect associations, a paired-bootstrap contrast between two alternative concurrent-mediator specifications, and ordinal confirmatory-factor-analysis sensitivity analyses were conducted. These analyses do not establish temporal order. Results: Problematic social media use was associated with fatigue (B = 0.161, p \u003c 0.001), anxiety (B = 0.388, p \u003c 0.001), and insomnia severity (B = 0.161, p \u003c 0.001) after adjustment. In the hypothesized fatigue-first decomposition, the fatigue-to-anxiety indirect association was B = 0.072, 95% CI [0.045, 0.105]. Its paired numerical difference from the reverse-order decomposition was B = 0.045, 95% CI [0.013, 0.083]. The AIS two-factor measurement sensitivity model fit better than the one-factor model. Daily social media-use duration was not robust across sensitivity analyses. Conclusions: Problematic social media use, fatigue, anxiety, and insomnia severity were concurrently associated in this sample. The indirect-effect decompositions are statistical descriptions of cross-sectional covariation, not evidence of a temporal, causal, or clinical sequence; longitudinal and experimental studies are needed.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.3389/fpsyg.2026.1995747":{"DOI":"10.3389/fpsyg.2026.1995747","type":"journal-article","title":["Problematic social media use and academic burnout among university students: the mediating role of anxiety and the moderating role of physical activity"],"author":[{"given":"Zhuowei","family":"Li"},{"given":"Yuan","family":"Nie"},{"given":"Xiuwei","family":"Yu"}],"issued":{"date-parts":[[2026,11,4]]},"published":{"date-parts":[[2026,11,4]]},"container-title":["Frontiers in Psychology"],"volume":"17","article-number":"1995747","is-referenced-by-count":0,"abstract":"Background Problematic social media use (PSMU) has increasingly been identified as a behavioral risk factor for academic burnout among university students, yet the psychological mechanism that may account for this association and the conditions under which it is weaker remain unclear. This study examined whether anxiety carries part of the association between PSMU and academic burnout, and whether physical activity moderates the strength of this association. Methods A cross-sectional online survey was administered to 2,572 students at one university in Changsha, China, using the Bergen Social Media Addiction Scale (BSMAS), the Generalized Anxiety Disorder Scale (GAD-7), the Physical Activity Rating Scale-3 (PARS-3), and the Learning Burnout Scale for College Students. After adjustment for age, gender, and socioeconomic status (SES), a moderated mediation model was estimated using Model 5 of the PROCESS macro, with PSMU as the focal predictor, anxiety as the mediator, academic burnout as the outcome, and physical activity as the moderator of the residual direct path. Results PSMU was positively associated with academic burnout; at the mean level of physical activity, the conditional association was B = 0.260 ( p \u003c 0.001). The indirect association through anxiety was 0.087, 95% CI [0.070, 0.105], corresponding to 25.1% of the conditional total association at the mean of the moderator; this proportion is reported as a descriptive quantity and is not given a causal interpretation. Physical activity moderated the residual association (interaction term B = −0.120, p \u003c 0.001), such that the association was strongest among students with the lowest observed physical activity ( B = 0.351) and weakest, though still statistically significant, among those one SD above the mean ( B = 0.140). Conclusion Higher physical activity was associated with a weaker positive association between PSMU and academic burnout, but it did not eliminate this association; physical activity therefore cannot substitute for efforts that target problematic use itself. Because all variables were measured at a single time point, these findings describe patterns of covariation rather than causal effects. They suggest that reducing problematic use and promoting physical activity may be complementary goals, although no intervention was tested.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.1123/jpah.5.4.516":{"DOI":"10.1123/jpah.5.4.516","type":"journal-article","title":["Vigorous Physical Activity and Depressive Symptoms in College Students"],"author":[{"given":"Vanessa J.","family":"Harbour"},{"given":"Timothy K.","family":"Behrens"},{"given":"Han S.","family":"Kim"},{"given":"Connie L.","family":"Kitchens"}],"issued":{"date-parts":[[2008,7]]},"published":{"date-parts":[[2008,7]]},"container-title":["Journal of Physical Activity and Health"],"volume":"5","issue":"4","page":"516-526","is-referenced-by-count":19,"license":""},"10.3389/fpsyg.2026.1704433":{"DOI":"10.3389/fpsyg.2026.1704433","type":"journal-article","title":["Physical activity and depressive symptoms among college students: positive mental health as a mediator"],"author":[{"given":"Yizhou","family":"Chen"},{"given":"Jie","family":"Zhang"}],"issued":{"date-parts":[[2026,1,22]]},"published":{"date-parts":[[2026,1,22]]},"container-title":["Frontiers in Psychology"],"volume":"17","article-number":"1704433","is-referenced-by-count":3,"abstract":"Introduction Numerous studies confirm that physical activity alleviates depressive symptoms in college students, but the underlying mechanisms remain unclear. This study aimed to explore whether positive mental health mediates the relationship between physical activity and depressive symptoms. Methods A cross-sectional online survey was conducted among 3,140 college students, who completed self-report questionnaires on physical activity, positive mental health, and depressive symptoms. Data were analyzed using SPSS 29.0 and AMOS 29.0 with structural equation modeling. Results Results showed 69.39% of participants had low physical activity, and 19.24% reported clinically significant depressive symptoms. The findings showed significant correlations among the three variables, with positive mental health strongly associated with reduced depressive symptoms. Bootstrap mediation analysis (5,000 iterations) confirmed a mediating role of positive mental health. Discussion This study advances theoretical understanding by identifying positive mental health as one possible pathway linking physical activity to better mental health outcomes. Due to the effect is small, the results should be interpreted cautiously. The findings provide conceptual support for integrating positive mental health promotion into physical activity-based interventions targeting college students’ depressive symptoms, with no causal inferences implied due to the cross-sectional design.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.3389/fpsyg.2025.1726761":{"DOI":"10.3389/fpsyg.2025.1726761","type":"journal-article","title":["Physical activity, resilience, and depressive symptoms in Chinese college students: gender differences in mediating pathways'"],"author":[{"given":"Junshuai","family":"Xu"},{"given":"Yi","family":"Yang"},{"given":"Xiudong","family":"Wei"}],"issued":{"date-parts":[[2026,1,26]]},"published":{"date-parts":[[2026,1,26]]},"container-title":["Frontiers in Psychology"],"volume":"16","article-number":"1726761","is-referenced-by-count":6,"abstract":"Objective This study aims to explore the relationship between physical activity and depression levels among college students, while examining the mediating role of resilience and the impact of gender differences. Methods Using measurement tools such as the Physical Activity Rating Scale (PARS-3), the Self-Rating Depression Scale (SDS), and the Adolescent Resilience Scale, a questionnaire survey was conducted among 2,000 college students in Chongqing, China. The data were processed and analyzed using SPSS 26.0, including difference analysis, correlation analysis, regression analysis, and Bootstrap analysis, and the structural equation model was established using AMOS 26.0 software. Results (1) From the perspective of gender differences, male college students exhibit a significantly higher level of physical activity than female students, while also demonstrating significantly lower levels of depression. (2) There is a significant correlation between physical activity, resilience, and depression levels of college students. (3) The level of physical activity exhibits a direct negative correlation with depression levels among college students, with resilience playing a partial mediating role between the two. (4) In the mediation models stratified by gender, physical activity demonstrates greater direct explanatory power for depression among male students, whereas female students exhibit a stronger mediated explanatory power. Conclusion Regular participation in physical activities is an important way to improve the mental health level of college students. As much as possible, college students should be encouraged and supported to participate in physical activities (such as organizing fun sports meetings, sports clubs), which holds positive direct or indirect implications for preventing or reducing the incidence of depression.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.3390/ijerph18105121":{"DOI":"10.3390/ijerph18105121","type":"journal-article","title":["Longitudinal Effects of Motivation and Physical Activity on Depressive Symptoms among College Students"],"author":[{"given":"Jie","family":"Zhang"},{"given":"Xiangli","family":"Gu"},{"given":"Xiaoxia","family":"Zhang"},{"given":"Jihye","family":"Lee"},{"given":"Mei","family":"Chang"},{"given":"Tao","family":"Zhang"}],"issued":{"date-parts":[[2021,5,12]]},"published":{"date-parts":[[2021,5,12]]},"container-title":["International Journal of Environmental Research and Public Health"],"volume":"18","issue":"10","page":"5121","is-referenced-by-count":15,"abstract":"High prevalence of depression and physical inactivity have been consistently reported among college students, especially in females. Guided by Lubans et al.’s conceptual framework, the primary purpose of this study was to examine the longitudinal relationships of PA motivation with leisure-time PA and depressive symptoms among college students over one academic year. Employing a longitudinal repeated measure design, 1004 college students in China were recruited in this study (28.3% males and 71.7% females; M age = 18.93 ± 0.64 years; 18–22 years old). Participants completed previously validated questionnaires assessing PA motivation (perceived competence beliefs and task values toward PA), leisure-time PA participation, and depressive symptoms in Fall 2016 (Time 1) and Fall 2017 (Time 2). Both male and female college students showed a significant increase of depressive symptoms from freshmen to sophomores (p \u003c 0.05). The regression models indicated that perceived competence beliefs and task values toward PA were significant predictors of depressive symptoms at Time 2 (p \u003c 0.05) after controlling for Time 1 measures in males and females, respectively. Physically active college students consistently demonstrated higher PA motivation, and they displayed fewer depressive symptoms compared to inactive peers over time (p \u003c 0.05). The findings suggest sex-specified motivational intervention strategies and PA promotion programs/opportunities are needed to reduce depression symptoms among college students over time.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.3390/ijerph21040401":{"DOI":"10.3390/ijerph21040401","type":"journal-article","title":["The Associations of Physical Activity and Health-Risk Behaviors toward Depressive Symptoms among College Students: Gender and Obesity Disparities"],"author":[{"given":"Samantha","family":"Moss"},{"given":"Xiaoxia","family":"Zhang"},{"given":"Ziyad Ben","family":"Taleb"},{"given":"Xiangli","family":"Gu"}],"issued":{"date-parts":[[2024,3,26]]},"published":{"date-parts":[[2024,3,26]]},"container-title":["International Journal of Environmental Research and Public Health"],"volume":"21","issue":"4","page":"401","is-referenced-by-count":6,"abstract":"Engaging in health-risk behaviors (HRBs) may be correlated with depressive symptoms among college students, but these relationships require more research. The purpose of this study was to examine the associations of physical activity levels (i.e., light [LPA] and moderate–vigorous [MVPA]) and HRBs (i.e., sedentary behavior [screen-based and non-screen-based behavior] and cigarette and e-cigarette tobacco use) with depressive symptoms in a sample of college students. Physical activity levels and HRBs were assessed through validated questionnaires. In total, 366 students participated (Mage = 22.59 ± 3.54; 60.1% female; 52.9% normal weight). E-cigarette use in males (β = 0.23, p \u003c 0.05) and screen-based sedentary behavior in females (β = 0.14, p \u003c 0.05) showed significant predictive utility toward depressive symptoms. In the overweight/obese group, screen-based sedentary behaviors (β = 0.19, p \u003c 0.05) and e-cigarette use (β = 0.23, p \u003c 0.01) showed significant predictive utility toward depressive symptoms. Females reported higher levels of depressive symptoms (Mfemale = 18.23 vs. Mmale = 14.81; η2 = 0.03) and less MVPA (Mmale = 52.83 vs. Mfemale = 41.09; η2 = 0.06) than males. Enhancing mental health by improving physical activity and eliminating HRBs should be tailored toward at-risk demographics.","abstract_source":"Crossref","license":"https://creativecommons.org/licenses/by/4.0/","license_name":"CC BY 4.0","abstract_clean":true},"10.1080/07448481.2023.2252503":{"DOI":"10.1080/07448481.2023.2252503","type":"journal-article","title":["How does change in leisure-time physical activity influence the growth trajectory of depressive symptoms in college students?"],"author":[{"given":"Bo","family":"Shen"},{"given":"Gaoyuan","family":"Cui"},{"given":"Jin","family":"Bo"}],"issued":{"date-parts":[[2023,9,18]]},"published":{"date-parts":[[2023,9,18]]},"container-title":["Journal of American College Health"],"volume":"73","issue":"3","page":"1205-1212","is-referenced-by-count":9,"license":""}},"not_found":{"10.1080/07448481.2019.9912345":"2026-11-30 查過，Crossref 與 doi.org 都沒有（練習 1 第 2 篇）","10.1016/j.smrv.2018.99.001":"2026-11-30 查過，Crossref 與 doi.org 都沒有（練習 1 第 4 篇）"},"practice1":"練習/AI給的文獻清單.txt 五篇：第 1、5 篇的 DOI 是 10.1038/s41539-019-0055-z、第 3 篇是 10.1073/pnas.2209123120（紀錄在 works 裡）；第 2、4 篇在 not_found。"}<!--OFFLINE_PACK_END-->
+</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var CROSSREF = "https://api.crossref.org/works";
+var HANDLE = "https://doi.org/api/handles/";
+var TIMEOUT_MS = 15000;
+var STORE = "w13-paper-tool-refs-v1";
+
+// ---------- 小工具 ----------
+function el(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    if (k === "text") e.textContent = attrs[k];
+    else if (k === "cls") e.className = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  });
+  (kids || []).forEach(function(k){ if (k != null) e.appendChild(typeof k === "string" ? document.createTextNode(k) : k); });
+  return e;
+}
+var deco = document.createElement("textarea");
+function unescapeOnce(t){ deco.innerHTML = t; return deco.value; }
+function plain(s){                       // ＝ papers.py plain：先去標記，再解實體到不再變（最多 3 次；有的摘要編碼兩次），空白壓成一個
+  if (s == null) return "";               // 順序不能反：先解再去標記，「p < 0.001 … >」中間的字會被當成標記刪掉
+  var t = String(s).replace(/<[^>]+>/g, " ");
+  for (var i = 0; i < 3; i++){ var u = unescapeOnce(t); if (u === t) break; t = u; }
+  return t.replace(/\s+/g, " ").trim();
+}
+function first(a){ return Array.isArray(a) ? (a.length ? a[0] : "") : (a || ""); }
+function normDoi(s){
+  s = String(s || "").trim();
+  s = s.replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "");
+  s = s.replace(/[\s.,;]+$/, "").trim();
+  return s;
+}
+function doiPath(d){ return d.split("/").map(encodeURIComponent).join("/"); }
+function doiLink(d){ return "https://doi.org/" + d; }
+function setStatus(id, text, kind){ var s = $(id); s.textContent = text; s.className = "status" + (kind ? " " + kind : ""); }
+
+// ---------- 連線：一次只發一個請求（排隊），逾時、被限流、連不上分得出來 ----------
+// Crossref 公開介面：搜尋每秒 1 次、同時 1 條連線。所以整頁的請求排成一列，前一個回來、隔 1.1 秒才發下一個。
+// 回傳 {status: 200/404/429/...} 或 {status: 0, why: "timeout"|"network"}
+var GAP_MS = 1100, MAX_TRIES = 4;
+var queue = Promise.resolve(), lastSent = 0, waiting = 0;
+function wait(ms){ return new Promise(function(ok){ setTimeout(ok, ms); }); }
+function getOnce(url){
+  var ctl = typeof AbortController === "function" ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function(){ ctl.abort(); }, TIMEOUT_MS) : null;
+  return fetch(url, {method: "GET", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: ctl ? ctl.signal : undefined})
+    .then(function(r){
+      var ra = r.headers.get("Retry-After");
+      return r.text().then(function(t){ var j = null; try { j = JSON.parse(t); } catch (x) {} return {status: r.status, json: j, retryAfter: ra}; });
+    }, function(err){
+      return {status: 0, why: err && err.name === "AbortError" ? "timeout" : "network"};
+    })
+    .then(function(res){ if (timer) clearTimeout(timer); return res; });
+}
+function get(url, statusId){
+  waiting++;
+  if (statusId && waiting > 1) setStatus(statusId, "排隊中：前面還有 " + (waiting - 1) + " 個查詢，一次只送一個…", "busy");
+  var job = queue.then(function(){
+    var gap = GAP_MS - (Date.now() - lastSent);
+    return (gap > 0 ? wait(gap) : Promise.resolve()).then(function(){ lastSent = Date.now(); return getOnce(url); });
+  });
+  queue = job.then(function(){ lastSent = Date.now(); }, function(){});
+  return job.then(function(res){ waiting--; return res; });
+}
+// 跟 papers.py 一樣：遇到 429 或逾時，先看 Retry-After，沒有就隨機等 2–6 秒再試，最多試 4 次
+function getRetry(url, statusId){
+  var tries = 0;
+  function once(){
+    tries++;
+    if (statusId) setStatus(statusId, tries === 1 ? "正在問 Crossref…" : "再問一次 Crossref（第 " + tries + " 次）…", "busy");
+    return get(url, statusId).then(function(res){
+      // 被限流時 Crossref 有時回的錯誤頁沒帶跨站標頭，瀏覽器只看得到「連不上」（status 0），所以 0 也等一下再試
+      if ((res.status === 429 || res.status === 0 || res.status >= 500) && tries < MAX_TRIES){
+        var ra = Number(res.retryAfter), sec = ra > 0 && ra <= 60 ? Math.ceil(ra) : 2 + Math.floor(Math.random() * 5);
+        var why = res.status === 429 ? "Crossref 說太多人同時在查（被限流）" : res.why === "timeout" ? "等太久沒回應" : "這次沒連上（可能是被限流）";
+        return countdown(statusId, why, sec).then(once);
+      }
+      res.tries = tries;
+      return res;
+    });
+  }
+  return once();
+}
+function countdown(statusId, why, sec){
+  var left = sec;
+  function tick(){
+    if (statusId) setStatus(statusId, why + "，再等 " + left + " 秒會自動再試…", "busy");
+    if (left <= 0) return Promise.resolve();
+    left--; return wait(1000).then(tick);
+  }
+  return tick();
+}
+function failText(res){
+  if (res.status === 429) return "被限流：Crossref 說太多人同時在查（429），試了 " + (res.tries || 1) + " 次還是一樣。這不代表文獻是編的。等半分鐘再按一次，或到 https://doi.org/ 手動貼 DOI。";
+  if (res.why === "timeout") return "連不上：等了 15 秒還沒有回應（逾時）。這不代表文獻是編的。等幾秒再按一次；學校網路不行就改用手機熱點，或到 https://doi.org/ 手動貼 DOI。";
+  if (res.status === 0) return "連不上或查不到（瀏覽器沒有拿到回應）。這不代表文獻是編的。請手動到 https://doi.org/ 貼 DOI 確認。";
+  return "Crossref 回了錯誤（代碼 " + res.status + "）。這不代表文獻是編的。等幾秒再按一次，或到 https://doi.org/ 手動貼 DOI。";
+}
+function unreachable(res){ return res.status === 0 || res.status === 429 || res.status >= 500; }
+
+// ---------- 離線候選（預設資料夾的 tools/offline_pack.json，原樣內嵌在下面的 script 標籤） ----------
+var OFFLINE = {date: "", works: [], byDoi: {}, notFound: {}, topics: []};
+(function(){
+  try {
+    var raw = JSON.parse((document.getElementById("offline-pack").textContent || "{}").replace(/<!--OFFLINE_PACK_(START|END)-->/g, ""));
+    var w = raw.works || {};
+    OFFLINE.date = String(raw.fetched || "");
+    OFFLINE.works = (Array.isArray(w) ? w : Object.keys(w).map(function(k){ return w[k]; })).filter(function(m){ return m && m.DOI; });
+    OFFLINE.works.forEach(function(m){ OFFLINE.byDoi[String(m.DOI).toLowerCase()] = m; });
+    OFFLINE.notFound = raw.not_found || {};
+    OFFLINE.topics = Array.isArray(raw.topics) ? raw.topics : [];
+  } catch (x) { OFFLINE.works = []; }
+})();
+function offlineNote(){ return "這是離線候選（預設資料夾附的，" + (OFFLINE.date || "2026-11-30") + " 抓的），不是剛剛上網查的。"; }
+function offlineFind(doi){ return OFFLINE.byDoi[doi.toLowerCase()] || null; }
+var STOP = ["the", "and", "for", "with", "among", "from", "use", "of", "in", "on", "a", "an", "to", "is", "are"];
+function offlineSearch(q, rows){          // ＝ papers.py offline_search：題目＋期刊對到一個字 3 分、摘要對到 1 分
+  var words = (q.toLowerCase().match(/[a-z]{3,}/g) || []).filter(function(w){ return STOP.indexOf(w) < 0; });
+  return OFFLINE.works.map(function(m){
+    var t = (plain(first(m.title)) + " " + plain(first(m["container-title"]))).toLowerCase();
+    var ab = plain(m.abstract || "").toLowerCase(), s = 0;
+    words.forEach(function(w){ if (t.indexOf(w.slice(0, 5)) >= 0) s += 3; if (ab.indexOf(w.slice(0, 5)) >= 0) s += 1; });
+    return {m: m, s: s, c: m["is-referenced-by-count"] || 0};
+  }).filter(function(x){ return x.s > 0; }).sort(function(a, b){ return b.s - a.s || b.c - a.c; }).slice(0, rows).map(function(x){ return x.m; });
+}
+
+// ---------- 書目：Crossref 一筆 → 我們要的欄位 ----------
+// 以下書目規則跟 tools/papers.py 一行一行對應（plain、fix_case、year_of、describe、tex_escape、make_key、cmd_add），
+// 同一個 DOI 兩邊產生的 BibTeX 條目逐字相同（check_paper_tool.py C 段比對）。
+function isUpper(s){ return s !== s.toLowerCase() && s === s.toUpperCase(); }   // ＝ Python str.isupper()
+function cap(w){ return w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w; }  // ＝ Python str.capitalize()
+function fixCase(s){                     // 全大寫的名字（CURCIO、DEGENNARO）轉成一般大小寫；本來就有小寫的不動
+  s = String(s || "");
+  if (s && isUpper(s) && s.length > 1) return s.split("-").map(function(part){ return part.split(" ").map(cap).join(" "); }).join("-");
+  return s;
+}
+function yearOf(m){
+  var keys = ["issued", "published", "published-print", "published-online", "created"];
+  for (var i = 0; i < keys.length; i++){
+    var d = m[keys[i]];
+    if (d && d["date-parts"] && d["date-parts"][0] && d["date-parts"][0][0]) return String(d["date-parts"][0][0]);
+  }
+  return "";
+}
+function toRec(m){
+  var authors = (m.author || []).map(function(a){
+    var fam = fixCase(plain(a.family || "")), giv = fixCase(plain(a.given || ""));
+    if (!fam && a.name) fam = plain(a.name);
+    return {family: fam, given: giv};
+  }).filter(function(a){ return a.family; });
+  return {
+    doi: String(m.DOI || ""),
+    title: plain(first(m.title)),
+    journal: plain(first(m["container-title"])),
+    year: yearOf(m),
+    volume: String(m.volume || ""),
+    number: String(m.issue || ""),
+    page: String(m.page || ""),
+    articleNumber: String(m["article-number"] || ""),
+    authors: authors,
+    cited: typeof m["is-referenced-by-count"] === "number" ? m["is-referenced-by-count"] : null,
+    abstract: plain(m.abstract || "").replace(/^(Abstract|ABSTRACT)\s*[:.]?\s*/, ""),
+    abstractSource: m.abstract_source || "Crossref",
+    license: m.license_name || "",
+    licenseUrl: typeof m.license === "string" ? m.license : "",
+    type: m.type || ""
+  };
+}
+function pagesOf(r){ return (r.page || r.articleNumber).replace(/-+/g, "--"); }
+function firstAuthorText(r){             // ＝ papers.py author_short
+  if (!r.authors.length) return "（沒有作者資料）";
+  var f = nameOf(r.authors[0]);
+  return r.authors.length === 1 ? f : f + " 等 " + r.authors.length + " 位";
+}
+function volText(r){
+  var s = r.volume ? "卷 " + r.volume : "";
+  if (r.number) s += (s ? "、" : "") + "期 " + r.number;
+  var p = pagesOf(r);
+  if (p) s += (s ? "、" : "") + (r.page ? "頁 " + p.replace("--", "–") : "文章編號 " + p);
+  return s || "（Crossref 沒有卷期頁）";
+}
+
+// ---------- BibTeX ----------
+function texEsc(s){                     // ＝ papers.py tex_escape
+  s = String(s).split("\\").join(" ").split("{").join("").split("}").join("");
+  [["&", "\\&"], ["%", "\\%"], ["#", "\\#"], ["_", "\\_"], ["$", "\\$"]].forEach(function(p){ s = s.split(p[0]).join(p[1]); });
+  return s.split("@").join(" at ");      // BibTeX 看到小老鼠符號會當成一篇新文獻的開頭
+}
+function keyBase(r){                     // ＝ papers.py make_key 的 base
+  var fam = r.authors.length ? r.authors[0].family : "anon";
+  var k = fam.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  return (k || "anon") + (r.year || "nd");
+}
+function nameOf(a){ return (a.family + ", " + a.given).replace(/^[, ]+|[, ]+$/g, ""); }   // ＝ f"{f}, {g}".strip(", ")
+function bibEntry(key, r){
+  var lines = [];
+  if (r.authors.length) lines.push("  author = {" + r.authors.map(function(a){ return texEsc(nameOf(a)); }).join(" and ") + "},");
+  lines.push("  title = {" + texEsc(r.title) + "},");
+  if (r.journal) lines.push("  journal = {" + texEsc(r.journal) + "},");
+  if (r.year) lines.push("  year = {" + r.year + "},");
+  if (r.volume) lines.push("  volume = {" + texEsc(r.volume) + "},");
+  if (r.number) lines.push("  number = {" + texEsc(r.number) + "},");
+  if (r.page || r.articleNumber) lines.push("  pages = {" + texEsc(pagesOf(r)) + "},");
+  lines.push("  doi = {" + r.doi + "}");
+  return "@article{" + key + ",\n" + lines.join("\n") + "\n}\n";
+}
+
+// ---------- 我的清單（存在瀏覽器；拿不到也能用） ----------
+var list = [];
+try { var saved = JSON.parse(localStorage.getItem(STORE) || "[]"); if (Array.isArray(saved)) list = saved.filter(function(x){ return x && x.key && x.rec; }); } catch (x) { list = []; }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(list)); } catch (x) {} }
+function nextKey(r){
+  var base = keyBase(r), used = {}, i, k;
+  list.forEach(function(x){ used[x.key] = 1; });
+  if (!used[base]) return base;
+  for (i = 1; i < 26; i++){ k = base + "bcdefghijklmnopqrstuvwxyz".charAt(i - 1); if (!used[k]) return k; }
+  return base + "z" + list.length;
+}
+function bibFile(){
+  var head = "% refs.bib：用 paper-tool.html（W13 搜文獻小工具）從 Crossref 查回來的文獻。\n" +
+             "% 書目是 Crossref 給的，可能缺卷期或頁數，請自己對一次原文頁。\n";
+  return head + list.map(function(x){ return "\n% 由 paper-tool.html 加入，Crossref 查於 " + x.date + "\n" + bibEntry(x.key, x.rec); }).join("");
+}
+function today(){ var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+function addRec(r){
+  if (r.type && r.type !== "journal-article"){
+    setStatus("list-status", "沒有加：這一筆在 Crossref 的類型是「" + r.type + "」，不是期刊文章。打開 https://doi.org/" + r.doi + " 看它是什麼，再決定要不要用。", "err");
+    return null;
+  }
+  var dup = list.filter(function(x){ return x.rec.doi.toLowerCase() === r.doi.toLowerCase(); })[0];
+  if (dup){ setStatus("list-status", "已經有了：" + dup.key, "ok"); renderList(); return dup.key; }
+  var key = nextKey(r);
+  list.push({key: key, rec: r, date: today()});
+  save(); renderList();
+  setStatus("list-status", "加好了：" + key + "（現在 " + list.length + " 篇）。書目可能缺卷期，自己對一次原文頁。", "ok");
+  return key;
+}
+function renderList(){
+  var out = $("list-out"); out.textContent = "";
+  $("list-count").textContent = String(list.length);
+  if (!list.length) out.appendChild(el("p", {cls: "small", text: "還沒有文獻。從上面的搜尋結果或查 DOI 的結果按「加進我的清單」。"}));
+  list.forEach(function(x, i){
+    var rm = el("button", {type: "button", cls: "sub", "data-rm": String(i), "aria-label": "移除 " + x.key, text: "移除"});
+    out.appendChild(el("div", {cls: "card", "data-key": x.key}, [
+      el("h3", {}, [el("code", {text: x.key}), " ", x.rec.title]),
+      el("p", {cls: "meta", text: firstAuthorText(x.rec) + "・" + (x.rec.year || "年份不明") + "・" + (x.rec.journal || "期刊不明") + "・" + volText(x.rec)}),
+      el("div", {cls: "row"}, [rm, el("a", {href: doiLink(x.rec.doi), target: "_blank", rel: "noopener", text: "打開原文頁"})])
+    ]));
+  });
+  $("bib-all").textContent = list.length ? bibFile() : "（清單是空的）";
+}
+$("list-out").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-rm]"); if (!b) return;
+  var gone = list.splice(Number(b.getAttribute("data-rm")), 1)[0];
+  save(); renderList(); if (gone) setStatus("list-status", "移除了 " + gone.key, "");
+});
+function copyText(t, btn, label){
+  var done = function(ok){ btn.textContent = ok ? "已複製" : "請手動選取下面的全文"; setTimeout(function(){ btn.textContent = label; }, 1600); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+  else { try { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); ta.remove(); done(ok); } catch (x) { done(false); } }
+}
+$("copy-bib").addEventListener("click", function(){ if (!list.length){ setStatus("list-status", "清單是空的，先加文獻。", "err"); return; } copyText(bibFile(), this, "整份複製"); });
+$("dl-bib").addEventListener("click", function(){
+  if (!list.length){ setStatus("list-status", "清單是空的，先加文獻。", "err"); return; }
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([bibFile()], {type: "text/plain;charset=utf-8"}));
+  a.download = "refs.bib"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+});
+
+// ---------- 一筆書目的卡片 ----------
+function recCard(r, withAdd, offline){
+  var kids = [
+    offline ? el("p", {cls: "note", text: offlineNote()}) : null,
+    el("h3", {text: r.title || "（沒有題目）"}),
+    el("p", {cls: "meta"}, [el("b", {text: firstAuthorText(r)}), "・" + (r.year || "年份不明") + "・" + (r.journal || "期刊不明")]),
+    el("p", {cls: "meta", text: volText(r) + (r.cited != null ? "・被引用 " + r.cited + " 次" : "")}),
+    el("p", {cls: "meta"}, ["DOI：", el("a", {href: doiLink(r.doi), target: "_blank", rel: "noopener", text: r.doi})])
+  ];
+  if (withAdd === "detail"){              // 查一個 DOI：多給摘要（照 papers.py show 的字）
+    if (r.abstract) kids.push(el("p", {cls: "meta", text: "摘要（" + (offline ? r.abstractSource : "Crossref") + "）：" + r.abstract}));
+    else if (offline) kids.push(el("p", {cls: "meta", text: "摘要：離線候選不附這一篇的摘要（出版社保留權利），請打開 https://doi.org/" + r.doi + " 讀。"}));
+    else kids.push(el("p", {cls: "meta", text: "Crossref 沒有摘要，請打開 https://doi.org/" + r.doi + " 讀"}));
+    if (offline && r.abstract) kids.push(el("p", {cls: "small", text: "出處：https://doi.org/" + r.doi + "；授權：" + (r.license || "（不明）") + (r.licenseUrl ? "（" + r.licenseUrl + "）" : "")}));
+  }
+  if (withAdd){
+    var b = el("button", {type: "button", cls: "sub", text: "加進我的清單"});
+    b.addEventListener("click", function(){ var k = addRec(r); if (k) b.textContent = "已在清單：" + k; });
+    kids.push(el("div", {cls: "row"}, [b]));
+  }
+  return el("div", {cls: "card"}, kids.filter(Boolean));
+}
+
+// ---------- ① 搜尋 ----------
+// 排序：被引用次數多＝在拿到的（最相關的 20 筆）裡照被引用次數由多到少排，一樣多的照原本順序，再取前 rows 筆
+function pick(items, rows, byCited){
+  var list = items.map(function(m, i){ return {m: m, i: i, c: m["is-referenced-by-count"] || 0}; });
+  if (byCited) list.sort(function(a, b){ return b.c - a.c || a.i - b.i; });
+  return list.slice(0, rows).map(function(x){ return x.m; });
+}
+var busy = {search: false, doi: false};
+$("search-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (busy.search) return;
+  var q = $("q").value.trim(), rows = $("rows").value === "10" ? 10 : 5, byCited = $("sort").value === "cited";
+  var ask = byCited ? 20 : rows;
+  if (!q){ setStatus("search-status", "請先打英文關鍵字。", "err"); return; }
+  if (/[\u3400-\u9fff]/.test(q)){ setStatus("search-status", "Crossref 的書目幾乎都是英文，請改用英文關鍵字（例如 sleep college students）。", "err"); return; }
+  busy.search = true; $("search-btn").disabled = true; $("search-out").textContent = "";
+  var url = CROSSREF + "?query.bibliographic=" + encodeURIComponent(q) + "&filter=type:journal-article&rows=" + ask +
+    "&select=DOI,title,author,issued,published,container-title,is-referenced-by-count,volume,issue,page,article-number,type";
+  getRetry(url, "search-status").then(function(res){
+    if (res.status !== 200 || !res.json || !res.json.message){
+      var off = unreachable(res) ? pick(offlineSearch(q, ask), rows, byCited) : [];
+      if (!off.length){
+        var hint = unreachable(res) && OFFLINE.works.length ? " 離線候選裡也沒有對得上的；離線候選只有這幾個題目：" +
+          OFFLINE.topics.map(function(t){ return t.name + "（搜尋字：" + t.query + "）"; }).join("；") + "。" : "";
+        setStatus("search-status", failText(res) + hint, "err"); return;
+      }
+      off.forEach(function(m, i){
+        var c = recCard(toRec(m), true, true);
+        c.insertBefore(el("p", {cls: "small", text: "離線候選 " + (i + 1)}), c.firstChild);
+        $("search-out").appendChild(c);
+      });
+      setStatus("search-status", failText(res) + " 下面先列 " + off.length + " 筆離線候選：" + offlineNote(), "err");
+      return;
+    }
+    var items = pick(res.json.message.items || [], rows, byCited);
+    if (!items.length){ setStatus("search-status", "沒有找到。換別的英文關鍵字，或少打幾個字。", "err"); return; }
+    items.forEach(function(m, i){
+      var c = recCard(toRec(m), true);
+      c.insertBefore(el("p", {cls: "small", text: "候選 " + (i + 1)}), c.firstChild);
+      $("search-out").appendChild(c);
+    });
+    setStatus("search-status", "找到 " + items.length + " 筆候選（Crossref" + (byCited ? "，最相關 20 筆裡照被引用次數排" : "，照相關度") + "）。不代表相關；被引用 0 次、沒聽過的期刊要小心，加之前先打開 DOI 讀摘要。", "ok");
+  }).then(function(){ busy.search = false; $("search-btn").disabled = false; });
+});
+
+// ---------- ② 查一個 DOI ----------
+// 回傳 {kind: "found", rec} | {kind: "handle-only"} | {kind: "none"} | {kind: "fail", text}
+function lookup(doi, statusId){
+  return getRetry(CROSSREF + "/" + doiPath(doi), statusId).then(function(res){
+    if (res.status === 200 && res.json && res.json.message) return {kind: "found", rec: toRec(res.json.message)};
+    if (res.status !== 404){
+      var off = unreachable(res) ? offlineFind(doi) : null;
+      if (off) return {kind: "found", rec: toRec(off), offline: true, text: failText(res)};
+      var nf = unreachable(res) ? OFFLINE.notFound[doi.toLowerCase()] : null;
+      if (nf) return {kind: "none", offline: true, text: failText(res) + " 改看離線紀錄：" + nf + "。"};
+      return {kind: "fail", text: failText(res)};
+    }
+    setStatus(statusId, "Crossref 沒有這一篇，再問 doi.org…", "busy");
+    return get(HANDLE + doiPath(doi), statusId).then(function(h){
+      if (h.status === 200 && h.json && h.json.responseCode === 1) return {kind: "handle-only"};
+      if (h.status === 404 || (h.json && h.json.responseCode === 100)) return {kind: "none"};
+      return {kind: "fail", text: "Crossref 沒有這一篇；doi.org " + (h.status === 0 ? "連不上" : "回了代碼 " + h.status) + "，沒辦法確定。請手動到 https://doi.org/ 貼 DOI 確認。"};
+    });
+  });
+}
+var NONE = "查不到這個 DOI（Crossref 與 doi.org 都沒有）。很可能是編的或打錯。";
+var HANDLE_ONLY = "這個 DOI 存在（doi.org 有登記），但不是 Crossref 的期刊文章，可能是資料集、報告或別的東西。打開 https://doi.org/ 看它到底是什麼，再決定能不能引用。";
+$("doi-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (busy.doi) return;
+  var doi = normDoi($("doi").value), out = $("doi-out");
+  out.textContent = "";
+  if (!/^10\.\d{4,9}\/\S+$/.test(doi)){ setStatus("doi-status", "這看起來不像 DOI。DOI 長得像 10.1038/s41539-019-0055-z（10. 開頭、中間有一條斜線）。", "err"); return; }
+  busy.doi = true; $("doi-btn").disabled = true;
+  lookup(doi, "doi-status").then(function(r){
+    if (r.kind === "found"){
+      out.appendChild(recCard(r.rec, "detail", r.offline));
+      if (r.offline) setStatus("doi-status", r.text + " 這一篇在離線候選裡，下面是離線資料。", "err");
+      else setStatus("doi-status", "查到了（Crossref）。對一下題目、第一作者、年份。", "ok");
+    }
+    else if (r.kind === "handle-only") setStatus("doi-status", HANDLE_ONLY, "err");
+    else if (r.kind === "none") setStatus("doi-status", (r.offline ? r.text + " " : "") + NONE, "err");
+    else setStatus("doi-status", r.text, "err");
+  }).then(function(){ busy.doi = false; $("doi-btn").disabled = false; });
+});
+
+// ---------- 練習 1 的五篇（照 練習/AI給的文獻清單.txt） ----------
+var PRACTICE = [
+  {n: 1, author: "Okano, K. 等 5 位", year: "2019", title: "Sleep quality, duration, and consistency are associated with better academic performance in college students", journal: "npj Science of Learning, 4, 16", doi: "10.1038/s41539-019-0055-z"},
+  {n: 2, author: "Chen, L., & Wang, Y.", year: "2019", title: "Sleep duration and exam performance among Taiwanese university students", journal: "Journal of American College Health, 67(5), 401-409", doi: "10.1080/07448481.2019.9912345"},
+  {n: 3, author: "Creswell, J. D. 等", year: "2023", title: "Nightly sleep duration predicts grade point average in the first year of college", journal: "Proceedings of the National Academy of Sciences, 120(8), e2209123120", doi: "10.1073/pnas.2209123120"},
+  {n: 4, author: "Smith, J., & Lee, K.", year: "2018", title: "The effect of sleep on GPA: A meta-analysis of 50 studies", journal: "Sleep Medicine Reviews, 40, 1-12", doi: "10.1016/j.smrv.2018.99.001"},
+  {n: 5, author: "Okano, K. 等", year: "2021", title: "Sleep consistency and grades in college chemistry", journal: "npj Science of Learning, 6, 3", doi: "10.1038/s41539-019-0055-z"}
+];
+function dl(pairs){ var d = el("dl"); pairs.forEach(function(p){ d.appendChild(el("dt", {text: p[0]})); d.appendChild(el("dd", {text: p[1]})); }); return d; }
+PRACTICE.forEach(function(p){
+  var status = el("p", {cls: "status", role: "status", "aria-live": "polite", id: "pst-" + p.n});
+  var right = el("div", {"data-found": String(p.n)}, [el("h4", {text: "查到的"}), el("p", {cls: "small", text: "還沒查。按「查這一篇」。"})]);
+  var btn = el("button", {type: "button", text: "查這一篇", "data-practice": String(p.n)});
+  var li = el("li", {cls: "card", id: "practice-" + p.n}, [
+    el("h3", {text: "第 " + p.n + " 篇　DOI " + p.doi}),
+    el("div", {cls: "row"}, [btn]),
+    status,
+    el("div", {cls: "pair"}, [
+      el("div", {}, [el("h4", {text: "清單寫的"}), dl([["題目", p.title], ["第一作者", p.author], ["年份", p.year], ["期刊、卷期頁", p.journal]])]),
+      right
+    ])
+  ]);
+  $("practice").appendChild(li);
+  var running = false;
+  btn.addEventListener("click", function(){
+    if (running) return;
+    running = true; btn.disabled = true;
+    lookup(p.doi, "pst-" + p.n).then(function(r){
+      right.textContent = ""; right.appendChild(el("h4", {text: "查到的"}));
+      if (r.kind === "found"){
+        var rec = r.rec;
+        if (r.offline) right.appendChild(el("p", {cls: "note", text: offlineNote()}));
+        right.appendChild(dl([["題目", rec.title], ["第一作者", rec.authors.length ? nameOf(rec.authors[0]) + (rec.authors.length > 1 ? "（共 " + rec.authors.length + " 位）" : "") : "（沒有）"],
+                              ["年份", rec.year], ["期刊、卷期頁", rec.journal + "，" + volText(rec)]]));
+        right.appendChild(el("p", {cls: "small"}, [el("a", {href: doiLink(rec.doi), target: "_blank", rel: "noopener", text: "打開原文頁"})]));
+        setStatus("pst-" + p.n, (r.offline ? "連不上 Crossref，用離線候選。" : "查到了。") + "左右比一比：題目、第一作者、年份一樣嗎？", r.offline ? "err" : "ok");
+      } else if (r.kind === "none"){
+        if (r.offline) right.appendChild(el("p", {cls: "note", text: r.text + offlineNote()}));
+        right.appendChild(el("p", {cls: "verdict", text: NONE}));
+        setStatus("pst-" + p.n, "兩邊都沒有。", "err");
+      } else if (r.kind === "handle-only"){
+        right.appendChild(el("p", {cls: "verdict mid", text: HANDLE_ONLY}));
+        setStatus("pst-" + p.n, "doi.org 有、Crossref 沒有。", "err");
+      } else {
+        right.appendChild(el("p", {cls: "verdict mid", text: r.text}));
+        setStatus("pst-" + p.n, "這次沒查成。", "err");
+      }
+    }).then(function(){ running = false; btn.disabled = false; });
+  });
+});
+
+renderList();
+window.W13PaperTool = {plain: plain, offlineSearch: offlineSearch, pick: pick, normDoi: normDoi, toRec: toRec, bibEntry: bibEntry, keyBase: keyBase, bibFile: bibFile, fixCase: fixCase,
+  list: function(){ return list; }};
+})();
+</script>
+</body>
+</html>

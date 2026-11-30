@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 學生步驟｜把工具接到 AI 上寫小論文</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5E7676;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#D9A441; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --dark:#062524; --red:#B4553F; --red-tint:#F7E4DE; --violet:#5B4B9A; --violet-tint:#ECE8F7;
+  --term-bg:#133E34; --term-ink:#F4F6ED; --out-bg:#F3F6F5; --out-ink:#1B3433;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Heiti TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","SF Mono",Menlo,"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+    --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --dark:#041716; --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+    --term-bg:#071F1A; --term-ink:#E6F2F2; --out-bg:#0D1F1F; --out-ink:#D5E6E5; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+  --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --dark:#041716; --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+  --term-bg:#071F1A; --term-ink:#E6F2F2; --out-bg:#0D1F1F; --out-ink:#D5E6E5; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16.5px;line-height:1.8}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}
+main{max-width:900px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:var(--dark);color:#E6F2F2;padding:26px 0 20px}
+header.hero .in{max-width:900px;margin:0 auto;padding:0 16px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.25;margin:6px 0 10px;font-weight:900}
+.hero p{margin:6px 0;color:#BFD6D5}
+.hero nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.hero nav a{color:#F3D08A}
+.hero code{background:rgba(255,255,255,.12);color:#F4F6ED}
+h2{font-size:clamp(21px,3.4vw,26px);line-height:1.4;margin:0 0 6px}
+h3{font-size:18px;margin:22px 0 4px}
+section.sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:20px 0;scroll-margin-top:64px}
+.goal{margin:2px 0 4px;font-weight:700}
+.why{margin:2px 0 10px;color:var(--ink-soft)}
+.small{font-size:14.5px;color:var(--mist)}
+.progress{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.progress .in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{flex:1 1 160px;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.progress .lbl{font-weight:800;font-size:14.5px;white-space:nowrap}
+.progress .toc{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:14px}
+.progress .toc a{text-decoration:none}
+.btn{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:4px 10px;font-size:14px;line-height:1.4}
+.box{position:relative;margin:8px 0 10px}
+pre{margin:0;white-space:pre;overflow-x:auto;border-radius:10px;padding:12px 14px;font:15px/1.65 var(--mono);font-variant-ligatures:none}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-variant-ligatures:none;font-size:.92em;background:var(--surface-2);color:var(--ink);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+pre.cmd{background:var(--term-bg);color:var(--term-ink);padding-top:34px}
+pre.cmd::before{position:absolute;left:14px;right:84px;top:8px;font:700 13px/1.4 var(--zh);letter-spacing:.05em;color:#A8D8C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+pre.cmd[data-where="agent"]::before{content:"路線 A：貼給 AI agent";color:#F1D58F}
+pre.cmd[data-where="chat"]::before{content:"路線 B：貼給聊天 AI";color:#C9B8FF}
+pre.cmd[data-where="rules"]::before{content:"路線 B：第一句先貼這段規則";color:#C9B8FF}
+.pick{display:inline-block;margin:6px 0 0;padding:1px 10px;border-radius:7px;background:var(--gold-tint);color:var(--gold-deep);font-weight:800;font-size:14px}
+pre.cmd[data-where="term"]::before{content:"指令（agent 會幫你跑）"}
+pre.cmd[data-where="url"]::before{content:"貼到瀏覽器網址列"}
+pre.out{background:var(--out-bg);color:var(--out-ink);border:2px dashed var(--line);padding-top:30px}
+pre.out::before{content:"你應該看到（例）——不用打";position:absolute;left:14px;top:6px;font:700 13px/1.4 var(--zh);color:var(--mist)}
+.copy{position:absolute;right:8px;top:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:1px 10px;font-size:13px}
+ol.steps{padding-left:0;list-style:none;counter-reset:st;margin:8px 0}
+ol.steps > li{counter-increment:st;position:relative;padding:4px 0 6px 40px;margin:6px 0}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--teal-tint);color:var(--teal);font-weight:900;display:grid;place-items:center;font-size:15px}
+ol.steps > li > p{margin:2px 0}
+.lab{display:inline-block;margin-right:8px;padding:0 8px;border-radius:7px;font-size:13px;font-weight:800;letter-spacing:.04em;line-height:1.6;vertical-align:1px}
+.do-l{background:var(--teal-tint);color:var(--teal)}
+.type-l{background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line)}
+.see-l{background:var(--gold-tint);color:var(--gold-deep)}
+.dur{display:inline-block;margin-left:8px;padding:0 8px;border-radius:7px;background:var(--violet-tint);color:var(--violet);font-size:13.5px;font-weight:700}
+.dur::before{content:"⏱ "}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 2px;padding:10px 14px;border-radius:12px;background:var(--teal-tint);border:1px solid var(--teal);font-weight:700}
+.check input{width:22px;height:22px;margin-top:3px;flex:0 0 auto;accent-color:var(--teal)}
+.check.done{opacity:.75}
+.check > span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.note{padding:10px 14px;border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.warn{padding:10px 14px;border-left:4px solid var(--red);background:var(--red-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.seelist p{margin:2px 0}
+.fill{padding:8px 14px;border:1px dashed var(--teal);background:var(--surface-2);border-radius:10px;margin:8px 0;font-size:15.5px}
+.fill > b:first-child{color:var(--teal)}
+.fill p{margin:3px 0}
+pre.out mark{background:var(--gold-tint);color:var(--gold-deep);outline:2px solid var(--gold);border-radius:3px}
+#topics-table{min-width:880px}
+#topics-table td:first-child code{white-space:nowrap}
+.late{padding:10px 14px;border-left:4px solid var(--violet);background:var(--violet-tint);border-radius:0 10px 10px 0;margin:12px 0}
+.late > b:first-child{color:var(--violet)}
+.musts{border:2px solid var(--red);border-radius:16px;padding:12px 16px 6px;margin:14px 0;background:var(--red-tint)}
+.musts h3{margin:0 0 6px;color:var(--red);font-size:18px}
+.musts ol{margin:0;padding-left:0;list-style:none;counter-reset:m}
+.musts li{counter-increment:m;position:relative;padding:2px 0 8px 36px}
+.musts li::before{content:counter(m);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--surface);font-weight:900;display:grid;place-items:center;font-size:14px}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:10px 0;background:var(--surface)}
+details > summary{cursor:pointer;font-weight:700;padding:4px 0}
+details.stuck > summary::before{content:"卡住了　";color:var(--red)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.pipe div{border:2px solid var(--line);border-radius:12px;padding:8px 8px;background:var(--surface-2);font-size:14px;line-height:1.5;text-align:center;min-width:0;overflow-wrap:anywhere}
+.pipe b{display:block;font-size:15.5px;color:var(--teal)}
+.pipe div.ai{border-color:var(--gold)}
+.pipe div.ai b{color:var(--gold-deep)}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.routes > div{border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--surface-2)}
+.routes h4{margin:0 0 4px;font-size:17px}
+.routes .a{border-color:var(--teal)} .routes .a h4{color:var(--teal)}
+.routes .b{border-color:var(--violet)} .routes .b h4{color:var(--violet)}
+.routes p{margin:4px 0;font-size:15px}
+.search{width:100%;padding:8px 12px;border:2px solid var(--teal);border-radius:10px;background:var(--surface);font-size:16px}
+.nomatch{display:none;margin:8px 0;color:var(--red);font-weight:700}
+.part{margin:34px 0 -4px;padding:12px 18px;border-radius:16px;background:var(--dark);color:#E6F2F2;scroll-margin-top:64px}
+.part b{display:block;color:var(--gold);font-size:13px;letter-spacing:.12em}
+.part span{display:block;font-size:clamp(19px,3vw,23px);font-weight:900;line-height:1.4}
+footer{margin:30px 0 0;color:var(--mist);font-size:14px}
+.theme{position:fixed;right:12px;bottom:12px;z-index:6}
+@media (max-width:640px){
+  section.sec{padding:16px 14px}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .routes{grid-template-columns:minmax(0,1fr)}
+  pre{font-size:14px;padding:10px 12px}
+  pre.cmd{padding-top:32px}
+  ol.steps > li{padding-left:34px}
+  .musts li{padding-left:32px}
+  .progress .toc{display:none}
+}
+@media print{
+  .progress,.copy,.search,.theme{display:none}
+  header.hero{background:none;color:#000}
+  .hero p{color:#333}
+  section.sec{border:0;padding:0}
+  details > *{display:block}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="kicker">資訊科技與應用　WEEK 13　學生步驟</div>
+  <h1>把工具接到 AI 上：<br>從空的資料夾做出一篇小論文</h1>
+  <p>AA 11/30（一）、AB 12/01（二）16:10–18:00，E403。上週你用手做了 Zotero 和 gnuplot；這週把寫論文會用到的工具全部接到 AI 上，從一篇空白的論文開始：<b>用工具搜文獻、加文獻、做練習資料、編成 PDF</b>，再請 AI 一次寫一節。</p>
+  <p>今天最重要的不是 AI 寫得多快，而是你看得出「這一步是哪個工具做的」，而且抓得到 AI 哪裡錯。原則照舊：畫面說成功不算，你親眼核對過才算。</p>
+  <nav><a href="concept.html">基礎知識互動頁</a><a href="cheatsheet.html">小抄（A4 兩頁）</a><a href="deck.html">投影片</a><a href="paper-tool.html">搜文獻小工具</a><a href="data-tool.html">練習資料小工具</a><a href="#faq">卡關總表</a></nav>
+</div></header>
+
+<div class="progress" aria-label="進度"><div class="in">
+  <span class="lbl" id="plbl">完成 0／0</span>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span>
+  <span class="toc"><a href="#how">怎麼讀</a><a href="#s0">0 準備</a><a href="#demo">示範</a><a href="#p1">1 裝工具</a><a href="#p2">2 文獻</a><a href="#p3">3 資料</a><a href="#p4">4 寫＋抓錯</a><a href="#wrap">交件</a><a href="#faq">卡住了</a><a href="#basics">基礎</a><a href="#terms">名詞</a></span>
+  <button type="button" class="btn" id="preset">清除勾選</button>
+</div></div>
+
+<main>
+
+<section class="sec" id="how">
+  <h2>怎麼讀這一頁：今天在做什麼</h2>
+  <p>你會拿到一個「<b>預設資料夾</b>」（資料夾名叫 <code>w13-paper-kit</code>）：寫論文要用的工具都放在裡面，打開以後請 AI 照說明把缺的工具裝好，就能從一篇空白的論文開始做。</p>
+  <p>今天會碰到兩個不一樣的東西，先分清楚：<b>示範論文</b>是老師寫好的一整篇（大學生的睡眠時間與考試成績，接上週，r = 0.74），給你看完整的樣子、每一節不會寫時拿來對照；<b>現成題目</b>是你從空白論文開始時選的題目，預設是「每天滑手機的時間與睡眠時數」（老師用同一個種子 20261130 做出來 r = -0.16）。你也可以自己訂題目。</p>
+  <p>AI 自己不會查資料庫、不會算統計、不會畫圖。它能做的是<b>叫工具去做</b>：在終端機打一行指令（這叫命令列，CLI），或直接呼叫登記在它身上的工具（這叫 MCP）。今天每一步，你都要說得出「這是哪個工具做的」。</p>
+
+  <h3>從空的到 PDF：一條管線</h3>
+  <div class="pipe" aria-label="管線">
+    <div><b>① 檢查工具</b><code>doctor.py</code> 列出缺什麼</div>
+    <div><b>② 開空白論文</b><code>new_paper.py</code>，文獻 0 篇</div>
+    <div><b>③ 搜文獻</b><code>papers.py search</code> 去 Crossref 找候選</div>
+    <div><b>④ 讀摘要、加文獻</b><code>papers.py show</code> 讀摘要，<code>add</code> 查得到才加進 <code>refs.bib</code></div>
+    <div><b>⑤ 做練習資料</b><code>make_data.py</code>，不是真的調查</div>
+    <div><b>⑥ 編 PDF</b><code>build.py</code>：算數字、畫圖、排版</div>
+    <div class="ai"><b>⑦ 寫文字</b>AI 一次寫一節</div>
+    <div class="ai"><b>⑧ 你核對</b>抓錯三問</div>
+  </div>
+  <p class="small">⑦ 以前都是工具做的，AI 只是幫你下指令；⑦ 是 AI 自己寫的字，所以 ⑧ 一定要你自己來。<a href="concept.html#c2">互動：點每一步看是哪個工具</a></p>
+
+  <h3>工具接線表：這一步是哪個工具做的、AI 怎麼叫到它</h3>
+  <p>先講三個詞。<b>agent</b>：會自己讀檔、跑指令的 AI，像 Codex、Claude、Antigravity（網頁上的聊天 AI 不會跑指令）。<b>命令列</b>：用打字叫程式做事的地方（終端機）；今天是 agent 幫你打，你不用自己打。表上寫「build 會叫」的意思是：你說一句 build，它會照順序叫算數字、畫圖、排版這幾個工具。</p>
+  <div class="tw"><table id="wire-table">
+    <tr><th>要做的事</th><th>哪個工具</th><th>AI 怎麼叫到它</th></tr>
+    <tr><td>檢查工具齊不齊</td><td><code>tools/doctor.py</code></td><td>命令列：<code>uv run tools/doctor.py</code></td></tr>
+    <tr><td>搜文獻、查 DOI、加文獻、核對</td><td><code>tools/papers.py</code>，它去問 Crossref（公開的學術書目資料庫）</td><td>命令列：<code>uv run tools/papers.py search／show／add／check</code>；也可以用 MCP</td></tr>
+    <tr><td>開一篇空白的論文</td><td><code>tools/new_paper.py</code></td><td>命令列：<code>uv run tools/new_paper.py …</code></td></tr>
+    <tr><td>做練習資料</td><td><code>source/make_data.py</code></td><td>命令列：<code>uv run source/make_data.py --seed …</code>；也可以用 MCP</td></tr>
+    <tr><td>算數字</td><td><code>source/analyze.py</code></td><td>不用叫，build 會叫</td></tr>
+    <tr><td>畫圖</td><td>gnuplot</td><td>不用叫，build 會叫</td></tr>
+    <tr><td>排版成 PDF</td><td>xelatex＋bibtex（沒有就上傳 Overleaf）</td><td>命令列：<code>uv run build.py</code></td></tr>
+    <tr><td>跑 Python</td><td>uv（它會自己準備 Python）</td><td>上面每一行開頭的 <code>uv run</code></td></tr>
+    <tr><td>同一批工具的 MCP 版</td><td><code>tools/paper_mcp.py</code>（名字叫 <code>paper-kit</code>）</td><td>MCP：工具名 <code>doctor</code>、<code>search_papers</code>、<code>show_paper</code>、<code>add_paper</code>、<code>check_refs</code>、<code>make_data</code>、<code>build_paper</code></td></tr>
+  </table></div>
+  <p class="small">命令列和 MCP 接的是同一批程式，結果一樣。今天主線走命令列（每個 AI agent 都能用），MCP 是選做。</p>
+
+  <div class="musts" id="musts">
+    <h3>今天一定要記住的五件事</h3>
+    <ol>
+      <li><b>AI 憑記憶給的文獻，要用工具查。</b>它很會編出「看起來很像真的」的論文，DOI 一查就露餡。</li>
+      <li><b>文獻只能經過工具加。</b>用 <code>papers.py add</code> 加，Crossref 查得到才加得進去；不手寫、不叫 AI 寫 <code>refs.bib</code>。</li>
+      <li><b>數字只用代號。</b>論文裡的 r、p、平均都寫成 <code>\Rval</code>、<code>\Pval</code> 這樣，不准自己打。</li>
+      <li><b>數字會自動更新，解讀不會。</b>資料一換，數字跟著換，但「兩者呈正相關」那句話不會自己改。</li>
+      <li><b>練習資料要講清楚。</b>不可以寫成「我們調查了某某學校的學生」；相關也不寫成因果。</li>
+    </ol>
+  </div>
+
+  <h3>兩條路線，最後都交 PDF（先選一條）</h3>
+  <div class="routes">
+    <div class="a"><h4>路線 A：自己筆電有 AI agent</h4><p>Codex、Claude、Antigravity 其中一個，能在資料夾裡改檔、跑指令。</p><p>agent 幫你裝工具、跑工具；這台沒有 LaTeX 也沒關係，最後上傳 Overleaf 編。</p></div>
+    <div class="b"><h4>路線 B：教室電腦（不能裝東西）</h4><p>用 Overleaf＋兩個網頁小工具（<a href="paper-tool.html">搜文獻</a>、<a href="data-tool.html">練習資料</a>）＋聊天 AI。</p><p>網頁小工具代替命令列的工具；聊天 AI 寫文字，你貼回 Overleaf、自己按 Recompile。</p></div>
+  </div>
+  <p class="small">下面每一步分四欄：<b class="lab do-l">做什麼</b><b class="lab type-l">說什麼按什麼</b><b class="lab see-l">應該看到</b><span class="dur">多久</span>。深綠框是要複製的（右上角有複製鈕），虛線框是「你應該看到」的樣子，不用打。「多久」寫「課堂排」的是上課分給這一步的時間；寫「指令本身 N 秒」的是老師 11/30 在自己的 Mac 上量的程式執行時間，agent 讀、想、回覆還要另外加，那段還沒量；寫「還沒量」的是還沒實際計時。</p>
+</section>
+
+<section class="sec" id="s0">
+  <h2>0　準備（16:10，開場時就做）</h2>
+  <p class="goal">目標：拿到預設資料夾（路線 A）或登入 Overleaf（路線 B）。</p>
+  <h3>路線 A（自己筆電）</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>下載預設資料夾，解壓縮到一個好找的地方（例如桌面）。<span class="dur">課堂排 2 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>點 <a href="starter/w13-paper-kit.zip">w13-paper-kit.zip</a> 下載 → 右鍵「全部解壓縮」（Mac 點兩下）。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>一個 <code>w13-paper-kit</code> 資料夾，裡面有 <code>README.md</code>、<code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>GEMINI.md</code>、<code>SETUP.md</code>、<code>WORKFLOW.md</code>、<code>給AI的話.txt</code>、<code>build.py</code>、<code>source</code>、<code>tools</code>、<code>練習</code>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>用你的 agent 打開<b>這個資料夾</b>（不是它的上一層）。<span class="dur">課堂排 1 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>Codex、Claude Code：在這個資料夾開終端機再啟動（Windows：在資料夾裡的空白處按右鍵，選「在終端機中開啟」；Mac：開「終端機」，打 <code>cd</code> 和一個空格，把資料夾拖進視窗，按 Enter），再打 <code>codex</code> 或 <code>claude</code>；Antigravity：「開啟資料夾」選它。今天要貼的話全部在 <code>給AI的話.txt</code>，也都在這一頁。</p>
+      <p class="small">任何 agent 都可以：Codex、Claude、Antigravity、Gemini 打開這個資料夾，都會讀到同一份規則（<code>AGENTS.md</code>；<code>CLAUDE.md</code>、<code>GEMINI.md</code> 只是叫它去讀 <code>AGENTS.md</code>）。<code>SETUP.md</code> 是給 AI 的安裝說明，<code>WORKFLOW.md</code> 是從裝工具到交 PDF 的逐步流程，<code>README.md</code> 是給你看的說明。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>agent 的畫面上寫著目前的資料夾是 <code>w13-paper-kit</code>。下一步在第 1 部分。</p></li>
+  </ol>
+  <h3>路線 B（教室電腦）</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>下載 Overleaf 用的示範包，登入 Overleaf（W11 開過帳號）。<span class="dur">課堂排 2 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>點 <a href="starter/w13-overleaf.zip">w13-overleaf.zip</a> 下載（<b>不用解壓縮</b>）→ 開 Overleaf 登入。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>下載資料夾裡有 <code>w13-overleaf.zip</code>；Overleaf 顯示你的專案清單。</p></li>
+  </ol>
+  <label class="check"><input type="checkbox" data-ck="s0"><span>A：agent 開在 w13-paper-kit 資料夾裡；B：Overleaf 登入了、zip 下載好了。</span></label>
+</section>
+
+<section class="sec" id="demo">
+  <h2>示範　看老師從空的開始（16:18，17 分）</h2>
+  <p class="goal">目標：看懂每一步是哪個工具做的，等一下你自己做一次。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>看老師跑工具檢查，讀那張表。<span class="dur">指令本身 1.4–1.9 秒</span></p>
+      <div class="box"><pre class="cmd" data-where="term">uv run tools/doctor.py</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>一列一樣工具：必要還是選配、有沒有、版本、缺了怎麼補。最後一行是 <code>DOCTOR OK …</code>（老師的 Mac 缺一樣選配：Zotero 沒開，所以是 <code>optional_missing=1</code>）。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>看老師開一篇空白的論文（預設的現成題目：滑手機與睡眠）。<span class="dur">指令本身 0.1 秒</span></p>
+      <div class="box"><pre class="out wrap">NEW OK title=每天滑手機的時間與睡眠時數 refs=0</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>原本的示範論文被收進 <code>示範/</code>，<code>source/</code> 換成空白骨架：<code>refs.bib</code> 0 篇、各節只有「（待寫）」。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>看老師請 AI 用工具搜文獻、選三篇、加進來、核對。<span class="dur">每個指令本身約 1 秒</span></p>
+      <p class="see"><b class="lab see-l">應該看到</b>AI 沒有自己列文獻，而是跑 <code>papers.py search</code>，把 Crossref 回來的清單原樣貼出來；老師選了以後，每一篇都經過 <code>papers.py add</code>，最後 <code>papers.py check</code> 全部對得上。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>看老師做練習資料、編第一版。<span class="dur">build 本身約 3–6 秒</span></p>
+      <div class="box"><pre class="out wrap">BUILD OK pdf=output/main.pdf pages=2 cites=0 refs=3 hand_numbers=0 overleaf=output/overleaf.zip</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>PDF 有表 1、圖 1、練習資料聲明，前言、討論這些節還是「（待寫）」。<code>cites=0</code>＝論文裡還沒有引用任何一篇，所以參考文獻還不會出現；等前言寫了 <code>\cite{}</code> 才有。這就是你等一下要做到的樣子。</p></li>
+  </ol>
+  <details><summary>想在自己電腦先看一遍（選做）：讓 agent 一路做到第一版 PDF</summary>
+    <p>這句就是老師示範用的。它會照預設資料夾的 <code>WORKFLOW.md</code> 從頭做，只在選文獻時停下來問你。做完你就有一份第一版 PDF，可以對照著讀；要自己做的時候，重新解壓一份預設資料夾再從第 1 部分開始。</p>
+    <div class="box"><pre class="cmd wrap" data-where="agent">請讀 AGENTS.md、SETUP.md、WORKFLOW.md，照 WORKFLOW.md〈老師示範〉那一節從頭做到第一版 PDF。題目用預設的；文獻搜到以後先把候選和摘要給我看，我選了才加；其他步驟不用每一步問我。做完給我一張表：每一步的指令、最後一行、產出的檔。</pre></div>
+    <p class="small"><span class="dur">還沒量</span></p>
+  </details>
+  <label class="check"><input type="checkbox" data-ck="demo"><span>我說得出：示範裡的文獻是哪個工具找來、哪個工具加進去的。</span></label>
+</section>
+
+<div class="part" id="part1"><b>第一部分　16:35–16:55（20 分）</b><span>裝工具、接線：讓 AI 叫得到每一樣工具</span></div>
+
+<section class="sec" id="p1">
+  <h2>1　裝工具、接線</h2>
+  <p class="goal">目標：A 做到 <code>DOCTOR OK</code>，再編出示範 PDF；B 在 Overleaf 編出示範 PDF，兩個網頁小工具都打得開。</p>
+  <p class="why">AI agent 要「叫得到」工具，工具得先裝在這台電腦上。預設資料夾裡的 <code>SETUP.md</code> 是寫給 AI 讀的安裝說明：它會先檢查、告訴你缺什麼，你同意才裝。</p>
+  <div class="note"><b>「最後一行」在哪裡看</b>：agent 跑完一個指令，回覆裡會有一段指令的輸出（通常是灰底或等寬字）；那一段工具印出來的<b>最後一整行</b>就是總結。今天會看到的幾種：<code>DOCTOR OK …</code>／<code>DOCTOR NEED …</code>、<code>NEW OK …</code>／<code>NEW SKIP: …</code>、<code>SEARCH OK …</code>、<code>SHOW OK …</code>／<code>SHOW OTHER …</code>／<code>SHOW FAILED: …</code>、<code>ADD OK …</code>／<code>ADD SKIP: …</code>／<code>ADD FAILED: …</code>、<code>CHECK OK …</code>／<code>CHECK FAILED …</code>／<code>CHECK SKIPPED: …</code>、<code>BUILD OK …</code>／<code>BUILD FAILED: …</code>；做練習資料那支印的是「做好了：……這是練習資料，不是真的調查。」。下面是老師 11/30 跑示範 build 的最後一行：
+    <div class="box"><pre class="out wrap"><mark>BUILD OK pdf=output/main.pdf pages=3 cites=4 refs=4 hand_numbers=0 overleaf=output/overleaf.zip</mark></pre></div>
+    AI 用自己的話說「做好了」不算，它自己打一行「OK」也不算：agent 畫面上會有一塊「執行了什麼指令、印了什麼」的框（各家長得不一樣），這一行要在那個框裡看到才算；懷疑就請它再跑一次、貼出整段輸出。「報到那一行」則是 <code>AGENTS.md</code> 規定 AI 讀完規則後先講的那一句：「我讀過 AGENTS.md 了，這是 w13-paper-kit。」</div>
+  <h3>路線 A</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>貼第一句話（貼在你那個 agent 的對話框，就是平常打字問它的地方），讓 agent 讀規則、檢查工具。<span class="dur">doctor 本身 1.4–1.9 秒；裝工具還沒量（課堂排 10 分）</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請先讀這個資料夾的 AGENTS.md、SETUP.md、WORKFLOW.md。讀完先照 AGENTS.md 回一行報到，再照 SETUP.md 檢查這台電腦的工具：缺的先告訴我要裝什麼、多大，我同意才裝。裝好後執行 uv run tools/doctor.py，把整張表和最後一行給我看。</pre></div>
+      <div class="see seelist"><p><b class="lab see-l">應該看到</b>它先回「我讀過 AGENTS.md 了，這是 w13-paper-kit。」，再告訴你缺哪幾樣、要不要裝。</p>
+        <p>你回「可以」它才裝（Windows 用 winget、Mac 用 Homebrew）。<b>怎麼判斷要不要同意</b>：先認識三個名字——uv＝幫你準備 Python 的工具；gnuplot＝畫圖的程式；TeX（xelatex）＝把論文排成 PDF 的軟體，沒有也沒關係（改上傳 Overleaf 排）。看它列的是不是 uv、gnuplot（或你自己說要的 TeX）這幾樣，來源是不是 winget 或 Homebrew；是就說可以，不是（例如要你下載不知名的安裝檔、裝別的東西）就說不要，舉手問。跳出「使用者帳戶控制」或要密碼的視窗，<b>你自己按</b>，密碼不要告訴 AI。最後它貼出 doctor 的表，最後一行是：</p></div>
+      <div class="box"><pre class="out wrap">狀態  工具             必要/選配  版本或原因
+有    uv               必要       uv 0.9.13 (Homebrew 2025-11-26)
+有    Python           必要       Python 3.13.9（&lt;暫存&gt;/final/從空的 示範 1130/w13-paper-kit/.venv/bin/python）
+有    gnuplot          必要       gnuplot 6.0 patchlevel 5；有 pngcairo
+有    xelatex          選配       XeTeX 3.141592653-2.6-0.999997 (TeX Live 2025)
+有    bibtex           選配       BibTeX 0.99d (TeX Live 2025)
+有    連得到 Crossref     選配       HTTP 200
+有    連得到 doi.org      選配       HTTP 200
+有    .mcp.json        選配       在，裡面有 paper-kit
+缺    Zotero 開著        選配       沒開或沒裝（選配）
+                                 缺了怎麼補：要用 Zotero 存文獻就把 Zotero 打開；不用也能做完
+這台可以直接編出 PDF。
+<mark>DOCTOR OK need=0 optional_missing=1</mark></pre></div>
+      <p class="small">上面是老師 11/30 在 Mac 上的表（<code>&lt;暫存&gt;</code> 是老師的資料夾位置）。第一欄「有／缺」；第三欄「必要」的三樣缺一樣就做不下去，「選配」的缺了也能做完，缺的那一列下面會寫「缺了怎麼補」。表和最後一行之間還會印：終端機的文字編碼、這個資料夾的 MCP 啟動指令（選做 MCP 時用得到），以及一句這台能不能直接編出 PDF：有 xelatex 是「這台可以直接編出 PDF。」，沒有是「這台沒有 xelatex：build 會產生 output/overleaf.zip，要上傳 Overleaf 才有 PDF。」。你的數字可能不一樣，只要 <code>need=0</code> 就可以往下。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>讀懂 doctor 那張表。<span class="dur">課堂排 3 分</span></p>
+      <div class="note"><b>怎麼讀</b>：每一列是一樣工具，分「必要」和「選配」。<b>必要的三樣</b>：uv、Python、gnuplot——缺一樣就做不下去，最後一行會變成 <code>DOCTOR NEED</code> 加上缺的東西。選配的（xelatex、bibtex、連得到 Crossref、連得到 doi.org、MCP 設定檔、Zotero 有沒有開著）缺了也能做完：沒有 xelatex，就把成品上傳 Overleaf 編；連不上 Crossref，搜文獻會改用預設資料夾附的離線候選。<code>optional_missing=</code> 後面的數字是缺了幾樣選配。</div>
+      <p class="see"><b class="lab see-l">應該看到</b>你說得出自己這台缺了哪幾樣選配、缺了會怎樣。看到 <code>DOCTOR NEED …</code>：照那一列「缺了怎麼補」請 agent 裝；5 分鐘還裝不起來，改走路線 B，不要卡在這裡。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>先看成品長什麼樣：編一次示範論文（<code>build.py</code> 就在資料夾最外層，其他工具在 <code>tools/</code> 裡）。<span class="dur">build 本身：Mac 6 秒、11/27 Windows 42–52 秒</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請執行 uv run build.py，把最後一行給我看，再告訴我 output/ 裡多了哪些檔。</pre></div>
+      <div class="box"><pre class="out wrap">BUILD OK pdf=output/main.pdf pages=3 cites=4 refs=4 hand_numbers=0 overleaf=output/overleaf.zip</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>最後一行 <code>BUILD OK</code>（11/27 Windows 與 11/30 Mac 實跑都是這一行）。有 xelatex 的電腦：打開 <code>output/main.pdf</code>，3 頁左右的示範論文。沒有 xelatex：<code>pdf=none</code>，把 <code>output/overleaf.zip</code> 上傳 Overleaf（同路線 B 第 1 步）編。<code>output/overleaf.zip</code> 是 build 把<b>你自己這篇論文</b>打包好的；路線 B 下載的 <code>w13-overleaf.zip</code> 是老師給的示範包，兩個不一樣。</p></li>
+  </ol>
+  <details><summary>選做：用 MCP 接上（做完上面三步、還有時間的人）</summary>
+    <p>到現在為止，AI 是在終端機「打指令、讀印出來的字」，這叫命令列。MCP 是另一種接法：把工具登記進 AI 的工具清單，AI 不用打指令，直接按名字呼叫 <code>search_papers</code> 這種工具，拿回整理好的結果。兩種接的是同一批程式，結果一樣；差別只在 AI 怎麼「按到」它。</p>
+    <ol class="steps">
+      <li><p class="do"><b class="lab do-l">做什麼</b>請 agent 把預設資料夾的 MCP 伺服器加進它自己的設定。<span class="dur">還沒量</span></p>
+        <div class="box"><pre class="cmd wrap" data-where="agent">請照 SETUP.md〈用 MCP 接上〉把 paper-kit 這個 MCP 伺服器加進你自己的設定。先告訴我你要改哪個設定檔、加什麼，我同意才改。改好後告訴我要不要重開。</pre></div>
+        <p class="small">「重開」＝把你用的那個 agent 程式整個關掉再打開（終端機版就是結束它、再在同一個資料夾啟動），不是開一個新對話而已。</p>
+        <p class="see"><b class="lab see-l">應該看到</b>它先說要改哪個設定檔、加哪幾行，等你說可以。三種 agent 不一樣：Claude Code 讀資料夾裡現成的 <code>.mcp.json</code>，第一次會問你要不要啟用，你自己按；Codex 和 Antigravity 是加進全域設定（每個資料夾都看得到），Antigravity 叫工具時還要你允許 MCP 權限。老師 11/30 在 Mac 上三種命令列版都接通過，桌面版的畫面還沒試過。</p></li>
+      <li><p class="do"><b class="lab do-l">做什麼</b>重開 agent 以後，請它列出看得到的工具，再用 MCP 搜一次。<span class="dur">Mac 實測一次 12–26 秒</span></p>
+        <div class="box"><pre class="cmd wrap" data-where="agent">請列出你現在看得到哪些 paper-kit 的工具，再用 search_papers 搜「【英文關鍵字】」。</pre></div>
+        <div class="fill"><b>填好的例子</b>：【英文關鍵字】換成 <code>smartphone use sleep duration college students</code>。</div>
+        <p class="see"><b class="lab see-l">應該看到</b>七個工具：<code>doctor</code>、<code>search_papers</code>、<code>show_paper</code>、<code>add_paper</code>、<code>check_refs</code>、<code>make_data</code>、<code>build_paper</code>；搜尋結果跟命令列的 <code>papers.py search</code> 一樣，最後一行一樣是 <code>SEARCH OK …</code>。看不到工具：見卡關總表「MCP 工具沒出現」。</p></li>
+    </ol>
+  </details>
+  <h3>路線 B</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>把示範包上傳到 Overleaf。<span class="dur">課堂排 3 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>Overleaf 專案清單「New Project」→「Upload Project」→ 選 <code>w13-overleaf.zip</code>。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>新專案左邊六個檔：<code>main.tex</code>、<code>refs.bib</code>、<code>numbers.tex</code>、<code>table1.tex</code>、<code>fig1.png</code>、<code>practice_data.csv</code>。（老師沒在 Overleaf 上傳過這個 zip，畫面以現場為準。）</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>換成 XeLaTeX，編一次。<span class="dur">課堂排 2 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>左上 Menu → Compiler 選 <b>XeLaTeX</b> → 左邊<b>先點 <code>main.tex</code></b> → 按 Recompile。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>右邊出現 3 頁左右的示範論文：最上面一個「練習資料聲明」框，第 2 頁有表 1 和圖 1，最後是 4 篇參考文獻 [1]–[4]。中文變方框＝Compiler 沒換成 XeLaTeX。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>打開兩個網頁小工具，各開一個分頁放著。<span class="dur">課堂排 1 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>點 <a href="paper-tool.html">搜文獻小工具</a>、<a href="data-tool.html">練習資料小工具</a>。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>搜文獻小工具有三塊：搜尋、查一個 DOI、我的文獻清單；練習資料小工具有設定和「做資料＋算數字＋畫圖」。它們就是路線 A 那幾個命令列工具的網頁版：搜文獻小工具＝<code>papers.py</code>，練習資料小工具＝<code>make_data.py</code>＋<code>analyze.py</code>＋畫圖。</p></li>
+  </ol>
+  <div class="late"><b>來不及的時候</b>：第 1 部分第 1 步（貼 A0 那句話、裝工具）卡超過 5 分鐘（裝不起來、一直跳視窗），先跟旁邊同學一組用他的電腦，或改走路線 B，不要一個人卡著。MCP 老師會示範，你選做，跳過不影響後面。</div>
+  <label class="check"><input type="checkbox" data-ck="p1"><span>A：doctor 最後一行是 DOCTOR OK、示範 PDF 編得出來；B：Overleaf 編出示範 PDF、兩個小工具都開著。</span></label>
+</section>
+
+<div class="part" id="part2"><b>第二部分　16:55–17:10（15 分）</b><span>搜文獻、對 DOI：用工具找，查得到才加</span></div>
+
+<section class="sec" id="p2">
+  <h2>2　搜文獻、對 DOI</h2>
+  <p class="goal">目標：一份你自己選、每一篇都是工具查回來的 <code>refs.bib</code>；還有 AI 給的五篇，哪幾篇不能用。</p>
+  <p class="why">數位物件識別碼（DOI）是一篇文獻的識別碼，像「身分證字號」，由幾個註冊機構發；Crossref 是其中最大宗的一個，期刊出版社把書目登記在那裡。工具拿 DOI 去 Crossref 查（少數真的 DOI 不在 Crossref，工具會再問 doi.org），查不到就加不進來——AI 想編也編不進去。但要記得：<b>搜得到不等於相關</b>，工具給的是候選，選哪篇要你讀過摘要再決定。</p>
+  <h3>路線 A</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>開一篇空白的論文。兩條擇一：<b>選現成題目（A2b，建議）</b>，或下一步的自己訂題目（A2）。<span class="dur">指令本身 0.1–0.2 秒</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>現成題目的兩個變項、單位、數字設定都調好了，做出來的練習資料一看就懂。先讓 AI 列出來給你選：</p>
+      <span class="pick">擇一：選現成題目就貼這句（下一步那句就不要貼）</span>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請執行 uv run tools/new_paper.py --list-topics，把現成的題目列給我選。我選了以後，先告訴我它會把哪些檔收到哪裡，再用 uv run tools/new_paper.py --topic 【題目代號】 開一篇空白的論文；做完把最後一行和建議的搜尋關鍵字給我看。</pre></div>
+      <div class="tw"><table id="topics-table">
+        <tr><th>代號</th><th>題目／在問什麼</th><th>兩個變項（單位、範圍）</th><th>建議的英文搜尋關鍵字</th><th>種子 20261130 做出來</th><th>路線 B（練習資料小工具）</th></tr>
+        <tr><td><code>phone-sleep</code></td><td>每天滑手機的時間與睡眠時數（預設）／每天滑手機比較久的人，睡得比較少嗎？</td><td>每天滑手機時間（小時，大約 0.5 到 10.0）、每晚睡眠時間（分鐘，240 到 600）</td><td><code>smartphone use sleep duration college students</code>；<code>bedtime smartphone use sleep quality university students</code></td><td>r = -0.16，p = 0.324</td><td>範本選「滑手機與睡眠」</td></tr>
+        <tr><td><code>sleep-score</code></td><td>睡眠時間與考試成績／睡得比較多的大學生，考試分數比較高嗎？（跟示範論文同一組數字）</td><td>每晚平均睡眠時間（小時，大約 4.0 到 9.5）、期中考分數（分，0 到 100）</td><td><code>sleep duration academic performance college students</code>；<code>sleep quality grade point average university students</code></td><td>r = 0.74，p &lt; 0.001</td><td>範本選「睡眠與期中考」</td></tr>
+        <tr><td><code>social-anxiety</code></td><td>每天用社群媒體的時間與焦慮分數／每天用社群媒體比較久的人，焦慮分數比較高嗎？</td><td>每天用社群媒體時間（小時，大約 0.5 到 8.0）、焦慮分數（分，0 到 40）</td><td><code>social media use anxiety university students</code>；<code>problematic social media use university students</code></td><td>r = 0.66，p &lt; 0.001</td><td>範本選「自己填」，照下面第 3 列的數字填</td></tr>
+        <tr><td><code>exercise-mood</code></td><td>每週運動時數與心情低落分數／每週運動比較多的人，心情低落分數比較低嗎？</td><td>每週運動時數（小時，大約 0.0 到 12.0）、心情低落分數（分，0 到 30）</td><td><code>physical activity depressive symptoms college students</code>；<code>exercise depression university students</code></td><td>r = -0.01，p = 0.950</td><td>範本選「自己填」，照下面第 4 列的數字填</td></tr>
+      </table></div>
+      <p class="small">上表照 <code>--list-topics</code> 的輸出（11/30）。分數不對應任何正式量表，都是做練習資料用的設定，不是真的調查。同一個題目換種子，關係有時看得出、有時看不出（例如 <code>social-anxiety</code> 種子 7 的 r 只有 -0.01），這正是第 4 部分要你照數字寫的原因。</p>
+      <details><summary>路線 B 用「自己填」的數字（第 3、4 個題目）</summary>
+        <div class="tw"><table id="selfill-table">
+          <tr><th>小工具的欄位</th><th>3 <code>social-anxiety</code></th><th>4 <code>exercise-mood</code></th></tr>
+          <tr><td colspan="3"><b>第一個變項</b></td></tr>
+          <tr><td>欄名（英文、不空白）</td><td><code>social_hours</code></td><td><code>exercise_hours</code></td></tr>
+          <tr><td>中文名稱／單位</td><td>每天用社群媒體時間／小時</td><td>每週運動時數／小時</td></tr>
+          <tr><td>圖上的英文軸標</td><td><code>Social media use per day (hours)</code></td><td><code>Exercise per week (hours)</code></td></tr>
+          <tr><td>大概的平均／分散程度（標準差）</td><td>3.5／1.5</td><td>4.0／2.0</td></tr>
+          <tr><td>最小／最大</td><td>0.5／8.0</td><td>0.0／12.0</td></tr>
+          <tr><td colspan="3"><b>第二個變項</b></td></tr>
+          <tr><td>欄名（英文、不空白）</td><td><code>anxiety_score</code></td><td><code>low_mood_score</code></td></tr>
+          <tr><td>中文名稱／單位</td><td>焦慮分數／分</td><td>心情低落分數／分</td></tr>
+          <tr><td>圖上的英文軸標</td><td><code>Anxiety score (points)</code></td><td><code>Low mood score (points)</code></td></tr>
+          <tr><td>基準／斜率（設定的關係）／隨機差異</td><td>12／1.5／6</td><td>18／-1／5</td></tr>
+          <tr><td>最小／最大（整數）</td><td>0／40</td><td>0／30</td></tr>
+        </table></div>
+        <p class="small">數字抄自預設資料夾 <code>tools/topics.json</code>（11/30 實跑紀錄）。小工具與 <code>make_data.py</code> 逐字一致只驗過前兩個範本；這兩個題目在小工具上做出來的數字跟命令列一不一樣，還沒驗。</p>
+      </details>
+      <div class="fill"><b>填好的例子</b>：【題目代號】＝表上第一欄，例如 <code>social-anxiety</code>。代號、變項名稱、關鍵字以 <code>--list-topics</code> 印出來的為準。</div>
+      <div class="box"><pre class="out wrap">NEW OK title=&lt;題目&gt; refs=0</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>最後一行 <code>NEW OK</code>，再加一行建議的搜尋關鍵字。下一步搜文獻就用那組關鍵字。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>（擇一）自己訂題目：題目、兩個變項都自己寫。<span class="dur">指令本身 0.1–0.2 秒</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b><b>變項</b>＝你要比較的兩樣東西，例如「每天滑手機幾小時」和「每晚睡幾分鐘」。【你的題目】填論文題目；【第一個變項】【單位】填第一樣東西和它的單位；【第二個變項】【單位】填第二樣。</p>
+      <span class="pick">擇一：自己訂題目才貼這句（上一步的 A2b 就不要貼）</span>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請執行 uv run tools/new_paper.py --title "【你的題目】" --x "【第一個變項】" --x-unit "【單位】" --y "【第二個變項】" --y-unit "【單位】"。執行前先告訴我它會把哪些檔收到哪裡；做完把最後一行給我看，再告訴我 source/ 現在有哪些檔、refs.bib 裡有幾篇。</pre></div>
+      <div class="fill"><b>填好的例子</b>
+        <p>自己的題目：【你的題目】＝<code>大學生的運動時間與心情</code>、【第一個變項】＝<code>每週運動時間</code>、【單位】＝<code>小時</code>、【第二個變項】＝<code>心情分數</code>、【單位】＝<code>分</code>。自己的題目會先用通用的數字設定（第一個變項 0–10、第二個 0–100），第 3 部分再請 AI 照你的題目改。</p>
+        <p>想用現成題目（包括預設的「每天滑手機的時間與睡眠時數」）：<b>不要填上面那句</b>，改用上一步的 A2b。現成題目的數字設定已經調好；自己填參數會換成通用設定。</p></div>
+      <div class="box"><pre class="out wrap">新的 source/：main.tex（空白骨架）、refs.bib（0 篇）、abstracts/（空的）、data/（空的）、topic.json、make_data.py、analyze.py、fig1.gp
+題目：每天滑手機的時間與睡眠時數；第一個變項：每天滑手機時間（小時），第二個變項：每晚睡眠時間（分鐘）
+數字設定在 source/topic.json，要改先改它（欄位說明見 AGENTS.md〈換題目〉），再做資料。
+<mark>NEW OK title=每天滑手機的時間與睡眠時數 refs=0</mark></pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>（上面是老師用預設的現成題目跑的）最後一行 <code>NEW OK</code>，<code>refs.bib</code> 0 篇；原本的示範論文收進了 <code>示範/</code>（沒有被刪掉）。想換回示範論文：見卡關總表「想回到示範論文」。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>請 AI 用工具搜文獻。關鍵字要英文（Crossref 的資料大多是英文）。<span class="dur">指令本身約 1 秒</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請用 uv run tools/papers.py search 搜「【英文關鍵字】」，把結果原樣列給我。不要用別的方法找（包括上網搜或憑記憶），不要自己加任何一篇，也不要幫我選。</pre></div>
+      <div class="fill"><b>填好的例子</b>：【英文關鍵字】可以直接用這幾組（預設資料夾的離線候選也收了這幾個題目，沒網路也搜得到）——滑手機與睡眠：<code>smartphone use sleep duration college students</code>；睡眠與成績：<code>sleep duration academic performance college students</code>；社群媒體與焦慮：<code>social media use anxiety university students</code>；運動與憂鬱：<code>physical activity depressive symptoms college students</code>。自己的題目：把兩個變項翻成英文，再加 <code>college students</code>。</div>
+      <div class="box"><pre class="out wrap">在 Crossref 搜「smartphone use sleep duration college students」（只看期刊文章），前 5 筆：
+
+1. Interrelations of Situational Vertigo, Smartphone Use, Sleep Duration, and Headache Among College Students: A Cross-Sectional Study
+   Al-Momani, Murad | 2025 | Journal of the American Academy of Audiology | 被引用 0 次 | DOI 10.3766/jaaa.240075
+2. The Impact of Problematic Smartphone Use on Sleep Duration and Quality
+   Wang, T. | 2026 | Sleep Medicine | 被引用 0 次 | DOI 10.1016/j.sleep.2025.108519
+3. Impact of Smartphone Use on Sleep Quality Among College Students
+   （沒有作者資料） | 2026 | International Research Journal of Modernization in Engineering Technology &amp; Science | 被引用 0 次 | DOI 10.56726/irjmets85158
+4. Impact of Nocturnal Smartphone Use on Sleep Quality among College-going Students
+   Kajal, Jain 等 2 位 | 2026 | Galore International Journal of Health Sciences and Research | 被引用 0 次 | DOI 10.52403/gijhsr.20260319
+5. Associations Between Both Smartphone Addiction and Objectively Measured Smartphone Use and Sleep Quality and Duration Among University Students: Cross-Sectional Study
+   Yin, Jian 等 6 位 | 2025 | JMIR Mental Health | 被引用 20 次 | DOI 10.2196/77796
+
+提醒：這些是候選，不代表相關。加之前先用 show 或打開 https://doi.org/&lt;DOI&gt; 自己讀摘要。
+<mark>SEARCH OK n=5 source=crossref sort=relevance</mark></pre></div>
+      <p class="small">上面是老師 11/30 搜的原樣（Crossref 的資料天天在長，你搜到的會不一樣）。前 5 筆有 4 筆被引用 0 次、有的連作者都沒有，第 5 筆才是被引用 20 次、真的在講大學生滑手機與睡眠的研究。前 5 筆有 4 筆被引用 0 次，挑不出三篇的時候，請 AI 在指令後面加 <code>--rows 10</code>（多列幾筆）或 <code>--sort cited</code>（照被引用次數排）再搜一次。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>每一筆兩行：第一行是編號和題目（<code>1.</code>、<code>2.</code>……），第二行是第一作者與作者數、年份、期刊、被引用次數、DOI；最後提醒「這些是候選，不代表相關」。搜到的都不相關：換關鍵字，或加上 <code>college students</code> 這類限定詞再搜一次。</p>
+      <div class="note"><b>怎麼挑：搜得到不等於相關，也不等於可信</b>（上面老師實搜的前 5 筆就是例子）。挑之前看三件事：①題目真的在講你的題目（兩個變項都有、對象是大學生）②期刊名查得到而且正常 ③被引用次數不是 0（剛出版的例外）。搜到的多半是被引用 0 次：請 AI 在指令後面加 <code>--sort cited</code> 再搜一次（照被引用次數排；老師試過，前三名變成講血壓、微血管、手痛的，題目還是要自己看）。三件事都過了，最後還是要打開 DOI 讀摘要。</div></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>挑三篇題目看起來相關的，<b>先讓工具印出摘要給你讀</b>，確定相關才加，最後核對一次。搜得到不等於相關。<span class="dur">每個指令本身多半 0.1–1.3 秒；要去 Europe PMC 找摘要的那篇 12–27 秒；課堂排 6 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>【幾、幾、幾】＝搜尋結果每一筆前面的編號。例如你想要第 1、3、4 筆，就寫「我要第 1、3、4 篇」。</p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">我要第【幾、幾、幾】篇。請先用 uv run tools/papers.py show 把這幾篇的題目、DOI、摘要印給我看；我說可以以後，再用 uv run tools/papers.py add 一篇一篇加，最後跑 uv run tools/papers.py check。把每個指令的最後一行給我看。</pre></div>
+      <div class="box"><pre class="out wrap">SHOW OK doi=10.2196/77796 year=2025
+ADD OK key=yin2025 refs=1 abstract=yes
+ADD OK key=yang2019 refs=2 abstract=yes
+ADD OK key=fallahmorad2026 refs=3 abstract=yes
+CHECK OK refs=3 ok=3</pre></div>
+      <p class="small">上面是老師示範選三篇時，各指令的最後一行（<code>show</code> 只列第一篇的）。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>先是每篇的題目、DOI、摘要（<code>show</code> 的最後一行 <code>SHOW OK doi=… year=…</code>）。Crossref 沒有摘要的，工具會再去問第二個資料庫 Europe PMC（摘要那行會寫「摘要（Europe PMC）」），這要等十幾到二十幾秒；兩邊都沒有就明講「摘要：查不到摘要（Crossref 與 Europe PMC 都沒有），請打開 https://doi.org/… 讀。」。你讀完說「可以」，它才加：每篇一行 <code>ADD OK</code>，代號是第一作者姓氏小寫加年份；最後 <code>CHECK OK</code>，兩個數字一樣。摘要存在 <code>source/abstracts/</code>；<code>abstract=no</code> 的那篇（查不到摘要，或離線候選不附摘要），摘要檔會寫請你自己打開 DOI 讀；那一篇在前言裡就先寫「（待我讀原文補）」。讀了覺得不相關就說「不要這篇」，換一篇。沒網路時 <code>check</code> 會印 <code>CHECK SKIPPED: 連不上 Crossref…</code>：可以先接著做第 3 部分，連上網路後再補跑一次 <code>check</code>。工具每次都會提醒：Crossref 給的書目可能缺卷期，自己對一次出版社頁面。</p></li>
+  </ol>
+  <h3>路線 B</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>在<a href="paper-tool.html">搜文獻小工具</a>第 1 塊「搜尋：用英文關鍵字找候選」打英文關鍵字。<span class="dur">還沒量</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>「英文關鍵字」框打 <code>sleep duration academic performance college students</code>（或上面路線 A 那幾組）→「幾筆」用預設 → 按「搜尋」。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>一份候選清單，欄位跟路線 A 的 <code>papers.py search</code> 一樣，上面有一句提醒「這些是候選，不代表相關」。用上面〈怎麼挑〉的三件事看。連不上或被限流：畫面會說原因，並改用離線候選。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>點 DOI 打開讀摘要，相關的按「加進我的清單」，再把清單貼到 Overleaf 的 <code>refs.bib</code>。<span class="dur">還沒量（課堂排 6 分）</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>第 3 塊「我的文獻清單 → refs.bib」→ 按「整份複製」→ Overleaf 左邊點 <code>refs.bib</code> → 游標放到<b>最後面</b>貼上 → 點 <code>main.tex</code> → Recompile。原本的四篇先留著（示範論文還在引用它們，刪掉會變 <code>[?]</code>）。</p>
+      <p class="see"><b class="lab see-l">應該看到</b><code>refs.bib</code> 最後多了你加的幾篇，每篇上面一行註解寫著是工具加的。PDF 照樣編得出來。新加的要等你在正文 <code>\cite{}</code> 它，才會出現在參考文獻。</p></li>
+  </ol>
+  <h3>兩條路線都做：練習 1　AI 憑記憶給的五篇，用工具查</h3>
+  <p class="why">DOI（數位物件識別碼）是出版社替每篇論文登記的編號，像身分證字號；同一個 DOI 只會對到一篇論文。<b>「對不上」的例子</b>：清單寫 Okano 等（2021）、卷 6，工具用那個 DOI 查到的卻是 2019 年、卷 4 的另一個題目——DOI 是真的，但清單的其他資料是編的，不能照抄。</p>
+  <p class="why">預設資料夾的 <code>練習/AI給的文獻清單.txt</code> 是一個聊天 AI「憑記憶」列的五篇（路線 B：搜文獻小工具第 2 塊「查一個 DOI」下面有「練習 1：AI 給的五篇，一篇一篇查」，五篇都放好了，可以一鍵查）。沒網路也做得了：離線候選裡收了這五篇 11/30 查過的結果，工具會寫明是哪一天查的。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>路線 A 貼這句；路線 B 在小工具第 2 塊的練習 1 一篇一篇按。<span class="dur">每篇指令本身約 1 秒；課堂排 5 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>時間不夠就先查第 2、5 兩篇。</p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請用 uv run tools/papers.py show 一篇一篇查「練習/AI給的文獻清單.txt」裡五篇的 DOI，做一張表：清單寫的題目、作者、年份，對上工具查到的，結論寫「可以用／查不到／對不上」。</pre></div>
+      <div class="box"><pre class="out wrap">SHOW FAILED: 查不到這個 DOI（Crossref 與 doi.org 都沒有）。很可能是編的或打錯。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>有的 DOI 兩邊都查不到（上面那一行）＝很可能是編的；有的 DOI 查得到，但查到的年份、題目跟清單不一樣＝清單寫錯。每篇寫下：可以用／查不到／對不上。查完翻<a href="concept.html#c4">基礎知識頁第 4 節</a>對答案。</p></li>
+  </ol>
+  <div class="note">也可以自己查：把 DOI 貼到瀏覽器 <code>https://doi.org/</code> 後面，看會不會跳到出版社的頁面。第 1 篇的例子：</div>
+  <div class="box"><pre class="cmd" data-where="url">https://doi.org/10.1038/s41539-019-0055-z</pre></div>
+  <div class="late"><b>來不及的時候</b>：題目不要自己想，用 A2b 選一個現成題目（不知道選哪個就選 <code>phone-sleep</code>）。練習 1 先查第 2、5 兩篇（一篇查不到、一篇 DOI 是真的但內容對不上），其他三篇有時間再查。搜尋被擋就等工具自己重試，或用離線候選，不要一直重按。</div>
+  <label class="check"><input type="checkbox" data-ck="p2"><span>我的 refs.bib 裡的文獻都是工具加的、我讀過摘要；練習 1 至少查了第 2、5 篇（其餘有時間再查），寫下哪幾篇不能用。</span></label>
+</section>
+
+<div class="part" id="part3"><b>第三部分　17:20–17:35（15 分，前面休息 10 分）</b><span>做練習資料、編第一版：有表有圖的 PDF</span></div>
+
+<section class="sec" id="p3">
+  <h2>3　做練習資料、編第一版</h2>
+  <p class="goal">目標：用你自己的種子做一份練習資料，編出有表 1、圖 1 的 PDF。</p>
+  <p class="why">種子（seed）是亂數的起點：同一個種子，每次做出來的資料一模一樣；換一個數字，就是另一份。設定都一樣，但抽出來的人每次不同，算出來的 r 也不同——這叫抽樣誤差。<b>你的種子挑一個好記的數字</b>，寫在記事本。</p>
+  <h3>路線 A</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>先讓 AI 用白話講現在的設定，你說可以再做資料、編 PDF。<span class="dur">make_data 0.1 秒、build 3–6 秒</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請先看 source/topic.json，用白話告訴我現在的設定（兩個變項的平均、範圍、關係強度）。我說可以以後，執行 uv run source/make_data.py --seed 【你選的數字】，再跑 uv run build.py。告訴我 r、p、斜率是多少（從 output/numbers.tex 讀，不要自己算）。</pre></div>
+      <div class="fill"><b>填好的例子</b>：【你選的數字】＝任何你喜歡的整數，例如生日 <code>1130</code>。同一個數字每次做出來的資料都一樣，換一個數字就是另一份。
+        <p>它回報的三個數字：<b>r</b>（相關係數）是兩樣東西一起變動的程度，−1 到 1；<b>p</b>（p 值）是「如果其實沒關係，光靠運氣抽到這樣的機會」，小於 0.05 才說看得到關係；<b>斜率</b>是第一個變項多 1，第二個平均多（或少）多少。<a href="concept.html#c5">互動：換種子看 r</a>、<a href="concept.html#c7">p 值</a></p>
+        <p>自己的題目（用通用設定開的）：先請 AI 照你的題目把 <code>topic.json</code> 的平均、範圍、關係強度改成合理的數字，你看過說可以再做資料。</p></div>
+      <div class="see seelist"><p><b class="lab see-l">應該看到</b><code>topic.json</code> 是新題目的設定檔（題目、兩個變項的名稱與單位、平均、標準差、範圍、關係強度）。想改設定，請 AI 改這個檔、改完再做一次資料。</p>
+        <p>最後一行 <code>BUILD OK</code>。有 xelatex：打開 <code>output/main.pdf</code>，有表 1、圖 1、練習資料聲明，各節還是「（待寫）」；參考文獻要等你在正文用 <code>\cite{代號}</code> 引用並重編之後才會出現（現在 <code>cites=0</code>）；沒有：<code>pdf=none</code>，上傳 <code>output/overleaf.zip</code> 到 Overleaf 編。資料檔不在時 build 會停下來叫你先做資料。</p>
+        <p>老師用預設的現成題目（滑手機與睡眠）、種子 20261130 做出來是 <code>r = -0.16，p = 0.324</code>：設定明明是「每多滑 1 小時少睡 12 分鐘」，抽出來的 40 筆卻看不出明確的關係。你用這個現成題目也可能遇到，這時結果那一節就要照實寫「這份資料看不出兩者有明確的關係」。</p></div></li>
+  </ol>
+  <h3>路線 B</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>在<a href="data-tool.html">練習資料小工具</a>把種子換成你的數字，按「做資料＋算數字＋畫圖」。想換題目只有兩種做法：「題目範本」選另一個（睡眠與期中考、滑手機與睡眠），或選「自己填」照第 2 部分小表的數字填。換了題目，Overleaf 裡 <code>main.tex</code> 的標題、前言要自己改成新題目。<span class="dur">課堂排 3 分</span></p>
+      <p class="see"><b class="lab see-l">應該看到</b>一句「做好了 40 筆練習資料……r = ……」、一張散點圖、三個文字框。用預設種子 20261130 會跟示範論文的數字一模一樣（r = 0.74）。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>下載四個檔，上傳到你的 Overleaf 專案，<b>覆蓋同名的檔</b>，再 Recompile。<span class="dur">課堂排 5 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>按四個「下載」：<code>fig1.png</code>、<code>numbers.tex</code>、<code>table1.tex</code>、<code>practice_data.csv</code> → Overleaf 左上角上傳圖示 → 選這四個 → 問要不要覆蓋時選覆蓋 → 點 <code>main.tex</code> → Recompile。</p>
+      <div class="see seelist"><p><b class="lab see-l">應該看到</b>PDF 裡的數字、表 1、圖 1 都換成你的。</p>
+        <p>下載鈕沒反應：圖在畫面上按右鍵「另存圖片」存成 <code>fig1.png</code>；文字按「複製」，到 Overleaf 打開同名的檔、全選、貼上。</p></div></li>
+  </ol>
+  <div class="warn"><b>路線 B 現在就讀；路線 A 等第 4 部分寫完結果再讀</b>（路線 A 這時各節還是「（待寫）」）：讀一遍你 PDF 的摘要和結果。你的 r 如果很小、p 大於 0.05，「兩者呈正相關」這種句子就是錯的。示範論文換成種子 7 時就是這樣：r 只有 0.13、p = 0.411，PDF 卻照樣寫「兩者呈正相關」。下一部分請 AI 照你的數字寫。</div>
+  <div class="late"><b>來不及的時候</b>：<code>topic.json</code> 先不改，用預設設定，只換種子就好；路線 B 用小工具的預設範本，只換種子。</div>
+  <label class="check"><input type="checkbox" data-ck="p3"><span>我有一份用自己種子編出來、有表有圖的 PDF，記下了我的種子、r、p。</span></label>
+</section>
+
+<div class="part" id="part4"><b>第四部分　17:35–17:55（20 分）</b><span>寫一節＋抓錯：AI 寫的字，你來核對</span></div>
+
+<section class="sec" id="p4">
+  <h2>4　寫一節＋抓 AI 的錯</h2>
+  <p class="goal">目標：結果那一節由 AI 起草、你讀過改過；分得出哪一個錯會被 build 擋下、哪一個只會被提醒、哪幾個要靠人讀。</p>
+  <p class="why">每一節不知道怎麼寫，就打開 <code>示範/main.pdf</code>（開空白論文時收進去的示範論文）對照那一節。一次只叫它改一節，改完就編一次、讀一次。一次叫它「把整篇寫好」，錯會混在一大段字裡，你很難抓。</p>
+  <h3>路線 A</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>先寫<b>結果</b>。<span class="dur">AI 寫的時間還沒量；build 3–6 秒；課堂排 6 分</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請只改 main.tex 的「結果」那一節，照我這次的數字寫成通順的中文。數字一律用 numbers.tex 的代號，不准打數字。p 大於 0.05 的時候，要寫「這份資料看不出兩者有明確的關係」，不可以寫成有相關，也不可以寫成證明沒有關係。改完 build，把 BUILD OK 那一行和 hand_numbers 給我看。</pre></div>
+      <div class="fill"><b>這兩個檔是什麼</b>：<code>main.tex</code> 是論文本文（在 <code>source/</code>），AI 改的就是它；<code>numbers.tex</code> 是 build 算好的數字清單（在 <code>output/</code>），每個數字有一個代號，例如 <code>\Rval</code> 就是 r。<code>hand_numbers</code> 是「手打的數字有幾個」，要是 0。</div>
+      <p class="see"><b class="lab see-l">應該看到</b>新的結果裡沒有阿拉伯數字，只有 <code>\Rval</code>、<code>\Pval</code> 這種代號；<code>hand_numbers=0</code>；PDF 的說法跟你的數字對得上。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>時間夠再寫<b>前言</b>：只能用工具加進來的文獻。<span class="dur">AI 寫的時間還沒量；build 3–6 秒</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請只改「前言」。只能引用 refs.bib 裡的文獻；每篇只能寫 source/abstracts/ 裡那個摘要檔有的事，摘要檔寫查不到的，就寫「（待我讀原文補）」。最後一段寫我的研究問題：【一句話】。</pre></div>
+      <div class="fill"><b>填好的例子</b>：【一句話】＝<code>大學生每天滑手機的時間，跟每晚的睡眠時間有沒有一起變動？</code>。「（待我讀原文補）」＝這句 AI 沒有根據可寫，你之後要自己打開那篇的 DOI 讀了再補上。摘要檔寫「查不到摘要」或「離線候選不附這一篇的摘要（出版社保留權利）」的那一篇，就是這種。</div>
+      <p class="see"><b class="lab see-l">應該看到</b><code>\cite{}</code> 裡只有你 <code>refs.bib</code> 的代號；每一句講文獻的話，你都在 <code>source/abstracts/</code> 那個檔找得到。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>時間夠再寫<b>討論與限制</b>。<span class="dur">AI 寫的時間還沒量；build 3–6 秒</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請只改「討論」和「限制」。不准把相關寫成因果、不准把練習資料寫成真的調查、不准加新文獻。改完 build，把最後一行給我看，再列出你覺得我最該自己核對的三句。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>它列出三句要你核對的話，你逐句用下面的抓錯三問核對。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>收尾：請它整理做了什麼。<span class="dur">AI 寫的時間還沒量；build 3–6 秒</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請 build 一次，給我一張表：改了哪些檔、跑了哪些指令、每個指令的最後一行、PDF 在哪裡（沒編出 PDF 要明講，不可以把 zip 說成 PDF）、哪幾節還是「（待寫）」、哪幾句要我自己核對。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>一張表，每個指令都附最後一行。「AI 使用聲明」可以照這張表寫你真的做過的事。</p></li>
+  </ol>
+  <h3>路線 B</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>把下面這段規則貼給聊天 AI，當第一句話。它是預設資料夾 <code>AGENTS.md</code> 裡跟寫作有關的幾條，改寫給聊天 AI 用（路線 B 不用下載那個檔）。<span class="dur">課堂排 1 分</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="rules">你是我的寫作助手，幫我寫一篇用練習資料的中文小論文。請照下面六條做：
+1 不准編文獻：只能引用我貼給你的文獻（我用搜文獻小工具查過的），不准自己寫作者、年份、期刊、DOI。
+2 講到一篇文獻，只能寫我貼給你的摘要裡真的有的事；摘要沒寫的，就寫「（待我讀原文補）」。
+3 結果的數字只用 numbers.tex 的代號（例如 \Rval），不准自己打數字。
+4 資料是電腦產生的練習資料，不是真的調查；論文要寫明，不可以寫成「我們調查了某某學校的學生」。
+5 相關不寫成因果：不寫「證明」「導致」「會提升」，不給政策建議；p 大於 0.05 要寫「這份資料看不出兩者有明確的關係」。
+6 你不能執行程式、不能編譯，不要假裝做過；只回我改好的那一段 LaTeX，我自己貼回 Overleaf。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>它說明它會照規則做。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>請它重寫<b>結果</b>，你貼回 Overleaf、Recompile。<span class="dur">課堂排 6 分</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="chat">這是我論文的 numbers.tex（數字代號清單）：【貼上 numbers.tex 全文】
+這是目前「結果」那一節：【貼上那一節】
+請只重寫這一節，數字一律用上面的代號（例如 \Rval），不准自己打數字。只回我改好的那一節 LaTeX，我自己貼回 Overleaf。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>它回的那一節沒有阿拉伯數字，只有代號；r 很小就不能說「正相關」。時間夠，前言、討論用同一句改「結果」兩個字就好；寫前言時把你在搜文獻小工具讀到的摘要一起貼給它，並要它只寫摘要裡有的事。</p></li>
+  </ol>
+  <h3>兩條路線都做：練習 2　這段討論有 5 個錯</h3>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>打開 <code>練習/AI寫錯的討論.tex</code>（路線 B：<a href="concept.html#c10">基礎知識頁第 10 節</a>有同一段），找出 5 個錯。<span class="dur">課堂排 8 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>對照 <code>AGENTS.md</code> 的七條規則（路線 B：上面那段規則短版）、示範論文的 <code>numbers.tex</code>（r = 0.74）、Okano 那篇的摘要。找完可以請 AI 也找一次，跟你的對照（它也會漏、也會亂抓）：</p>
+      <div class="box"><pre class="cmd wrap" data-where="chat">請檢查我這一段有沒有違反規則（編文獻、手打數字、把相關寫成因果、把練習資料寫成真的調查、文獻描述超出摘要）：【貼上一段】
+逐條列出來，說明違反哪一條。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>每個錯寫一行：錯在哪、違反哪一條、怎麼改。提示：一個假的調查、一個手打的數字、一個因果、一篇被講反的文獻、一篇編出來的文獻。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>看 build 擋下哪一個、提醒哪一個（老師在示範論文上試過，這是當時印的字）。<span class="dur">課堂排 2 分</span></p>
+      <div class="box"><pre class="out wrap">BUILD FAILED: 論文引用了 refs.bib 裡沒有的文獻：wang2020。這很可能是 AI 編出來的文獻或打錯代號。</pre></div>
+      <div class="see seelist"><p><b class="lab see-l">應該看到</b>編出來的引用代號會讓 build 停下來（<code>BUILD FAILED</code>）；拿掉那句再跑，手打的數字只會被提醒：印出 <code>注意：摘要到討論之間有 2 個手打的數字：0.62、8。</code>，最後一行還是 <code>BUILD OK</code>，只是 <code>hand_numbers=2</code> 不是 0。</p>
+        <p>另外三個錯（假的調查、因果、把 Okano 講反）<b>build 抓不到</b>，只能靠你讀。</p></div></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>用「抓錯三問」把<b>你自己的論文</b>從頭讀一遍。<span class="dur">課堂排 3 分</span></p>
+      <div class="note"><b>抓錯三問</b>：①這個數字是代號嗎？代號對得到 <code>numbers.tex</code> 嗎？②這篇文獻在 <code>refs.bib</code> 嗎？它說的事，摘要裡真的有寫嗎？③有沒有「證明」「導致」「會提升」這種因果的字？有沒有把練習資料講成真的調查？</div>
+      <p class="see"><b class="lab see-l">應該看到</b>至少找到一個要改的地方（很多人會在摘要找到，因為摘要最常被忘記改）。</p></li>
+  </ol>
+  <div class="late"><b>來不及的時候</b>：結果那一節（A6 或路線 B 的「結果」）一定做；前言、討論（A7、A8）做不完留到課後（算不算分老師定）。練習 2 至少找到三個錯。</div>
+  <label class="check"><input type="checkbox" data-ck="p4"><span>結果那一節改過、我讀過每一句；練習 2 的五個錯找到至少三個，也說得出哪一個會被擋下、哪一個只會被提醒、哪三個要靠人讀。</span></label>
+</section>
+
+<div class="part" id="partw"><b>收尾　17:55–18:00（5 分）</b><span>交 PDF＋一句話「AI 哪裡錯了」</span></div>
+
+<section class="sec" id="wrap">
+  <h2>交件</h2>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>最後編一次，確認三件事，再拿到 PDF。<span class="dur">課堂排 2 分</span></p>
+      <p class="see"><b class="lab see-l">應該看到</b>①最上面的練習資料聲明框還在（印著你的種子）②沒有 <code>??</code>、<code>[?]</code> ③作者欄改成你的稱呼（可用化名；路線 A 請 AI 改 <code>main.tex</code> 的 <code>\author{}</code> 那一行，路線 B 在 Overleaf 自己改那一行）、AI 使用聲明改成你真的做過的事。Overleaf 下載 PDF：PDF 預覽旁的下載鈕（位置以現場畫面為準）。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>交到 e學苑 本週的作業。<span class="dur">課堂排 3 分</span></p>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>上傳 PDF；在「線上文字」寫一句話：<b>AI 在你的論文裡哪裡錯了、你怎麼發現的</b>（找不到，就寫練習 1 或練習 2 你抓到的那一個）。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>作業頁顯示已繳交。</p></li>
+  </ol>
+  <div class="late"><b>來不及的時候</b>：交到哪就交到哪，至少交示範 PDF（第 1 部分編出來的那份）＋一句話。</div>
+  <label class="check"><input type="checkbox" data-ck="wrap"><span>PDF 和一句話都交了。</span></label>
+</section>
+
+<section class="sec" id="faq">
+  <h2>卡關總表（可以搜尋）</h2>
+  <p class="why">先把整段錯誤訊息複製下來，貼進搜尋框找；表上找不到，把完整訊息貼給 AI，再不行舉手。</p>
+  <input type="search" class="search" id="q" placeholder="貼上錯誤訊息或關鍵字，例如 DOCTOR NEED、SEARCH FAILED、refs.bib、gnuplot、方框" aria-label="搜尋卡關對照">
+  <p class="nomatch" id="nomatch">表上沒有這一條：把完整錯誤訊息貼給 AI，或舉手叫老師。</p>
+  <div class="tw"><table id="faq-table">
+    <tr><th>看到什麼</th><th>先做這個</th></tr>
+    <tr><td colspan="2"><b>裝工具、接線（路線 A）</b></td></tr>
+    <tr><td><code>DOCTOR NEED …</code>（後面是缺的工具）</td><td>照那一列「缺了怎麼補」請 agent 裝，你同意再裝；裝完再跑一次 <code>uv run tools/doctor.py</code>。</td></tr>
+    <tr><td>裝好 uv（或 gnuplot）了，還是說找不到</td><td>新裝的工具要重開才找得到：關掉 agent（或它的終端機）再開，回到同一個資料夾再跑一次 doctor。</td></tr>
+    <tr><td>跳出「使用者帳戶控制」、要我按是或輸入密碼</td><td>你自己看清楚是在裝哪個工具再按；密碼不要給 AI。不確定就按否，舉手問。</td></tr>
+    <tr><td><code>uv</code> 找不到、不是內部或外部命令</td><td>請 agent 照 <code>SETUP.md</code> 裝 uv、你同意再裝；裝完重開 agent。來不及就改走路線 B。</td></tr>
+    <tr><td><code>找不到 gnuplot</code></td><td>請 agent 照 <code>SETUP.md</code> 裝（Windows：winget），裝完重開；裝不了改走路線 B。</td></tr>
+    <tr><td>MCP 工具沒出現（AI 說看不到 paper-kit）</td><td>MCP 是選做，用命令列一樣做得完。要接：設定改完要重開 agent；Claude Code 第一次會問要不要啟用，要按允許；還是沒有就請 AI 照 <code>SETUP.md</code>〈用 MCP 接上〉再檢查一次設定檔。Antigravity 的 MCP 設定是全域的（不讀資料夾裡的設定檔），桌面版要在 MCP Servers 畫面按 Refresh（老師只在命令列版 agy 接通過，桌面版還沒實測）。<code>doctor</code> 的表會印這個資料夾的 MCP 啟動指令，可以直接複製。</td></tr>
+    <tr><td>終端機的中文變成亂碼</td><td>不影響結果，看最後一行。</td></tr>
+    <tr><td colspan="2"><b>搜文獻、加文獻（兩條路線）</b></td></tr>
+    <tr><td><code>SEARCH FAILED: …</code></td><td>看冒號後面的原因，工具分三種講：查不到、被限流（太多人同時搜）、連不上。後兩種<b>不代表文獻是編的</b>。工具會自己等一下再試；還不行就隔一分鐘、跟同學錯開再搜，或改用<a href="paper-tool.html">搜文獻小工具</a>。</td></tr>
+    <tr><td>被限流、太多人同時搜、<code>429</code></td><td>Crossref 的公開介面規定搜尋大約每秒只能一次，全班同時按一定會被擋。工具會自己等再試；再不行會自動改用離線候選。老師會請大家分排輪流搜。</td></tr>
+    <tr><td>最後一行裡有 <code>source=offline</code>，前面寫「改用離線候選：這是預設資料夾附的離線候選（2026-11-30 抓的），不是剛剛上網查的。」</td><td>這次用的是預設資料夾附的離線候選（老師 11/30 從 Crossref 抓下來存好的真實紀錄），不是即時搜尋。照樣可以 <code>show</code>、<code>add</code> 裡面有的 DOI；有網路時再跑一次 <code>check</code>。離線候選有 10 篇不附摘要（出版社保留權利），畫面會寫「離線候選不附這一篇的摘要（出版社保留權利），請打開 https://doi.org/… 讀。」，<code>add</code> 的最後一行會是 <code>abstract=no source=offline</code>：那一篇請自己打開 DOI 讀，前言裡先寫「（待我讀原文補）」。</td></tr>
+    <tr><td>學校網路連不上 Crossref（doctor 那一列沒有、搜尋一直失敗）</td><td>工具會改用離線候選（最後一行裡有 <code>source=offline</code>），照樣做得下去。想即時搜：改用手機熱點再試，或先用 <code>https://doi.org/</code> 手動查練習 1。</td></tr>
+    <tr><td>搜到的多半是被引用 0 次的、沒聽過的期刊</td><td>請 AI 在搜尋指令後面加 <code>--sort cited</code> 再搜一次（照被引用次數由多到少排），或換關鍵字。照次數排也會混進離題的，題目還是要自己看。路線 B：小工具的「排序」選被引用次數多。</td></tr>
+    <tr><td>搜到的都不相關</td><td>搜得到不等於相關。換英文關鍵字，或加上限定詞，例如 <code>college students</code>、<code>university</code>，再搜一次。</td></tr>
+    <tr><td><code>SHOW FAILED: 查不到這個 DOI</code></td><td>Crossref 和 doi.org 都沒有：很可能是編的或打錯。先對一次有沒有抄錯，沒抄錯就不要用這篇。</td></tr>
+    <tr><td><code>SHOW FAILED: 連不上 Crossref（…）。這不代表文獻是編的。</code></td><td>被限流或沒網路，不是查不到。等一下再試、換網路，或用瀏覽器打開 <code>https://doi.org/</code> 加上 DOI。</td></tr>
+    <tr><td><code>SHOW OTHER doi=… source=doi.org</code></td><td>這個 DOI 真的存在（doi.org 有），但不是 Crossref 登記的期刊文章（例如別的註冊機構發的）。打開 <code>https://doi.org/</code> 加上 DOI 看是什麼；<code>add</code> 只收期刊文章，加不進來。</td></tr>
+    <tr><td><code>ADD FAILED: …</code></td><td>看原因：查不到（Crossref 沒有這筆）＝加不進來，這正是工具在保護你，換一篇；不是期刊文章（例如書、會議）＝工具只收期刊文章；被限流或連不上＝等一下再加，不代表是編的。</td></tr>
+    <tr><td><code>show</code>（或 <code>add</code>）等很久，二十秒上下才出來</td><td>正常：Crossref 沒有這篇的摘要，工具在等第二個資料庫（Europe PMC）回答；那邊也沒有時特別慢（老師實測 17–26 秒）。等它跑完，不要重按。</td></tr>
+    <tr><td><code>ADD SKIP: 已經有了</code></td><td>這篇已經在 <code>refs.bib</code> 了，不用再加。</td></tr>
+    <tr><td><code>CHECK FAILED refs=… bad=…: …</code></td><td>後面列的代號跟 Crossref 對不上（多半是有人手改了 <code>refs.bib</code>）。請 AI 把那幾篇刪掉，再用 <code>papers.py add</code> 重新加。</td></tr>
+    <tr><td><code>CHECK SKIPPED: 連不上 Crossref</code></td><td>沒網路，這次沒核對。可以先接著做第 3 部分（做資料、編第一版），連上網路後再補跑一次 <code>uv run tools/papers.py check</code>。</td></tr>
+    <tr><td><code>NEW SKIP: source/ 已經是空白骨架</code>、<code>NEW SKIP: 示範/ 已經存在</code></td><td>它不會蓋掉你做過的東西，這次什麼都沒改。照它印的說明做：想重開一篇，先 <code>--restore</code> 換回示範（現在這篇會自動備份到 <code>我的論文-備份-&lt;時間&gt;/</code>）再跑；或重新解壓一份預設資料夾。</td></tr>
+    <tr><td>想回到示範論文（看原本那篇、做陷阱或練習 2）</td><td>請 AI 執行 <code>uv run tools/new_paper.py --restore</code>，它會把 <code>示範/</code> 裡的示範論文換回來，你現在的論文先備份到 <code>我的論文-備份-&lt;時間&gt;/</code>，最後一行 <code>NEW OK restored=示範 backup=…</code>；再跑一次 <code>uv run build.py</code> 就是示範論文。或重新解壓一份預設資料夾。</td></tr>
+    <tr><td colspan="2"><b>build（路線 A）</b></td></tr>
+    <tr><td><code>BUILD FAILED: 還沒有資料檔 source/data/practice_data.csv：先跑 uv run source/make_data.py 做一份練習資料，再跑 uv run build.py。</code></td><td>空白論文還沒做練習資料：先做第 3 部分的資料，再 build。</td></tr>
+    <tr><td><code>BUILD FAILED: 論文引用了 refs.bib 裡沒有的文獻：…</code></td><td>AI 編了文獻，或代號打錯：把那個 <code>\cite{}</code> 刪掉或改成 <code>refs.bib</code> 有的代號。真的要那篇：用 <code>papers.py add</code> 加，查得到才加得進來。<b>不要叫 AI 手寫一筆。</b></td></tr>
+    <tr><td><code>注意：摘要到討論之間有 N 個手打的數字：…</code></td><td>把那些數字換成 <code>numbers.tex</code> 的代號（0 到 100 分、95% 這種固定值不算）。</td></tr>
+    <tr><td><code>論文用了一個不存在的代號或指令 …</code></td><td>AI 自己發明了代號。打開 <code>output/numbers.tex</code> 看清單，只用裡面有的。</td></tr>
+    <tr><td><code>pdf=none</code></td><td>這台沒有 xelatex：把 <code>output/overleaf.zip</code> 上傳 Overleaf 編（同路線 B 第 1 部分）。</td></tr>
+    <tr><td><code>提醒：還沒有引用任何文獻</code>、最後一行 <code>cites=0</code></td><td>正常：空白論文的各節還是「（待寫）」，寫前言時 <code>\cite{代號}</code> 了才會有參考文獻；這時 build 不跑 bibtex，PDF 照樣出得來。</td></tr>
+    <tr><td><code>有檔案被別的程式開著</code></td><td>關掉開著 <code>output/main.pdf</code> 的 PDF 閱讀器，再跑一次。</td></tr>
+    <tr><td colspan="2"><b>Overleaf（路線 B，也包括路線 A 上傳 zip 的人）</b></td></tr>
+    <tr><td>中文變方框、或編譯錯誤提到 xeCJK、fontspec</td><td>Menu → Compiler 換成 XeLaTeX，再 Recompile。</td></tr>
+    <tr><td>編出來的不是論文（是別的檔）</td><td>目前開著的檔如果有 <code>\documentclass</code>，Overleaf 會編那個檔（11/16 實點過）：左邊先點 <code>main.tex</code>，再按 Recompile。</td></tr>
+    <tr><td>PDF 裡有 <code>[?]</code></td><td>引用代號不在 <code>refs.bib</code>（AI 編的、打錯，或你把原本四篇刪掉了）。改代號、刪掉那個引用，或把那篇加回來。</td></tr>
+    <tr><td>PDF 裡有 <code>??</code></td><td><code>\ref{}</code> 找不到對應的 <code>\label{}</code>：AI 改到表或圖的標籤了，改回 <code>tab:desc</code>、<code>fig:scatter</code>。</td></tr>
+    <tr><td><code>Undefined control sequence</code></td><td>用了 numbers.tex 沒有的代號：打開 <code>numbers.tex</code> 對清單。</td></tr>
+    <tr><td>上傳了新的圖，PDF 還是舊圖</td><td>檔名要剛好是 <code>fig1.png</code>，上傳時選覆蓋；不是就刪掉舊的、改名。</td></tr>
+    <tr><td colspan="2"><b>小工具（路線 B）</b></td></tr>
+    <tr><td>搜文獻小工具寫「這次沒連上（可能是被限流），再等幾秒」</td><td>正常，不是文獻有問題：很多人同時按時，Crossref 會擋一下。小工具會自己等 2–6 秒再試、最多 4 次，還不行就改列離線候選。等它就好，不要一直重按。</td></tr>
+    <tr><td>搜文獻小工具說連不上</td><td>照畫面說的原因處理；學校網路不行就用手機熱點，或把 DOI 貼到 <code>https://doi.org/</code> 後面手動查。</td></tr>
+    <tr><td>按下載沒反應</td><td>圖：按右鍵「另存圖片」，存成 <code>fig1.png</code>。文字：按「複製」，到 Overleaf 打開同名的檔、全選、貼上。</td></tr>
+    <tr><td>紅字說名稱裡不要有某些符號</td><td>名稱、單位、軸標不要有 <code>%</code>、<code>_</code>、<code>&amp;</code> 這些 LaTeX 會出錯的符號。</td></tr>
+    <tr><td colspan="2"><b>內容</b></td></tr>
+    <tr><td>我的 r 很小（例如 0.13），論文卻寫「兩者呈正相關」</td><td>數字自動換了、話沒換。請 AI 照你的數字重寫結果和摘要：p 大於 0.05 就寫「這份資料看不出兩者有明確的關係」，也不要寫成「證明沒有關係」。</td></tr>
+    <tr><td>AI 說它「已經查過」某篇文獻</td><td>沒有看到 <code>papers.py</code> 印出來的那一行就不算。請它用 <code>papers.py show</code> 查給你看，或自己貼 DOI 查。</td></tr>
+    <tr><td>AI 想自己在 refs.bib 寫一筆、或叫我把檢查關掉、改 build.py</td><td>不要。規則 1：文獻只能經過工具；規則 6：不為了過 build 動手腳。</td></tr>
+  </table></div>
+  <h3>問 AI 可以，但照這三條</h3>
+  <ol>
+    <li><b>把事實給足</b>：你貼的那句話、它跑的指令、最後一行的完整原文（例如 <code>DOCTOR NEED …</code> 整行），不要只說「壞了」。</li>
+    <li><b>密碼不給 AI</b>，裝東西跳出的視窗你自己按。</li>
+    <li><b>文獻要看到工具印的字才算</b>：AI 說「我查過了」不算，要看到 <code>SHOW OK</code>、<code>ADD OK</code>、<code>CHECK OK</code> 這種工具印出來的那一行。</li>
+  </ol>
+</section>
+
+<section class="sec" id="basics">
+  <h2>基礎知識補給站</h2>
+  <p class="why">做步驟的時候不用先讀完這一節。想多懂一點，每一題在<a href="concept.html">基礎知識互動頁</a>都有一個可以玩的小互動。</p>
+  <details><summary>命令列（CLI）是什麼？</summary><p>命令列（CLI）就是在終端機打一行字、按 Enter，讓電腦跑一個程式，程式再把結果「印」成文字。AI agent 用命令列的方式跟你一樣：它打 <code>uv run tools/papers.py search "…"</code>，讀印出來的字，再告訴你。好處是能在終端機跑指令的 agent 都能用、你也看得到它打了什麼。不過 AI 沒跑指令也可能自己打一行「OK」，所以要看 agent 畫面上那一塊「執行了什麼指令、印了什麼」的框：最後一行要在那個框裡看到才算；懷疑就請它再跑一次、貼出整段輸出。<a href="concept.html#c1">互動：同一句話，三種情況</a></p></details>
+  <details><summary>MCP 是什麼？跟命令列差在哪？</summary><p>MCP（模型上下文協定）是一種讓工具「登記」到 AI 身上的規格：登記好以後，AI 的工具清單裡就多了 <code>search_papers</code>、<code>add_paper</code> 這些名字，它直接呼叫，拿回整理好的結果，不必打指令。像是把工具做成 AI 手邊的按鈕。今天的 MCP 版跟命令列版接的是同一批程式，結果一樣；命令列每個 agent 都能用，所以是主線，MCP 選做。</p></details>
+  <details><summary>Crossref 是什麼？</summary><p>Crossref 是一個公開的學術書目資料庫：期刊出版社把每篇文章的題目、作者、年份、卷期頁登記在那裡，同時拿到一個 DOI。多數國際期刊的書目都登記在 Crossref，所以拿 DOI 去查，大多查得到這篇的書目長什麼樣。但它不審查期刊品質（出版社入會就能登記）；也有真的 DOI 不在 Crossref（例如資料集、部分中文期刊由別的機構登記），所以工具查不到時會再問 doi.org。不過登記的內容是出版社填的，偶爾缺卷期、作者名全大寫，老師做示範時就遇過，最後還是要對一次出版社的頁面。</p></details>
+  <details><summary>為什麼全班一起搜會被擋？什麼是離線候選？</summary><p>Crossref 免費開放給大家用，但有規定：搜尋大約每秒一次、同時只能一條連線。教室裡的電腦對外常常是同一個網路位址，三十個人同一秒按搜尋，Crossref 會回「太多了，等一下」（這叫限流，代碼 429）。工具收到會自己等幾秒再試；試了幾次還不行，就改用預設資料夾附的<b>離線候選</b>：老師 11/30 先從 Crossref 抓下來存好的真實紀錄與摘要，最後一行會寫 <code>source=offline</code>。被限流或連不上，跟「查不到」不一樣，不代表文獻是編的。</p></details>
+  <details><summary>為什麼 AI 會編文獻？</summary><p>聊天 AI 寫字的方式是「接下來最可能出現什麼字」，它沒有去資料庫查，所以很會寫出作者、期刊、DOI 格式全都對、卻不存在的論文，也會把一個真的 DOI 配上錯的年份。練習 1 那五篇就是例子：兩篇查不到、一篇年份卷期錯。接上工具以後，每一篇都是工具去 Crossref 查回來的，查不到就加不進去。<a href="concept.html#c4">互動：查五篇</a></p></details>
+  <details><summary>「搜得到」不等於「相關」，也不等於「可信」</summary><p>工具查得到，代表「這筆書目在 Crossref 有登記」，不保證它跟你的題目有關、不保證它寫得好，也不保證它的結論支持你。Crossref 不審查期刊品質（出版社入會就能登記），老師實搜時前 5 筆就有 4 筆被引用 0 次，有的期刊沒聽過、有的連作者都沒有。所以挑的時候看：題目真的在講你的題目、期刊名查得到而且正常、被引用次數不是 0（剛出版的例外）。搜尋是照關鍵字比對，被引用次數多也只代表很多人提過它。所以每一篇加之前，打開 DOI 讀摘要：它研究什麼人、看什麼、發現什麼。論文裡講那篇文獻的每一句，都要在摘要裡找得到。</p></details>
+  <details><summary>論文為什麼都長一個樣子？</summary><p>大部分研究論文照「前言、方法、結果、討論」排，英文縮寫叫論文的骨架（IMRaD）。前言講為什麼要問這個問題；方法講你怎麼做，讓別人能照做一次；結果只講看到什麼；討論才講這代表什麼、有什麼限制。摘要是全文的縮小版，通常最後寫。<a href="concept.html#c3">互動：把八句話分到對的節</a></p></details>
+  <details><summary>練習資料跟真的資料差在哪？</summary><p>練習資料是照我們給的設定「抽」出來的，所以它只能拿來練習流程，不能當證據：結果本來就會照設定走。真的研究要說清楚找了誰、怎麼問、多少人回答。<a href="concept.html#c5">互動：換種子看 r 怎麼變</a></p></details>
+  <details><summary>相關係數 r、p 值、信賴區間是什麼？</summary><p>相關係數（r）從 −1 到 1，看兩個變項是不是一起變動：越接近 1 越是「一個大、另一個也大」。p 值（p value）回答的是：「如果兩者其實沒有關係，光靠運氣抽到離 0 這麼遠（正負都算）的 r，機會有多少？」機會很小（常用 0.05 當線）才說「看到了關係」。信賴區間（confidence interval）是這份資料對「真正的相關係數」給出的估計範圍；範圍跨過 0，就不能說有關係。<a href="concept.html#c7">互動：如果其實沒關係</a></p></details>
+  <details><summary>迴歸線、斜率是什麼？</summary><p>迴歸線（regression line）是穿過散點圖、最貼近所有點的一條直線；斜率是「橫軸多 1，縱軸平均多多少」。示範資料的斜率 6.64：每晚多睡一小時，分數平均多 6.64 分——是「平均來說一起變」，不是「多睡就會多考」。</p></details>
+  <details><summary>引用代號怎麼變成 [1]？</summary><p>你在正文寫 <code>\cite{okano2019}</code>，這串叫引用代號（cite key）；用 <code>papers.py add</code> 加的文獻，代號是第一作者姓氏小寫加年份。排版要跑四步：xelatex 先記下「這裡要引用 okano2019」→ bibtex 去 <code>refs.bib</code> 找到它、排好參考文獻 → xelatex 再跑兩次把 [1] 填回正文。代號打錯或 <code>refs.bib</code> 沒有，就會留下 <code>[?]</code>。<a href="concept.html#c8">互動：一步一步看</a></p></details>
+</section>
+
+<section class="sec" id="terms">
+  <h2>名詞小抄</h2>
+  <div class="tw"><table id="terms-table">
+    <tr><th>白話</th><th>英文</th><th>今天在哪裡</th></tr>
+    <tr><td>命令列：在終端機打一行指令、讀印出來的字</td><td>CLI</td><td><code>uv run tools/papers.py search …</code></td></tr>
+    <tr><td>模型上下文協定：把工具登記到 AI 身上</td><td>MCP</td><td><code>tools/paper_mcp.py</code>、<code>search_papers</code></td></tr>
+    <tr><td>論文的骨架：前言、方法、結果、討論</td><td>IMRaD</td><td><code>main.tex</code> 的四個 <code>\section</code></td></tr>
+    <tr><td>數位物件識別碼：論文的身分證字號</td><td>DOI</td><td><code>papers.py show</code>、<code>add</code> 都用它；貼到 <code>https://doi.org/</code> 查</td></tr>
+    <tr><td>種子：亂數的起點</td><td>seed</td><td><code>make_data.py --seed</code>、小工具的「種子」</td></tr>
+    <tr><td>相關係數：兩個變項一起變動的程度</td><td>r</td><td>代號 <code>\Rval</code></td></tr>
+    <tr><td>「如果其實沒關係，抽到這樣的機會」</td><td>p value</td><td>代號 <code>\Pval</code></td></tr>
+    <tr><td>資料對真正 r 給出的估計範圍</td><td>confidence interval</td><td>代號 <code>\Rlow</code>、<code>\Rhigh</code></td></tr>
+    <tr><td>最貼近所有點的直線</td><td>regression line</td><td>圖 1 的橘線；斜率 <code>\Slope</code></td></tr>
+    <tr><td>引用代號</td><td>cite key</td><td><code>\cite{}</code> 大括號裡那串</td></tr>
+  </table></div>
+  <p class="small">LaTeX、Overleaf、Zotero、gnuplot、BibTeX 是 W11、W12 的工具名；Crossref、uv 是工具或資料庫的名字，不用背。</p>
+</section>
+
+<footer>國立東華大學　資訊科技與應用（115-1）W13 學生步驟。這一頁沒有接 AI、不收集任何資料，離線打得開；勾選進度只存在你這台電腦的瀏覽器。論文裡的資料是電腦產生的練習資料，不是真的調查。示範論文的指令與輸出是老師 11/27 在 Windows 實跑的；v2 新工具（doctor、papers、new_paper、MCP）的輸出與秒數是 11/30 在老師的 Mac 上實跑的；Windows、教室電腦、教室網路、Overleaf 上傳、Antigravity 桌面版的 MCP 畫面老師沒有實測，以現場為準。</footer>
+</main>
+<button type="button" class="btn theme" id="theme" aria-label="切換深淺色">深／淺色</button>
+
+<script>
+(function(){
+  "use strict";
+  var pres = document.querySelectorAll("pre.cmd");
+  for (var i = 0; i < pres.length; i++) {
+    (function(pre){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "copy"; b.textContent = "複製";
+      b.addEventListener("click", function(){
+        var t = pre.textContent;
+        function done(ok){ b.textContent = ok ? "已複製" : "請手動選取"; setTimeout(function(){ b.textContent = "複製"; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(fallback(t)); });
+        } else { done(fallback(t)); }
+      });
+      pre.parentNode.appendChild(b);
+    })(pres[i]);
+  }
+  function fallback(t){
+    try {
+      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; document.body.appendChild(ta);
+      ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  var KEY = "w13-itapply-progress-v2";
+  var boxes = document.querySelectorAll("input[data-ck]"), state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function paint(){
+    var n = 0;
+    for (var i = 0; i < boxes.length; i++) {
+      var on = !!state[boxes[i].getAttribute("data-ck")];
+      boxes[i].checked = on; boxes[i].parentNode.classList.toggle("done", on); if (on) n++;
+    }
+    document.getElementById("plbl").textContent = "完成 " + n + "／" + boxes.length;
+    document.getElementById("pbar").style.width = (boxes.length ? (100 * n / boxes.length) : 0) + "%";
+  }
+  for (var j = 0; j < boxes.length; j++) {
+    boxes[j].addEventListener("change", function(){ state[this.getAttribute("data-ck")] = this.checked; save(); paint(); });
+  }
+  document.getElementById("preset").addEventListener("click", function(){ state = {}; save(); paint(); });
+  paint();
+  var q = document.getElementById("q"), rows = document.querySelectorAll("#faq-table tr"), nm = document.getElementById("nomatch");
+  q.addEventListener("input", function(){
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    for (var k = 1; k < rows.length; k++) {
+      var isHead = rows[k].cells.length === 1, txt = rows[k].textContent.toLowerCase();
+      var hit = !v || isHead || txt.indexOf(v) >= 0 || v.split(/\s+/).filter(function(w){ return w.length > 2; }).some(function(w){ return txt.indexOf(w) >= 0; });
+      rows[k].style.display = hit ? "" : "none"; if (hit && !isHead) shown++;
+    }
+    nm.style.display = (v && !shown) ? "block" : "none";
+  });
+  var root = document.documentElement, TK = "w13-itapply-theme";
+  try { var saved = localStorage.getItem(TK); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark"; root.setAttribute("data-theme", next);
+    try { localStorage.setItem(TK, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
