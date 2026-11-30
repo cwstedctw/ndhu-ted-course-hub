@@ -86,12 +86,13 @@ footer{color:var(--mist);font-size:12px;margin-top:8px}
       <tr><td>開空白論文</td><td><code>tools/new_paper.py</code></td><td><code>uv run tools/new_paper.py …</code></td></tr>
       <tr><td>做練習資料</td><td><code>source/make_data.py</code></td><td><code>uv run source/make_data.py --seed …</code>；<code>make_data</code></td></tr>
       <tr><td>算數字、畫圖、排版</td><td><code>analyze.py</code>、gnuplot、xelatex＋bibtex</td><td><code>uv run build.py</code>；<code>build_paper</code>（沒有 xelatex 就上傳 Overleaf）</td></tr>
-      <tr><td>路線 B（教室電腦）</td><td><code>paper-tool.html</code>、<code>data-tool.html</code></td><td>網頁小工具，你自己按</td></tr>
+      <tr><td>路線 B（沒有 agent 時的備案）</td><td><code>paper-tool.html</code>、<code>data-tool.html</code></td><td>網頁小工具，你自己按</td></tr>
     </table></div>
   </div>
 
-  <div class="card"><h2>路線 A：給 AI 的話（全文在 給AI的話.txt）</h2>
+  <div class="card"><h2>路線 A：有 AI agent（筆電或教室電腦）；給 AI 的話全文在 給AI的話.txt</h2>
     <ol>
+      <li>G0 把 <code>https://github.com/cwstedctw/w13-paper-kit</code> 交給 agent：抓下來、讀說明、檢查工具（貼了就跳過 A0）</li>
       <li>A0 讀 AGENTS.md、SETUP.md、WORKFLOW.md，裝工具 → <code>DOCTOR OK</code></li>
       <li>A1 編示範論文 → <code>BUILD OK</code></li>
       <li>A2b 選現成題目（<code>--list-topics</code>、<code>--topic</code>）或 A2 自己訂題目</li>
@@ -103,7 +104,7 @@ footer{color:var(--mist);font-size:12px;margin-top:8px}
     </ol>
   </div>
 
-  <div class="card"><h2>路線 B：教室電腦</h2>
+  <div class="card"><h2>路線 B：沒有 agent 可用時的備案</h2>
     <ol>
       <li>Overleaf → New Project → Upload Project → <code>w13-overleaf.zip</code>；Compiler 選 <b>XeLaTeX</b> → 先點 <code>main.tex</code> → Recompile。</li>
       <li><code>paper-tool.html</code>：搜尋 → 讀摘要 → 加進清單 → 複製 BibTeX，貼到 <code>refs.bib</code> <b>最後面</b>（原本四篇先留著）。</li>

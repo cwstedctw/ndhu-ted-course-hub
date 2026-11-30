@@ -216,27 +216,30 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
 
   <h3>兩條路線，最後都做出 PDF（先選一條）</h3>
   <div class="routes">
-    <div class="a"><h4>路線 A：自己筆電有 AI agent</h4><p>Codex、Claude、Antigravity 其中一個，能在資料夾裡改檔、跑指令。</p><p>agent 幫你裝工具、跑工具；這台沒有 LaTeX 也沒關係，最後上傳 Overleaf 編。</p></div>
-    <div class="b"><h4>路線 B：教室電腦（不能裝東西）</h4><p>用 Overleaf＋兩個網頁小工具（<a href="paper-tool.html">搜文獻</a>、<a href="data-tool.html">練習資料</a>）＋聊天 AI。</p><p>網頁小工具代替命令列的工具；聊天 AI 寫文字，你貼回 Overleaf、自己按 Recompile。</p></div>
+    <div class="a"><h4>路線 A：有 AI agent（筆電或教室電腦）</h4><p>自己的筆電，或教室電腦上的 AI agent（Codex、Claude、Antigravity 其中一個，能在資料夾裡改檔、跑指令），都走這一條。全班先走這條。</p><p>agent 幫你裝工具、跑工具；這台沒有 LaTeX（最後一行 <code>pdf=none</code>）也沒關係，把 <code>output/overleaf.zip</code> 上傳 Overleaf 編出 PDF。</p></div>
+    <div class="b"><h4>路線 B：沒有 agent 可用時的備案</h4><p>沒有 agent 可用，或第 1 部分第 1 步裝工具卡超過 5 分鐘時才用：Overleaf＋兩個網頁小工具（<a href="paper-tool.html">搜文獻</a>、<a href="data-tool.html">練習資料</a>）＋聊天 AI。</p><p>網頁小工具代替命令列的工具；聊天 AI 寫文字，你貼回 Overleaf、自己按 Recompile。</p></div>
   </div>
   <p class="small">下面每一步分四欄：<b class="lab do-l">做什麼</b><b class="lab type-l">說什麼按什麼</b><b class="lab see-l">應該看到</b><span class="dur">多久</span>。深綠框是要複製的（右上角有複製鈕），虛線框是「你應該看到」的樣子，不用打。「多久」寫「課堂排」的是上課分給這一步的時間；寫「指令本身 N 秒」的是老師 11/30 在自己的 Mac 上量的程式執行時間，agent 讀、想、回覆還要另外加，那段還沒量；寫「還沒量」的是還沒實際計時。</p>
 </section>
 
 <section class="sec" id="s0">
   <h2>0　準備（16:10，開場時就做）</h2>
-  <p class="goal">目標：拿到預設資料夾（路線 A）或登入 Overleaf（路線 B）。</p>
-  <h3>路線 A（自己筆電）</h3>
+  <p class="goal">目標：拿到預設資料夾、用 agent 打開（路線 A）；或登入 Overleaf（路線 B 備案）。</p>
+  <h3>路線 A（有 AI agent：筆電或教室電腦）</h3>
   <ol class="steps">
-    <li><p class="do"><b class="lab do-l">做什麼</b>下載預設資料夾，解壓縮到一個好找的地方（例如桌面）。<span class="dur">課堂排 2 分</span></p>
+    <li><p class="do"><b class="lab do-l">做什麼</b>第一種做法（建議）：打開 AI agent（教室電腦上是哪一個，聽老師說），把預設資料夾在 GitHub 的網址交給它，讓它自己抓下來、讀說明、檢查工具。<span class="dur">還沒量</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請把 https://github.com/cwstedctw/w13-paper-kit 下載到這台電腦（用 git clone；沒有 git 就下載 ZIP 解壓），進到那個資料夾，先讀 README.md、AGENTS.md、SETUP.md、WORKFLOW.md，回一行報到，再照 SETUP.md 檢查這台電腦的工具，把檢查表和最後一行給我看。缺的先告訴我要裝什麼、多大，我同意才裝。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>它抓下一個 <code>w13-paper-kit</code> 資料夾（沒有 git、改下載 ZIP 的話叫 <code>w13-paper-kit-main</code>，內容相同），回一行報到「我讀過 AGENTS.md 了，這是 w13-paper-kit。」，再貼出工具檢查表和最後一行 <code>DOCTOR OK …</code> 或 <code>DOCTOR NEED …</code>。貼過這句的人，第 1 部分第 1 步（A0）跳過，直接看那一步怎麼讀表、要不要同意裝。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>第二種做法：從課程網下載預設資料夾，解壓縮到一個好找的地方（例如桌面），再用 agent 打開（下一步）。<span class="dur">課堂排 2 分</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>點 <a href="starter/w13-paper-kit.zip">w13-paper-kit.zip</a> 下載 → 右鍵「全部解壓縮」（Mac 點兩下）。</p>
       <p class="see"><b class="lab see-l">應該看到</b>一個 <code>w13-paper-kit</code> 資料夾，裡面有 <code>README.md</code>、<code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>GEMINI.md</code>、<code>SETUP.md</code>、<code>WORKFLOW.md</code>、<code>給AI的話.txt</code>、<code>build.py</code>、<code>source</code>、<code>tools</code>、<code>練習</code>。</p>
-      <p class="small">同一份也放在 GitHub（內容一樣）：<a href="https://github.com/cwstedctw/w13-paper-kit" target="_blank" rel="noopener">github.com/cwstedctw/w13-paper-kit</a>。你的 agent 能上網、電腦有 git 的話，可以直接跟它說「請把這個網址用 git clone 抓到桌面，再打開那個資料夾」。從 GitHub 按 Code → Download ZIP 也可以，解出來的資料夾會叫 <code>w13-paper-kit-main</code>，內容相同（Mac 請用 Finder 點兩下解壓；終端機的 <code>unzip</code> 解這一份會在中文檔名出錯）。</p></li>
+      <p class="small">也可以自己到 GitHub（<a href="https://github.com/cwstedctw/w13-paper-kit" target="_blank" rel="noopener">github.com/cwstedctw/w13-paper-kit</a>）按 Code → Download ZIP，解出來的資料夾會叫 <code>w13-paper-kit-main</code>，內容相同（Mac 請用 Finder 點兩下解壓；終端機的 <code>unzip</code> 解這一份會在中文檔名出錯）。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>用你的 agent 打開<b>這個資料夾</b>（不是它的上一層）。<span class="dur">課堂排 1 分</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>Codex、Claude Code：在這個資料夾開終端機再啟動（Windows：在資料夾裡的空白處按右鍵，選「在終端機中開啟」；Mac：開「終端機」，打 <code>cd</code> 和一個空格，把資料夾拖進視窗，按 Enter），再打 <code>codex</code> 或 <code>claude</code>；Antigravity：「開啟資料夾」選它。今天要貼的話全部在 <code>給AI的話.txt</code>，也都在這一頁。</p>
       <p class="small">任何 agent 都可以：Codex、Claude、Antigravity、Gemini 打開這個資料夾，都會讀到同一份規則（<code>AGENTS.md</code>；<code>CLAUDE.md</code>、<code>GEMINI.md</code> 只是叫它去讀 <code>AGENTS.md</code>）。<code>SETUP.md</code> 是給 AI 的安裝說明，<code>WORKFLOW.md</code> 是從裝工具到做出 PDF 的逐步流程，<code>README.md</code> 是給你看的說明。</p>
       <p class="see"><b class="lab see-l">應該看到</b>agent 的畫面上寫著目前的資料夾是 <code>w13-paper-kit</code>。下一步在第 1 部分。</p></li>
   </ol>
-  <h3>路線 B（教室電腦）</h3>
+  <h3>路線 B（沒有 agent 可用時的備案）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>下載 Overleaf 用的示範包，登入 Overleaf（W11 開過帳號）。<span class="dur">課堂排 2 分</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>點 <a href="starter/w13-overleaf.zip">w13-overleaf.zip</a> 下載（<b>不用解壓縮</b>）→ 開 Overleaf 登入。</p>
@@ -278,9 +281,9 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
   <div class="note"><b>「最後一行」在哪裡看</b>：agent 跑完一個指令，回覆裡會有一段指令的輸出（通常是灰底或等寬字）；那一段工具印出來的<b>最後一整行</b>就是總結。今天會看到的幾種：<code>DOCTOR OK …</code>／<code>DOCTOR NEED …</code>、<code>NEW OK …</code>／<code>NEW SKIP: …</code>、<code>SEARCH OK …</code>、<code>SHOW OK …</code>／<code>SHOW OTHER …</code>／<code>SHOW FAILED: …</code>、<code>ADD OK …</code>／<code>ADD SKIP: …</code>／<code>ADD FAILED: …</code>、<code>CHECK OK …</code>／<code>CHECK FAILED …</code>／<code>CHECK SKIPPED: …</code>、<code>BUILD OK …</code>／<code>BUILD FAILED: …</code>；做練習資料那支印的是「做好了：……這是練習資料，不是真的調查。」。下面是老師 11/30 跑示範 build 的最後一行：
     <div class="box"><pre class="out wrap"><mark>BUILD OK pdf=output/main.pdf pages=3 cites=4 refs=4 hand_numbers=0 overleaf=output/overleaf.zip</mark></pre></div>
     AI 用自己的話說「做好了」不算，它自己打一行「OK」也不算：agent 畫面上會有一塊「執行了什麼指令、印了什麼」的框（各家長得不一樣），這一行要在那個框裡看到才算；懷疑就請它再跑一次、貼出整段輸出。「報到那一行」則是 <code>AGENTS.md</code> 規定 AI 讀完規則後先講的那一句：「我讀過 AGENTS.md 了，這是 w13-paper-kit。」</div>
-  <h3>路線 A</h3>
+  <h3>路線 A（有 AI agent）</h3>
   <ol class="steps">
-    <li><p class="do"><b class="lab do-l">做什麼</b>貼第一句話（貼在你那個 agent 的對話框，就是平常打字問它的地方），讓 agent 讀規則、檢查工具。<span class="dur">doctor 本身 1.4–1.9 秒；裝工具還沒量（課堂排 10 分）</span></p>
+    <li><p class="do"><b class="lab do-l">做什麼</b>貼第一句話（貼在你那個 agent 的對話框，就是平常打字問它的地方），讓 agent 讀規則、檢查工具。<b>貼過 G0 的人跳過這一句（A0）</b>，直接看下面怎麼判斷、怎麼讀表。<span class="dur">doctor 本身 1.4–1.9 秒；裝工具還沒量（課堂排 10 分）</span></p>
       <div class="box"><pre class="cmd wrap" data-where="agent">請先讀這個資料夾的 AGENTS.md、SETUP.md、WORKFLOW.md。讀完先照 AGENTS.md 回一行報到，再照 SETUP.md 檢查這台電腦的工具：缺的先告訴我要裝什麼、多大，我同意才裝。裝好後執行 uv run tools/doctor.py，把整張表和最後一行給我看。</pre></div>
       <div class="see seelist"><p><b class="lab see-l">應該看到</b>它先回「我讀過 AGENTS.md 了，這是 w13-paper-kit。」，再告訴你缺哪幾樣、要不要裝。</p>
         <p>你回「可以」它才裝（Windows 用 winget、Mac 用 Homebrew）。<b>怎麼判斷要不要同意</b>：先認識三個名字——uv＝幫你準備 Python 的工具；gnuplot＝畫圖的程式；TeX（xelatex）＝把論文排成 PDF 的軟體，沒有也沒關係（改上傳 Overleaf 排）。看它列的是不是 uv、gnuplot（或你自己說要的 TeX）這幾樣，來源是不是 winget 或 Homebrew；是就說可以，不是（例如要你下載不知名的安裝檔、裝別的東西）就說不要，舉手問。跳出「使用者帳戶控制」或要密碼的視窗，<b>你自己按</b>，密碼不要告訴 AI。最後它貼出 doctor 的表，最後一行是：</p></div>
@@ -319,7 +322,7 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
         <p class="see"><b class="lab see-l">應該看到</b>七個工具：<code>doctor</code>、<code>search_papers</code>、<code>show_paper</code>、<code>add_paper</code>、<code>check_refs</code>、<code>make_data</code>、<code>build_paper</code>；搜尋結果跟命令列的 <code>papers.py search</code> 一樣，最後一行一樣是 <code>SEARCH OK …</code>。看不到工具：見卡關總表「MCP 工具沒出現」。</p></li>
     </ol>
   </details>
-  <h3>路線 B</h3>
+  <h3>路線 B（備案：沒有 agent 時）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>把示範包上傳到 Overleaf。<span class="dur">課堂排 3 分</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>Overleaf 專案清單「New Project」→「Upload Project」→ 選 <code>w13-overleaf.zip</code>。</p>
@@ -341,7 +344,7 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
   <h2>2　搜文獻、對 DOI</h2>
   <p class="goal">目標：一份你自己選、每一篇都是工具查回來的 <code>refs.bib</code>；還有 AI 給的五篇，哪幾篇不能用。</p>
   <p class="why">數位物件識別碼（DOI）是一篇文獻的識別碼，像「身分證字號」，由幾個註冊機構發；Crossref 是其中最大宗的一個，期刊出版社把書目登記在那裡。工具拿 DOI 去 Crossref 查（少數真的 DOI 不在 Crossref，工具會再問 doi.org），查不到就加不進來——AI 想編也編不進去。但要記得：<b>搜得到不等於相關</b>，工具給的是候選，選哪篇要你讀過摘要再決定。</p>
-  <h3>路線 A</h3>
+  <h3>路線 A（有 AI agent）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>開一篇空白的論文。兩條擇一：<b>選現成題目（A2b，建議）</b>，或下一步的自己訂題目（A2）。<span class="dur">指令本身 0.1–0.2 秒</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>現成題目的兩個變項、單位、數字設定都調好了，做出來的練習資料一看就懂。先讓 AI 列出來給你選：</p>
@@ -420,7 +423,7 @@ CHECK OK refs=3 ok=3</pre></div>
       <p class="small">上面是老師示範選三篇時，各指令的最後一行（<code>show</code> 只列第一篇的）。</p>
       <p class="see"><b class="lab see-l">應該看到</b>先是每篇的題目、DOI、摘要（<code>show</code> 的最後一行 <code>SHOW OK doi=… year=…</code>）。Crossref 沒有摘要的，工具會再去問第二個資料庫 Europe PMC（摘要那行會寫「摘要（Europe PMC）」），這要等十幾到二十幾秒；兩邊都沒有就明講「摘要：查不到摘要（Crossref 與 Europe PMC 都沒有），請打開 https://doi.org/… 讀。」。你讀完說「可以」，它才加：每篇一行 <code>ADD OK</code>，代號是第一作者姓氏小寫加年份；最後 <code>CHECK OK</code>，兩個數字一樣。摘要存在 <code>source/abstracts/</code>；<code>abstract=no</code> 的那篇（查不到摘要，或離線候選不附摘要），摘要檔會寫請你自己打開 DOI 讀；那一篇在前言裡就先寫「（待我讀原文補）」。讀了覺得不相關就說「不要這篇」，換一篇。沒網路時 <code>check</code> 會印 <code>CHECK SKIPPED: 連不上 Crossref…</code>：可以先接著做第 3 部分，連上網路後再補跑一次 <code>check</code>。工具每次都會提醒：Crossref 給的書目可能缺卷期，自己對一次出版社頁面。</p></li>
   </ol>
-  <h3>路線 B</h3>
+  <h3>路線 B（備案：沒有 agent 時）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>在<a href="paper-tool.html">搜文獻小工具</a>第 1 塊「搜尋：用英文關鍵字找候選」打英文關鍵字。<span class="dur">還沒量</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>「英文關鍵字」框打 <code>sleep duration academic performance college students</code>（或上面路線 A 那幾組）→「幾筆」用預設 → 按「搜尋」。</p>
@@ -451,7 +454,7 @@ CHECK OK refs=3 ok=3</pre></div>
   <h2>3　做練習資料、編第一版</h2>
   <p class="goal">目標：用你自己的種子做一份練習資料，編出有表 1、圖 1 的 PDF。</p>
   <p class="why">種子（seed）是亂數的起點：同一個種子，每次做出來的資料一模一樣；換一個數字，就是另一份。設定都一樣，但抽出來的人每次不同，算出來的 r 也不同——這叫抽樣誤差。<b>你的種子挑一個好記的數字</b>，寫在記事本。</p>
-  <h3>路線 A</h3>
+  <h3>路線 A（有 AI agent）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>先讓 AI 用白話講現在的設定，你說可以再做資料、編 PDF。<span class="dur">make_data 0.1 秒、build 3–6 秒</span></p>
       <div class="box"><pre class="cmd wrap" data-where="agent">請先看 source/topic.json，用白話告訴我現在的設定（第一個變項的平均和範圍、第二個變項的範圍、兩個變項的關係強度）。我說可以以後，執行 uv run source/make_data.py --seed 【你選的數字】，再跑 uv run build.py。告訴我 r、p、斜率是多少（從 output/numbers.tex 讀，不要自己算）。</pre></div>
@@ -462,7 +465,7 @@ CHECK OK refs=3 ok=3</pre></div>
         <p>最後一行 <code>BUILD OK</code>。有 xelatex：打開 <code>output/main.pdf</code>，有表 1、圖 1、練習資料聲明，各節還是「（待寫）」；參考文獻要等你在正文用 <code>\cite{代號}</code> 引用並重編之後才會出現（現在 <code>cites=0</code>）；沒有：<code>pdf=none</code>，上傳 <code>output/overleaf.zip</code> 到 Overleaf 編。資料檔不在時 build 會停下來叫你先做資料。</p>
         <p>老師用預設的現成題目（滑手機與睡眠）、種子 20261130 做出來是 <code>r = -0.16，p = 0.324</code>：設定明明是「每多滑 1 小時少睡 12 分鐘」，抽出來的 40 筆卻看不出明確的關係。你用這個現成題目也可能遇到，這時結果那一節就要照實寫「這份資料看不出兩者有明確的關係」。</p></div></li>
   </ol>
-  <h3>路線 B</h3>
+  <h3>路線 B（備案：沒有 agent 時）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>在<a href="data-tool.html">練習資料小工具</a>把種子換成你的數字，按「做資料＋算數字＋畫圖」。想換題目只有兩種做法：「題目範本」選另一個（睡眠與期中考、滑手機與睡眠），或選「自己填」照第 2 部分小表的數字填。換了題目，Overleaf 裡 <code>main.tex</code> 的標題、前言要自己改成新題目。<span class="dur">課堂排 3 分</span></p>
       <p class="see"><b class="lab see-l">應該看到</b>一句「做好了 40 筆練習資料……r = ……」、一張散點圖、三個文字框。用預設種子 20261130 會跟示範論文的數字一模一樣（r = 0.74）。</p></li>
@@ -482,7 +485,7 @@ CHECK OK refs=3 ok=3</pre></div>
   <h2>4　寫一節＋抓 AI 的錯</h2>
   <p class="goal">目標：結果那一節由 AI 起草、你讀過改過；分得出哪一個錯會被 build 擋下、哪一個只會被提醒、哪幾個要靠人讀。</p>
   <p class="why">每一節不知道怎麼寫，就打開 <code>示範/main.pdf</code>（開空白論文時收進去的示範論文）對照那一節。一次只叫它改一節，改完就編一次、讀一次。一次叫它「把整篇寫好」，錯會混在一大段字裡，你很難抓。</p>
-  <h3>路線 A</h3>
+  <h3>路線 A（有 AI agent）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>先寫<b>結果</b>。<span class="dur">AI 寫的時間還沒量；build 3–6 秒；課堂排 6 分</span></p>
       <div class="box"><pre class="cmd wrap" data-where="agent">請只改 main.tex 的「結果」那一節，照我這次的數字寫成通順的中文。數字一律用 numbers.tex 的代號，不准打數字。p 大於 0.05 的時候，要寫「這份資料看不出兩者有明確的關係」，不可以寫成有相關，也不可以寫成證明沒有關係。改完 build，把 BUILD OK 那一行和 hand_numbers 給我看。</pre></div>
@@ -502,7 +505,7 @@ CHECK OK refs=3 ok=3</pre></div>
       <div class="box"><pre class="cmd wrap" data-where="agent">請 build 一次，給我一張表：改了哪些檔、跑了哪些指令、每個指令的最後一行、PDF 在哪裡（沒編出 PDF 要明講，不可以把 zip 說成 PDF）、哪幾節還是「（待寫）」、哪幾句要我自己核對。</pre></div>
       <p class="see"><b class="lab see-l">應該看到</b>一張表，每個指令都附最後一行。「AI 使用聲明」可以照這張表寫你真的做過的事。</p></li>
   </ol>
-  <h3>路線 B</h3>
+  <h3>路線 B（備案：沒有 agent 時）</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>把下面這段規則貼給聊天 AI，當第一句話。它是預設資料夾 <code>AGENTS.md</code> 裡跟寫作有關的幾條，改寫給聊天 AI 用（路線 B 不用下載那個檔）。<span class="dur">課堂排 1 分</span></p>
       <div class="box"><pre class="cmd wrap" data-where="rules">你是我的寫作助手，幫我寫一篇用練習資料的中文小論文。請照下面六條做：
