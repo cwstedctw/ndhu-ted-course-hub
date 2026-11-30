@@ -388,7 +388,7 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
 <mark>NEW OK title=每天滑手機的時間與睡眠時數 refs=0</mark></pre></div>
       <p class="see"><b class="lab see-l">應該看到</b>（上面是老師用預設的現成題目跑的）最後一行 <code>NEW OK</code>，<code>refs.bib</code> 0 篇；原本的示範論文收進了 <code>示範/</code>（沒有被刪掉）。想換回示範論文：見卡關總表「想回到示範論文」。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>請 AI 用工具搜文獻。關鍵字要英文（Crossref 的資料大多是英文）。<span class="dur">指令本身約 1 秒</span></p>
-      <div class="box"><pre class="cmd wrap" data-where="agent">請用 uv run tools/papers.py search 搜「【英文關鍵字】」，把結果原樣列給我。不要用別的方法找（包括上網搜或憑記憶），不要自己加任何一篇，也不要幫我選。</pre></div>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請用 uv run tools/papers.py search 搜「【英文關鍵字】」，把結果原樣列給我。不要用別的方法找（包括上網搜或憑記憶），不要自己加任何一篇，也不要幫我選。如果結果多半是被引用 0 次或離題的，先告訴我，再問我要不要加 --sort cited --rows 10 重搜一次。</pre></div>
       <div class="fill"><b>填好的例子</b>：【英文關鍵字】可以直接用這幾組（預設資料夾的離線候選也收了這幾個題目，沒網路也搜得到）——滑手機與睡眠：<code>smartphone use sleep duration college students</code>；睡眠與成績：<code>sleep duration academic performance college students</code>；社群媒體與焦慮：<code>social media use anxiety university students</code>；運動與憂鬱：<code>physical activity depressive symptoms college students</code>。自己的題目：把兩個變項翻成英文，再加 <code>college students</code>。</div>
       <div class="box"><pre class="out wrap">在 Crossref 搜「smartphone use sleep duration college students」（只看期刊文章），前 5 筆：
 
@@ -405,12 +405,12 @@ footer{margin:30px 0 0;color:var(--mist);font-size:14px}
 
 提醒：這些是候選，不代表相關。加之前先用 show 或打開 https://doi.org/&lt;DOI&gt; 自己讀摘要。
 <mark>SEARCH OK n=5 source=crossref sort=relevance</mark></pre></div>
-      <p class="small">上面是老師 11/30 搜的原樣（Crossref 的資料天天在長，你搜到的會不一樣）。前 5 筆有 4 筆被引用 0 次、有的連作者都沒有，第 5 筆才是被引用 20 次、真的在講大學生滑手機與睡眠的研究。前 5 筆有 4 筆被引用 0 次，挑不出三篇的時候，請 AI 在指令後面加 <code>--rows 10</code>（多列幾筆）或 <code>--sort cited</code>（照被引用次數排）再搜一次。</p>
+      <p class="small">上面是老師 11/30 搜的原樣（Crossref 的資料天天在長，你搜到的會不一樣）。前 5 筆有 4 筆被引用 0 次、有的連作者都沒有，第 5 筆才是被引用 20 次、真的在講大學生滑手機與睡眠的研究。前 5 筆有 4 筆被引用 0 次：遇到這種結果，AI 會先告訴你，再問要不要加 <code>--rows 10</code>（多列幾筆）或 <code>--sort cited</code>（照被引用次數排）重搜一次；挑不出三篇就回它「要」。</p>
       <p class="see"><b class="lab see-l">應該看到</b>每一筆兩行：第一行是編號和題目（<code>1.</code>、<code>2.</code>……），第二行是第一作者與作者數、年份、期刊、被引用次數、DOI；最後提醒「這些是候選，不代表相關」。搜到的都不相關：換關鍵字，或加上 <code>college students</code> 這類限定詞再搜一次。</p>
       <div class="note"><b>怎麼挑：搜得到不等於相關，也不等於可信</b>（上面老師實搜的前 5 筆就是例子）。挑之前看三件事：①題目真的在講你的題目（兩個變項都有、對象是大學生）②期刊名查得到而且正常 ③被引用次數不是 0（剛出版的例外）。搜到的多半是被引用 0 次：請 AI 在指令後面加 <code>--sort cited</code> 再搜一次（照被引用次數排；老師試過，前三名變成講血壓、微血管、手痛的，題目還是要自己看）。三件事都過了，最後還是要打開 DOI 讀摘要。</div></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>挑三篇題目看起來相關的，<b>先讓工具印出摘要給你讀</b>，確定相關才加，最後核對一次。搜得到不等於相關。<span class="dur">每個指令本身多半 0.1–1.3 秒；要去 Europe PMC 找摘要的那篇 12–27 秒；課堂排 6 分</span></p>
-      <p class="type"><b class="lab type-l">說什麼按什麼</b>【幾、幾、幾】＝搜尋結果每一筆前面的編號。例如你想要第 1、3、4 筆，就寫「我要第 1、3、4 篇」。</p>
-      <div class="box"><pre class="cmd wrap" data-where="agent">我要第【幾、幾、幾】篇。請先用 uv run tools/papers.py show 把這幾篇的題目、DOI、摘要印給我看；我說可以以後，再用 uv run tools/papers.py add 一篇一篇加，最後跑 uv run tools/papers.py check。把每個指令的最後一行給我看。</pre></div>
+      <p class="type"><b class="lab type-l">說什麼按什麼</b>「最後一次搜尋那份清單」＝你最後一次搜出來的那份（重搜過就是重搜那份）；【幾、幾、幾】＝那份清單每一筆前面的編號。例如你想要第 1、3、4 筆，就寫「我要最後一次搜尋那份清單的第 1、3、4 篇」。</p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">我要最後一次搜尋那份清單的第【幾、幾、幾】篇。請先用 uv run tools/papers.py show 把這幾篇的題目、DOI、摘要印給我看；我說可以以後，再用 uv run tools/papers.py add 一篇一篇加，最後跑 uv run tools/papers.py check。把每個指令的最後一行給我看。</pre></div>
       <div class="box"><pre class="out wrap">SHOW OK doi=10.2196/77796 year=2025
 ADD OK key=yin2025 refs=1 abstract=yes
 ADD OK key=yang2019 refs=2 abstract=yes
@@ -453,8 +453,8 @@ CHECK OK refs=3 ok=3</pre></div>
   <h3>路線 A</h3>
   <ol class="steps">
     <li><p class="do"><b class="lab do-l">做什麼</b>先讓 AI 用白話講現在的設定，你說可以再做資料、編 PDF。<span class="dur">make_data 0.1 秒、build 3–6 秒</span></p>
-      <div class="box"><pre class="cmd wrap" data-where="agent">請先看 source/topic.json，用白話告訴我現在的設定（兩個變項的平均、範圍、關係強度）。我說可以以後，執行 uv run source/make_data.py --seed 【你選的數字】，再跑 uv run build.py。告訴我 r、p、斜率是多少（從 output/numbers.tex 讀，不要自己算）。</pre></div>
-      <div class="fill"><b>填好的例子</b>：【你選的數字】＝任何你喜歡的整數，例如生日 <code>1130</code>。同一個數字每次做出來的資料都一樣，換一個數字就是另一份。
+      <div class="box"><pre class="cmd wrap" data-where="agent">請先看 source/topic.json，用白話告訴我現在的設定（第一個變項的平均和範圍、第二個變項的範圍、兩個變項的關係強度）。我說可以以後，執行 uv run source/make_data.py --seed 【你選的數字】，再跑 uv run build.py。告訴我 r、p、斜率是多少（從 output/numbers.tex 讀，不要自己算）。</pre></div>
+      <div class="fill"><b>先看懂它講的設定</b>：<code>topic.json</code> 裡第一個變項有平均和範圍；第二個變項是用第一個變項算出來的（基準＋斜率×第一個變項＋隨機差異），所以只有範圍、沒有平均，AI 說不出第二個變項的平均是正常的。<br><b>填好的例子</b>：【你選的數字】＝任何你喜歡的整數，例如生日 <code>1130</code>。同一個數字每次做出來的資料都一樣，換一個數字就是另一份。
         <p>它回報的三個數字：<b>r</b>（相關係數）是兩樣東西一起變動的程度，−1 到 1；<b>p</b>（p 值）是「如果其實沒關係，光靠運氣抽到這樣的機會」，小於 0.05 才說看得到關係；<b>斜率</b>是第一個變項多 1，第二個平均多（或少）多少。<a href="concept.html#c5">互動：換種子看 r</a>、<a href="concept.html#c7">p 值</a></p>
         <p>自己的題目（用通用設定開的）：先請 AI 照你的題目把 <code>topic.json</code> 的平均、範圍、關係強度改成合理的數字，你看過說可以再做資料。</p></div>
       <div class="see seelist"><p><b class="lab see-l">應該看到</b><code>topic.json</code> 是新題目的設定檔（題目、兩個變項的名稱與單位、平均、標準差、範圍、關係強度）。想改設定，請 AI 改這個檔、改完再做一次資料。</p>
@@ -488,12 +488,15 @@ CHECK OK refs=3 ok=3</pre></div>
       <div class="fill"><b>這兩個檔是什麼</b>：<code>main.tex</code> 是論文本文（在 <code>source/</code>），AI 改的就是它；<code>numbers.tex</code> 是 build 算好的數字清單（在 <code>output/</code>），每個數字有一個代號，例如 <code>\Rval</code> 就是 r。<code>hand_numbers</code> 是「手打的數字有幾個」，要是 0。</div>
       <p class="see"><b class="lab see-l">應該看到</b>新的結果裡沒有阿拉伯數字，只有 <code>\Rval</code>、<code>\Pval</code> 這種代號；<code>hand_numbers=0</code>；PDF 的說法跟你的數字對得上。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>時間夠再寫<b>前言</b>：只能用工具加進來的文獻。<span class="dur">AI 寫的時間還沒量；build 3–6 秒</span></p>
-      <div class="box"><pre class="cmd wrap" data-where="agent">請只改「前言」。只能引用 refs.bib 裡的文獻；每篇只能寫 source/abstracts/ 裡那個摘要檔有的事，摘要檔寫查不到的，就寫「（待我讀原文補）」。最後一段寫我的研究問題：【一句話】。</pre></div>
-      <div class="fill"><b>填好的例子</b>：【一句話】＝<code>大學生每天滑手機的時間，跟每晚的睡眠時間有沒有一起變動？</code>。「（待我讀原文補）」＝這句 AI 沒有根據可寫，你之後要自己打開那篇的 DOI 讀了再補上。摘要檔寫「查不到摘要」或「離線候選不附這一篇的摘要（出版社保留權利）」的那一篇，就是這種。</div>
-      <p class="see"><b class="lab see-l">應該看到</b><code>\cite{}</code> 裡只有你 <code>refs.bib</code> 的代號；每一句講文獻的話，你都在 <code>source/abstracts/</code> 那個檔找得到。</p></li>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請只改「前言」。只能引用 refs.bib 裡的文獻；每篇只能寫 source/abstracts/ 裡那個摘要檔有的事，摘要檔寫查不到的，就寫「（待我讀原文補）」。文獻裡的人數、百分比用中文數字寫（例如約三千位、近七成），因為阿拉伯數字 build 會當成手打的結果數字。最後一段寫我的研究問題：【一句話】。改完 build，把最後一行給我看。</pre></div>
+      <div class="fill"><b>填好的例子</b>：【一句話】＝<code>大學生每天滑手機的時間，跟每晚的睡眠時間有沒有一起變動？</code>。文獻裡的人數、百分比要用中文數字（例如約三千位、近七成），因為 build 會把阿拉伯數字當成手打的結果數字。「（待我讀原文補）」＝這句 AI 沒有根據可寫，你之後要自己打開那篇的 DOI 讀了再補上。摘要檔寫「查不到摘要」或「離線候選不附這一篇的摘要（出版社保留權利）」的那一篇，就是這種。</div>
+      <p class="see"><b class="lab see-l">應該看到</b><code>\cite{}</code> 裡只有你 <code>refs.bib</code> 的代號；每一句講文獻的話，你都在 <code>source/abstracts/</code> 那個檔找得到；最後一行 <code>BUILD OK</code>、<code>hand_numbers=0</code>。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>時間夠再寫<b>討論與限制</b>。<span class="dur">AI 寫的時間還沒量；build 3–6 秒</span></p>
       <div class="box"><pre class="cmd wrap" data-where="agent">請只改「討論」和「限制」。不准把相關寫成因果、不准把練習資料寫成真的調查、不准加新文獻。改完 build，把最後一行給我看，再列出你覺得我最該自己核對的三句。</pre></div>
       <p class="see"><b class="lab see-l">應該看到</b>它列出三句要你核對的話，你逐句用下面的抓錯三問核對。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>（時間不夠就課後做）補完<b>方法、摘要、AI 使用聲明</b>（A8b）。十句話到這裡只寫了結果、前言、討論，這三節還是「（待寫）」；這一步補完，才是一篇完整的小論文。<span class="dur">AI 寫的時間還沒量；build 3–6 秒</span></p>
+      <div class="box"><pre class="cmd wrap" data-where="agent">請列出 main.tex 裡還是「（待寫）」的節，一次補一節：「方法」照 source/topic.json 和兩支程式實際做的事寫，數字用 numbers.tex 的代號，設定檔裡的範圍和關係強度不用抄數字（表 1 已經有實際的最小值和最大值）；「摘要」最後寫，兩三句講問題、資料、結果、限制；「AI 使用聲明」先列出你實際幫我做了哪些事，我確認後再寫進去。每補一節就 build，把最後一行給我看。作者欄我自己改。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>它先列出還是「（待寫）」的節，再一節一節補，每補一節貼一次最後一行 <code>BUILD OK</code>。「AI 使用聲明」它會先列出實際做了哪些事等你確認；作者欄（<code>\author{}</code>）你自己改。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>收尾：請它整理做了什麼。<span class="dur">AI 寫的時間還沒量；build 3–6 秒</span></p>
       <div class="box"><pre class="cmd wrap" data-where="agent">請 build 一次，給我一張表：改了哪些檔、跑了哪些指令、每個指令的最後一行、PDF 在哪裡（沒編出 PDF 要明講，不可以把 zip 說成 PDF）、哪幾節還是「（待寫）」、哪幾句要我自己核對。</pre></div>
       <p class="see"><b class="lab see-l">應該看到</b>一張表，每個指令都附最後一行。「AI 使用聲明」可以照這張表寫你真的做過的事。</p></li>
@@ -530,7 +533,7 @@ CHECK OK refs=3 ok=3</pre></div>
       <div class="note"><b>抓錯三問</b>：①這個數字是代號嗎？代號對得到 <code>numbers.tex</code> 嗎？②這篇文獻在 <code>refs.bib</code> 嗎？它說的事，摘要裡真的有寫嗎？③有沒有「證明」「導致」「會提升」這種因果的字？有沒有把練習資料講成真的調查？</div>
       <p class="see"><b class="lab see-l">應該看到</b>至少找到一個要改的地方（很多人會在摘要找到，因為摘要最常被忘記改）。</p></li>
   </ol>
-  <div class="late"><b>來不及的時候</b>：結果那一節（A6 或路線 B 的「結果」）一定做；前言、討論（A7、A8）做不完留到課後自己接著做。練習 2 至少找到三個錯。</div>
+  <div class="late"><b>來不及的時候</b>：結果那一節（A6 或路線 B 的「結果」）一定做；前言、討論（A7、A8）和補方法、摘要、AI 使用聲明（A8b）做不完留到課後自己接著做。練習 2 至少找到三個錯。</div>
   <label class="check"><input type="checkbox" data-ck="p4"><span>結果那一節改過、我讀過每一句；練習 2 的五個錯找到至少三個，也說得出哪一個會被擋下、哪一個只會被提醒、哪三個要靠人讀。</span></label>
 </section>
 
@@ -540,7 +543,7 @@ CHECK OK refs=3 ok=3</pre></div>
   <h2>收尾</h2>
   <p class="why">今天不收作業、不計分。PDF 是你自己的，留著；沒掃到點名 QR 的，現在補掃。</p>
   <ol class="steps">
-    <li><p class="do"><b class="lab do-l">做什麼</b>最後編一次，三件事自己看一遍，PDF 自己留著。<span class="dur">課堂排 2 分</span></p>
+    <li><p class="do"><b class="lab do-l">做什麼</b>最後編一次，三件事自己看一遍，PDF 自己留著。PDF 裡還有「（待寫）」就是還沒寫完：課後照第 4 部分的 A8b 補完。<span class="dur">課堂排 2 分</span></p>
       <p class="see"><b class="lab see-l">應該看到</b>①最上面的練習資料聲明框還在（印著你的種子）②沒有 <code>??</code>、<code>[?]</code> ③作者欄改成你的稱呼（可用化名；路線 A 請 AI 改 <code>main.tex</code> 的 <code>\author{}</code> 那一行，路線 B 在 Overleaf 自己改那一行）、AI 使用聲明改成你真的做過的事。Overleaf 下載 PDF：PDF 預覽旁的下載鈕（位置以現場畫面為準）。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>回答自己一題：<b>AI 在你的論文裡哪裡錯了、你怎麼發現的？</b><span class="dur">課堂排 3 分</span></p>
       <p class="type"><b class="lab type-l">說什麼按什麼</b>自己在心裡回答一次，或跟旁邊同學講，不用交。找不到，就講練習 1 或練習 2 你抓到的那一個。</p>
@@ -553,7 +556,7 @@ CHECK OK refs=3 ok=3</pre></div>
 <section class="sec" id="faq">
   <h2>卡關總表（可以搜尋）</h2>
   <p class="why">先把整段錯誤訊息複製下來，貼進搜尋框找；表上找不到，把完整訊息貼給 AI，再不行舉手。</p>
-  <input type="search" class="search" id="q" placeholder="貼上錯誤訊息或關鍵字，例如 DOCTOR NEED、SEARCH FAILED、refs.bib、gnuplot、方框" aria-label="搜尋卡關對照">
+  <input type="search" class="search" id="q" placeholder="貼上錯誤訊息或關鍵字，例如 DOCTOR NEED、SEARCH FAILED、沙盒、refs.bib、gnuplot、方框" aria-label="搜尋卡關對照">
   <p class="nomatch" id="nomatch">表上沒有這一條：把完整錯誤訊息貼給 AI，或舉手叫老師。</p>
   <div class="tw"><table id="faq-table">
     <tr><th>看到什麼</th><th>先做這個</th></tr>
@@ -564,6 +567,7 @@ CHECK OK refs=3 ok=3</pre></div>
     <tr><td><code>uv</code> 找不到、不是內部或外部命令</td><td>請 agent 照 <code>SETUP.md</code> 裝 uv、你同意再裝；裝完重開 agent。來不及就改走路線 B。</td></tr>
     <tr><td><code>找不到 gnuplot</code></td><td>請 agent 照 <code>SETUP.md</code> 裝（Windows：winget），裝完重開；裝不了改走路線 B。</td></tr>
     <tr><td>MCP 工具沒出現（AI 說看不到 paper-kit）</td><td>MCP 是選做，用命令列一樣做得完。要接：設定改完要重開 agent；Claude Code 第一次會問要不要啟用，要按允許；還是沒有就請 AI 照 <code>SETUP.md</code>〈用 MCP 接上〉再檢查一次設定檔。Antigravity 的 MCP 設定是全域的（不讀資料夾裡的設定檔），桌面版要在 MCP Servers 畫面按 Refresh（老師只在命令列版 agy 接通過，桌面版還沒實測）。<code>doctor</code> 的表會印這個資料夾的 MCP 啟動指令，可以直接複製。</td></tr>
+    <tr><td>agent 問能不能在沙盒外執行指令（sandbox、要你允許）</td><td>看清楚它要跑的指令：是 <code>uv run</code> 開頭、在這個預設資料夾裡的，才允許；別的（刪檔、裝不知名的東西、上傳）先說不要、舉手問。Mac 上 agent 開著沙盒模式時，<code>uv</code> 可能直接當掉、訊息提到 <code>system-configuration</code>，這時在沙盒外跑才會過（預設資料夾 <code>SETUP.md</code> 寫的；11/30 在一台 Mac 的 Antigravity 命令列遇到，課堂上還沒驗）。</td></tr>
     <tr><td>終端機的中文變成亂碼</td><td>不影響結果，看最後一行。</td></tr>
     <tr><td colspan="2"><b>搜文獻、加文獻（兩條路線）</b></td></tr>
     <tr><td><code>SEARCH FAILED: …</code></td><td>看冒號後面的原因，工具分三種講：查不到、被限流（太多人同時搜）、連不上。後兩種<b>不代表文獻是編的</b>。工具會自己等一下再試；還不行就隔一分鐘、跟同學錯開再搜，或改用<a href="paper-tool.html">搜文獻小工具</a>。</td></tr>
