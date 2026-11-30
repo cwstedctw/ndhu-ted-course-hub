@@ -187,6 +187,8 @@ ol.steps .type > p,ol.steps .see > p{margin:2px 0}
 .part > span{display:block;font-size:clamp(19px,3vw,23px);font-weight:900;line-height:1.4}
 .sub{border-top:1px dashed var(--line);margin-top:16px;padding-top:4px;scroll-margin-top:64px;min-width:0}
 section.sec{scroll-margin-top:64px}
+/* 錨點跳過去時，標題不被固定的進度列蓋住（雙語版進度列約 111 px） */
+[id],section.sec[id],.sub[id],.part[id],footer.sec[id]{scroll-margin-top:132px}
 #faq-table td:first-child{width:42%}
 @media (max-width:760px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.progress .ptoc{display:none}ol.steps > li{padding-left:34px}.musts li{padding-left:32px}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
@@ -273,7 +275,7 @@ section.sec{scroll-margin-top:64px}
       <p class="type"><b class="lab type-l">打什麼</b>現在不用打，第二部分再打。</p>
       <p class="see"><b class="lab see-l">應該看到</b>你記得資料夾在哪。<span class="wn">⚠️ 這條路老師只在 Mac 上實走過，沒在 Windows 試過</span>（教室是 Windows PowerShell 5.1）。W11 是回家作業，教室電腦上有沒有那個資料夾與登入狀態不確定 <span class="tag">動手規格 §〇 C2</span>。</p></li>
   </ol>
-  <label class="check"><input type="checkbox" data-ck="s0"><span>已經登入 Kaggle，比賽頁看得到 Submissions 分頁；知道 <code>spaceship</code> 資料夾在哪（或知道要重建）。</span></label>
+  <label class="check"><input type="checkbox" data-ck="s0"><span>已經登入 Kaggle，比賽頁看得到 Submissions 分頁；知道第二部分要用哪個 <code>spaceship</code> 資料夾，或已經決定走網頁備案。</span></label>
 </section>
 
 <div class="part" id="part1"><b>第一部分（第 1–4 節）</b><span>在 Kaggle 網頁上親手做一次</span></div>
@@ -418,9 +420,9 @@ print("寫出 submission.csv｜wrote submission.csv:", len(pred), "列｜rows")
     <li><p class="do"><b class="lab do-l">做什麼</b>存版本：按右上 Save Version，會跳出 Save version 面板。Version Type 預設就是 Save &amp; Run All (Commit)（底下小字：Run a fresh copy of your notebook and save the output），直接按右下 Save。<span class="dur">多久：實測一分多鐘</span></p>
       <p class="type"><b class="lab type-l">按什麼</b>Save Version → Save。</p>
       <p class="see"><b class="lab see-l">應該看到</b>左下會跳出一個清單，那一版先顯示 Running，老師那次一分多鐘後變成 Successful <span class="tag">動手規格 §〇 C</span>。</p></li>
-    <li><p class="do"><b class="lab do-l">做什麼</b>等上一步那一版顯示 Successful 再做（老師是等到 Successful 才開面板的）。交出去：回比賽頁，按右上的 Submit Prediction，會開 Submit to Competition 面板，上面寫今天還剩幾次（例：You have 9 submissions remaining today. This resets in 9 hours.）。<span class="dur">多久：約 1 分鐘</span></p>
+    <li><p class="do"><b class="lab do-l">做什麼</b>等上一步那一版顯示 Successful 再做（老師是等到 Successful 才開面板的）。交出去：回到 Spaceship Titanic 的比賽頁（開 Notebook 之前的那一頁，網址是 kaggle.com/competitions/spaceship-titanic），按右上的 Submit Prediction（官方說明寫的 Submit Predictions 是同一顆按鈕），會開 Submit to Competition 面板，上面寫今天還剩幾次（例：You have 9 submissions remaining today. This resets in 9 hours.）。<span class="dur">多久：約 1 分鐘</span></p>
       <p class="type"><b class="lab type-l">按什麼</b>面板有三個分頁：File Upload、Notebook、MCP。選 Notebook 分頁，先核對三個欄位：Select Notebook 是剛才那一本、Notebook Version 是剛存的最新版本、Output File 是 <code>submission.csv</code>；都對了，再按面板最下面的送出鈕。</p>
-      <p class="see"><b class="lab see-l">應該看到</b>Select Notebook、Notebook Version、Output File 三個欄位會自動帶出剛存的那一本、最新版本、<code>submission.csv</code>；底下的 Submission Description 可以填一句話 <span class="tag">動手規格 §〇 C</span>。<span class="wn">⚠️ 老師沒有按下送出，按下送出之後的畫面沒看過</span>。</p></li>
+      <p class="see"><b class="lab see-l">應該看到</b>按送出之前，Select Notebook、Notebook Version、Output File 三個欄位已經自動帶出剛存的那一本、最新版本、<code>submission.csv</code>；底下的 Submission Description 可以填一句話 <span class="tag">動手規格 §〇 C</span>。<span class="wn">⚠️ 老師沒有按下送出，按下送出之後的畫面沒看過</span>。</p></li>
     <li><p class="do"><b class="lab do-l">做什麼</b>看分數：到比賽頁的 Submissions 分頁。<span class="dur">多久：約 1 分鐘</span></p>
       <p class="type"><b class="lab type-l">按什麼</b>Submissions 分頁。</p>
       <p class="see"><b class="lab see-l">應該看到</b>上面有 All、Successful、Errors 三個篩選 <span class="tag">動手規格 §〇 C</span>。分數多少，先猜再看下面。找到剛交的那一筆，分數出現後記下來；找不到，或那一筆出現在 Errors，就舉手。</p></li>
@@ -454,7 +456,7 @@ print("寫出 submission.csv｜wrote submission.csv:", len(pred), "列｜rows")
   <p class="note"><span class="wn">⚠️ 這條路老師只在 Mac 上實走過，沒在 Windows 試過</span>（教室是 Windows PowerShell 5.1）<span class="tag">動手規格 §〇 C2</span>。</p>
 
   <h3>選一個設定，先猜再揭曉</h3>
-  <p>一次只改一行。點下面一顆按鈕選一個設定（★ 是預設，選它等於沒改），猜「自己估的分數」會比預設的 0.8119 高還是低，再揭曉；然後照下面六步真的去跑，對「五輪平均」那一行的數字 <span class="tag">動手規格 §〇 B</span>。</p>
+  <p>一次只改一行。點下面一顆按鈕選一個設定（★ 是預設，拿來對照；請選沒有 ★ 的），猜「自己估的分數」會比預設的 0.8119 高還是低，再揭曉；然後照下面六步真的去跑，對「五輪平均」那一行的數字 <span class="tag">動手規格 §〇 B</span>。</p>
   <div class="tw"><table data-src="動手規格 §〇 A">
     <tr><th><code>COLUMNS</code></th><th>用哪些欄</th></tr>
     <tr><td><code>"raw10"</code></td><td>原本的 10 欄</td></tr>
@@ -587,7 +589,7 @@ print("寫出 submission.csv｜wrote submission.csv:", len(pred), "列｜rows")
       <button type="button" class="opt" aria-pressed="false">因為大家用同一個帳號交</button>
     </div>
     <div class="qbar"><button type="button" class="btn primary rv">揭曉</button><span class="yours"></span></div>
-    <div class="ans" hidden><p>程式裡切法和模型的亂數種子都固定是 0（<code>random_state=0</code>），同樣的程式、資料和設定，每次算出一樣的結果 <span class="wn">⚠️ 一般說法</span>。實跑時，預設設定產出的答案檔跟老師交的那一份完全相同（雜湊相同）<span class="tag">動手規格 §〇 B</span>，所以交出去應該也是 0.80126 <span class="tag cs">內容規格 §〇 J</span>。</p></div>
+    <div class="ans" hidden><p>程式裡切法和模型的亂數種子都固定是 0（<code>random_state=0</code>），同樣的程式、資料和設定，在同樣的環境裡每次算出一樣的結果 <span class="wn">⚠️ 一般說法</span>。實跑時，預設設定產出的答案檔跟老師交的那一份完全相同（雜湊相同）<span class="tag">動手規格 §〇 B</span>，所以交出去應該也是 0.80126 <span class="tag cs">內容規格 §〇 J</span>。</p></div>
   </div>
   <div class="qq">
     <h3>3. 1000 棵自己估的 0.8003，比 300 棵的 0.8119 還低。樹多了，為什麼反而低？</h3>
@@ -616,14 +618,15 @@ print("寫出 submission.csv｜wrote submission.csv:", len(pred), "列｜rows")
     <tr><td>出現別的紅字</td><td>可能是貼的時候少了幾行或多了字。把整格刪掉，回<a href="#s2">第 2 步</a>按「複製程式」重貼一次，再執行。</td></tr>
     <tr><td>改完設定之後出現紅字</td><td>先看那兩行。<code>TREES</code> 後面是第二部分列的整數，不加引號；<code>COLUMNS</code> 後面是清單上的小寫字，兩邊要有半形雙引號，例如 <code>"raw10"</code> <span class="tag">動手規格 §〇 A</span>。還是不行，就把程式格清空，重貼原本的程式，再只改一個地方。</td></tr>
     <tr><td>按了執行，看不到輸出</td><td>輸出在那一格的正下方；格子很長，要往下捲才看得到。按下 Run All 之後要先等 Waiting for Jupyter…，大約十到三十秒後才開始跑 <span class="tag">動手規格 §〇 C</span>。</td></tr>
-    <tr><td>分數不是 0.80126</td><td>先核對三件事：兩行設定有沒有改回預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>）；輸出是不是最新一次（五輪平均是 0.8119）<span class="tag">動手規格 §〇 B</span>；交的是不是剛存的那個版本（面板的 Notebook Version 是最新那一版）<span class="tag">動手規格 §〇 C</span>。0.80126 是預設設定的核對值；有改過設定，公開分數可能不一樣，記下 Kaggle 實際給的那個（第二部分）。</td></tr>
-    <tr><td>交不出去</td><td>先看 Submit to Competition 面板上寫今天還剩幾次 <span class="tag">動手規格 §〇 C</span>。剩 0 次就是交滿 10 次了，明天再交 <span class="tag">動手規格 §〇 B</span>；還有次數卻交不出去，把錯誤原文留著，舉手。</td></tr>
+    <tr><td>用預設設定交，公開分數卻不是 0.80126</td><td>先核對三件事：兩行設定有沒有改回預設（<code>TREES = 300</code>、<code>COLUMNS = "all15"</code>）；輸出是不是最新一次（五輪平均是 0.8119）<span class="tag">動手規格 §〇 B</span>；交的是不是剛存的那個版本（面板的 Notebook Version 是最新那一版）<span class="tag">動手規格 §〇 C</span>。0.80126 是預設設定的核對值；有改過設定，公開分數可能不一樣，記下 Kaggle 實際給的那個（第二部分）。</td></tr>
+    <tr><td>交不出去</td><td>先看 Submit to Competition 面板上寫今天還剩幾次 <span class="tag">動手規格 §〇 C</span>。剩 0 次就是交滿 10 次了，等面板上寫的重設時間過了再交 <span class="tag">動手規格 §〇 B</span>；還有次數卻交不出去，把錯誤原文留著，舉手。</td></tr>
     <tr><td colspan="2"><b>命令列那一部分</b></td></tr>
     <tr><td>命令列走不通（沒有 <code>spaceship</code> 資料夾、沒登入、指令出錯）</td><td>教室電腦沒有 W11 的 <code>spaceship</code> 資料夾、沒登入、或指令出錯的人，不必卡在這裡。回到第一部分那本 Notebook，在網頁上直接改程式第 3 行或第 4 行（開頭寫著 <code>TREES =</code> 或 <code>COLUMNS =</code> 的那一行，一次只改一行），再照第一部分的 Run All（第 3 步）、Save Version 與交出去（第 4 步）做一次。跑的是同一支程式、同一份資料，「五輪平均」應該跟第二部分表上同一種設定的數字一樣 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 這條備案用到的按鈕都在第一部分走過（最後按下送出除外），但「改了設定再從網頁跑」這個組合老師沒有實際做過（十種設定的數字是用命令列推上去量的）</span>。</td></tr>
     <tr><td>印出 <code>Authentication required</code></td><td>還沒登入。照 W11 第 2 步，打 <code>uv run kaggle auth login</code> <span class="tag">動手規格 §〇 C2</span>。</td></tr>
-    <tr><td>找不到 <code>kaggle</code> 或 <code>uv</code></td><td>可能不在 <code>spaceship</code> 資料夾裡，或這台電腦沒裝過。先進到那個資料夾再打；這台電腦沒有，就照 W11 回家作業頁第 0–2 步重建 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 教室的 Windows 電腦上有沒有 W11 那個資料夾，沒在 Windows 試過</span>。</td></tr>
+    <tr><td>找不到 <code>kaggle</code> 或 <code>uv</code></td><td>這台電腦有 W11 的 <code>spaceship</code> 資料夾，就先進到那個資料夾再打一次。沒有那個資料夾，或再試還是出錯，直接走第二部分的網頁備案（自己的電腦想之後補做，再照 W11 回家作業頁第 0–2 步重建） <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 教室的 Windows 電腦上有沒有 W11 那個資料夾，沒在 Windows 試過</span>。</td></tr>
     <tr><td><code>status</code> 一直是 RUNNING</td><td>老師那次大約 50 秒跑完。等一分鐘再打一次；<code>TREES = 1000</code> 比較久 <span class="tag">動手規格 §〇 C2</span> <span class="tag">動手規格 §〇 B</span>。</td></tr>
     <tr><td>logs 一堆符號或亂碼</td><td>一堆符號是正常的：每一行外面包著 <code>{"stream_name":…}</code>，程式印的字在 <code>data</code> 裡。看不懂或亂碼，就打開上一步（第二部分第 4 步 push）印出來的網址，在網頁上看輸出 <span class="tag">動手規格 §〇 C2</span>。<span class="wn">⚠️ 中文在 Windows 終端機會不會亂碼，沒在 Windows 試過</span>。</td></tr>
+    <tr><td>出現 <code>UnicodeDecodeError</code> 或 <code>UnicodeEncodeError</code>（訊息裡可能有 cp950）</td><td>這是 Windows 終端機文字編碼的問題。<span class="wn">⚠️ 沒在 Windows 試過，老師沒有現成的解法</span>；不要卡在這裡，直接走第二部分的網頁備案。</td></tr>
     <tr><td>命令列交不出去</td><td>可能是今天已經交滿 10 次；回網頁的 Submit to Competition 面板看還剩幾次 <span class="tag">動手規格 §〇 B</span>。還有次數卻交不出去，把錯誤原文留著，舉手。</td></tr>
   </table></div>
   <h3>問 AI 可以，但照這三條</h3>
@@ -677,7 +680,7 @@ print("寫出 submission.csv｜wrote submission.csv:", len(pred), "列｜rows")
   <h3>沒驗的六件</h3>
   <ol>
     <li>網頁那條路：貼上程式的那一下、按下送出之後的畫面，沒有實際做過（其餘已實走）。命令列那條路：沒在 Windows 試過 <span class="tag">動手規格 §〇 D</span>。</li>
-    <li>沒做手機驗證的帳號，能不能執行 Notebook、能不能交件，沒試過；官方說明寫，Notebook 要開網路或用 GPU 才需要先做手機驗證，這支程式兩樣都不用 <span class="tag">動手規格 §〇 C</span> <span class="tag">動手規格 §〇 D</span>。</li>
+    <li>沒做手機驗證的帳號，能不能執行 Notebook、能不能交件，沒試過；官方說明寫，Notebook 要開網路或用 GPU 要先做手機驗證，這支程式兩樣都不用 <span class="tag">動手規格 §〇 C</span> <span class="tag">動手規格 §〇 D</span>。</li>
     <li>三四十人同一堂課同時跑，會不會排隊或被限流，沒試過 <span class="tag">動手規格 §〇 D</span>。</li>
     <li>預設以外的九種設定，交上去的公開分數沒有量過 <span class="tag">動手規格 §〇 D</span>。</li>
     <li>兩個設定同時改的組合沒有量過 <span class="tag">動手規格 §〇 D</span>。</li>
