@@ -237,7 +237,7 @@
     {
       "id": "t06",
       "no": 6,
-      "status": "confirmed",
+      "status": "done",
       "date": "2026-11-06",
       "time": "09:30",
       "venue": "理工二館 ZT講堂 C101",
@@ -285,7 +285,7 @@
     {
       "id": "t07",
       "no": 7,
-      "status": "confirmed",
+      "status": "done",
       "date": "2026-11-13",
       "time": "09:30",
       "venue": "理工二館 ZT講堂 C101",
@@ -327,7 +327,7 @@
     {
       "id": "t08",
       "no": 8,
-      "status": "confirmed",
+      "status": "done",
       "date": "2026-11-20",
       "time": "09:30",
       "venue": "理工二館 ZT講堂 C101",
@@ -369,7 +369,7 @@
     {
       "id": "t09",
       "no": 9,
-      "status": "confirmed",
+      "status": "done",
       "date": "2026-11-27",
       "time": "09:30",
       "venue": "理工二館 ZT講堂 C101",
