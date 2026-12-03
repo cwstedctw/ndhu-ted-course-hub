@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 基礎知識｜工具接上 AI 寫小論文</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5E7676;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#D9A441; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --dark:#062524; --red:#B4553F; --red-tint:#F7E4DE; --violet:#5B4B9A; --violet-tint:#ECE8F7; --dot:#1f6f8b; --fit:#d55e00;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+    --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --dark:#041716; --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445; --dot:#7CC6E0; --fit:#FF9B5E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+  --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --dark:#041716; --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445; --dot:#7CC6E0; --fit:#FF9B5E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16.5px;line-height:1.8}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--teal)}
+header{background:var(--dark);color:#E6F2F2;padding:24px 0 18px}
+header .in,main{max-width:900px;margin:0 auto;padding:0 16px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.25;margin:6px 0 8px}
+header p{color:#BFD6D5;margin:4px 0}
+header nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:14.5px}
+header nav a{color:#F3D08A}
+h2{font-size:clamp(20px,3.2vw,25px);margin:0 0 6px;line-height:1.4}
+h3{font-size:17px;margin:14px 0 4px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:20px 0;scroll-margin-top:12px}
+.num{display:inline-block;min-width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--surface);text-align:center;font-weight:900;line-height:30px;margin-right:8px;font-size:16px}
+code{font-family:var(--mono);background:var(--surface-2);border-radius:5px;padding:0 4px;font-size:.92em;overflow-wrap:anywhere}
+.play{border:2px solid var(--teal);border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--teal-tint)}
+.play > b:first-child{display:block;color:var(--teal);font-size:14px;letter-spacing:.08em;margin-bottom:4px}
+.guess{border:2px dashed var(--gold);border-radius:14px;padding:10px 14px;margin:12px 0;background:var(--gold-tint)}
+.guess > b:first-child{color:var(--gold-deep)}
+.guess .ans{display:none;margin-top:6px;padding-top:6px;border-top:1px solid var(--gold)}
+.guess.open .ans{display:block}
+.btn{border:1px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:10px;padding:4px 12px;font-weight:700;font-size:15px}
+.btn.on{background:var(--teal);color:var(--surface)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.small{font-size:14.5px;color:var(--mist)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+.sort li{margin:6px 0;list-style:none}
+.sort{padding:0;margin:0}
+.sort select{margin-left:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:2px 6px}
+.ok{color:var(--teal);font-weight:800}
+.bad{color:var(--red);font-weight:800}
+.doi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:start;border-bottom:1px solid var(--line);padding:8px 0}
+.doi:last-child{border-bottom:0}
+.doi .res{grid-column:1 / -1;display:none;padding:6px 10px;border-radius:10px;background:var(--surface);font-size:15px}
+.doi.open .res{display:block}
+svg{max-width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:var(--zh)}
+.stat{font-family:var(--mono);font-weight:700}
+.paper{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-family:"Noto Serif TC","PMingLiU",serif}
+.paper .hl{background:var(--gold-tint);border-radius:4px;padding:0 2px}
+.paper .wrong{background:var(--red-tint);border-radius:4px;padding:0 2px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.steps4 div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;text-align:center;background:var(--surface)}
+.steps4 div.now{border:2px solid var(--teal);background:var(--teal-tint);font-weight:800}
+.err{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:8px 12px;margin:6px 0;line-height:1.7}
+.err.found{border:2px solid var(--red);background:var(--red-tint)}
+.err .why{display:none;margin-top:4px;font-size:15px;color:var(--ink-soft)}
+.err.found .why{display:block}
+.ask{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:700}
+.reply{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;margin:8px 0}
+.reply ol{margin:4px 0;padding-left:22px}
+.reply li{margin:6px 0}
+.term{background:#133E34;color:#F4F6ED;border-radius:10px;padding:10px 12px;font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.term .pr{color:#F1D58F}
+.card{border:2px solid var(--violet);background:var(--violet-tint);border-radius:12px;padding:8px 12px;margin:6px 0}
+.card b{color:var(--violet)}
+.chk{margin-left:6px;font-size:13.5px;padding:1px 8px}
+.pipe7{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:8px 0}
+.pipe7 button{border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 4px;font-size:14px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.pipe7 button.on{border-color:var(--teal);background:var(--teal);color:var(--surface);font-weight:800}
+.pipe7 button.ai{border-color:var(--gold)}
+#stepOut table{min-width:0}
+#stepOut th{width:7em;white-space:nowrap}
+footer{max-width:900px;margin:0 auto;padding:10px 16px 40px;font-size:14px;color:var(--mist)}
+.theme{position:fixed;right:12px;bottom:12px;z-index:6;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:4px 10px;font-size:14px}
+@media (max-width:640px){
+  section{padding:14px 14px}
+  .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipe7{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="kicker">資訊科技與應用　WEEK 13　基礎知識互動頁</div>
+  <h1>一篇小論文是怎麼長出來的</h1>
+  <p>前兩節講今天的新東西：AI 怎麼叫到工具、從空的到 PDF 每一步是誰做的。每一節：先白話講一次，再給你一個可以點、可以拉的小互動，最後一題「先猜再揭曉」。全部離線可用，不連網路、不收集資料。</p>
+  <nav><a href="student.html">回學生步驟</a><a href="#c1">1 命令列和 MCP</a><a href="#c2">2 從空的到 PDF</a><a href="#c3">3 骨架</a><a href="#c4">4 DOI</a><a href="#c5">5 練習資料</a><a href="#c6">6 因果</a><a href="#c7">7 p 值</a><a href="#c8">8 [1] 怎麼來</a><a href="#c9">9 數字代號</a><a href="#c10">10 抓錯</a><a href="#c11">11 名詞</a></nav>
+</div></header>
+<main>
+
+<section id="c1">
+  <h2><span class="num">1</span>AI 怎麼用到工具：命令列和 MCP</h2>
+  <p>AI agent 自己只會「寫字」：它不會查資料庫、不會算統計、不會畫圖。它能做的是<b>叫工具去做</b>。叫法有兩種：</p>
+  <p><b>命令列（CLI）</b>：AI 在終端機打一行指令，讀程式印出來的字。能在終端機跑指令的 agent 都能用命令列，你也看得到它打了什麼（agent 畫面上會有一塊「執行了什麼指令、印了什麼」的框）。<b>MCP（模型上下文協定）</b>：把工具登記到 AI 的工具清單裡（要先登記、並經過你同意），AI 直接按名字呼叫，拿回整理好的結果。兩種接的是預設資料夾裡同一批程式，結果一樣。最怕的是第三種情況：<b>沒接任何工具</b>，AI 只好憑記憶回答。</p>
+  <div class="play"><b>動手：同一句「幫我找三篇文獻」，切換三種情況</b>
+    <div class="ask">你：幫我找三篇文獻，附上 DOI。</div>
+    <p class="small">「沒接工具」那種是聊天 AI 被問到「大學生睡眠與考試成績」時給的清單（練習 1 那五篇）；「命令列」「MCP」兩種是老師 11/30 用預設資料夾搜「每天滑手機與睡眠」的實際結果。</p>
+    <div class="row" role="group" aria-label="三種情況"><button type="button" class="btn on" data-mode="mem">沒接工具</button><button type="button" class="btn" data-mode="cli">接了命令列</button><button type="button" class="btn" data-mode="mcp">接了 MCP</button></div>
+    <div id="modeOut"></div>
+  </div>
+  <div class="guess"><b>先猜：</b>三種情況裡，哪一種給的文獻你敢直接寫進論文？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans"><b>都不能「直接」用。</b>沒接工具的那一種最危險：五篇裡兩篇查不到、一篇年份卷期錯，格式卻都很像真的。接了工具（命令列或 MCP）的，保證每一篇是 Crossref 查回來、真的存在的——但它們只是<b>候選</b>：搜得到不等於跟你的題目相關。每一篇加之前，還是要讀摘要。</div></div>
+</section>
+
+<section id="c2">
+  <h2><span class="num">2</span>從空的到 PDF：每一步是哪個工具</h2>
+  <p>今天從一篇空白的論文開始，走八步做出第一版 PDF、再核對一次（跟學生頁的管線圖同一張）。下面每一步的「最後一行」是老師 11/30 在 Mac 上用預設的現成題目（滑手機與睡眠）實跑的原樣。指令本身的實測（Mac）：doctor 1.4–1.9 秒、new_paper 0.1 秒、search 約 1 秒、show 約 1 秒（Crossref 沒摘要、要再問 Europe PMC 的 12–26 秒）、add 多半 0.1–1.3 秒（要問 Europe PMC 的 15.7–27.3 秒）、check 0.1 秒、make_data 0.1 秒、build 3–6 秒。前六步都是預設資料夾裡的工具做的，AI 只是幫你下指令；每個工具做完都印一行「最後一行」。AI 沒跑指令也可能自己打一行「OK」，所以那一行要在 agent 畫面上「執行了什麼指令、印了什麼」的框裡看到才算，懷疑就請它再跑一次、貼出整段輸出。</p>
+  <div class="play"><b>動手：點每一步，看是哪個工具、怎麼接、產出哪個檔</b>
+    <div class="pipe7" id="pipe7"></div>
+    <div id="stepOut"></div>
+  </div>
+  <div class="guess"><b>先猜：</b>八步裡，哪一步是 AI 自己寫的、<b>沒有工具在把關</b>？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans"><b>第 7 步：AI 寫文字。</b>前六步出問題，工具的最後一行會寫 <code>FAILED</code>、<code>NEED</code> 或 <code>SKIP</code>（例如 DOI 查不到就 <code>ADD FAILED</code>、缺必要工具就 <code>DOCTOR NEED</code>、沒網路就 <code>CHECK SKIPPED</code>）。第 7 步是 AI 自己寫的字：把相關寫成因果、把練習資料寫成真的調查、把文獻講反，build 都抓不到。所以才有第 8 步：你用抓錯三問讀過。</div></div>
+</section>
+
+<section id="c3">
+  <h2><span class="num">3</span>論文的骨架：前言、方法、結果、討論</h2>
+  <p>大部分研究論文都照同一個順序排，英文縮寫叫論文的骨架（IMRaD）：<b>前言</b>講為什麼要問這個問題、別人做過什麼；<b>方法</b>講你怎麼做，寫到別人照著能再做一次；<b>結果</b>只講看到什麼（數字、表、圖），不解釋；<b>討論</b>才講這代表什麼、跟別人的研究比起來如何、有什麼限制。最前面的<b>摘要</b>是全文的縮小版。</p>
+  <p>這個順序對讀者很方便：想知道做法就跳到方法，想知道結論就看摘要和討論。對寫的人也方便：每一節管一件事，AI 寫錯的時候比較容易抓。</p>
+  <div class="play"><b>動手：這八句話，各屬於哪一節？</b>
+    <ul class="sort" id="sortList"></ul>
+    <div class="row"><button type="button" class="btn" id="sortCheck">對答案</button><span id="sortMsg"></span></div>
+  </div>
+  <div class="guess"><b>先猜：</b>摘要在最前面，那它應該最先寫嗎？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans">通常<b>最後寫</b>。摘要要講結果和結論，結果還沒出來就寫不出來；資料一換，摘要也最容易忘記改（等一下第 9 節會看到）。</div></div>
+</section>
+
+<section id="c4">
+  <h2><span class="num">4</span>文獻要查 DOI：AI 很會編論文</h2>
+  <p>數位物件識別碼（DOI）是出版社幫每篇論文登記的編號，像身分證字號。貼到 <code>https://doi.org/</code> 後面，會直接跳到那篇論文的頁面。</p>
+  <p>聊天 AI 寫字的方式是「接下來最可能出現什麼字」，所以它很會寫出作者、期刊、卷期頁、DOI 格式全都對、卻<b>根本不存在</b>的論文；也會把一個真的 DOI 配上錯的年份和題目。看格式分不出來，只能一篇一篇查：路線 A 用 <code>papers.py show</code>，路線 B 用搜文獻小工具的「查一個 DOI」，或自己貼到 <code>https://doi.org/</code> 後面。</p>
+  <div class="play"><b>動手：預設資料夾 <code>練習/AI給的文獻清單.txt</code> 那五篇，按「查」看看（結果是老師 11/27 實際查到的）</b>
+    <div id="doiList"></div>
+  </div>
+  <div class="guess"><b>先猜：</b>只看清單的格式，五篇裡有幾篇不能用？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans"><b>三篇。</b>第 2、4 篇的 DOI 查不到（編的）；第 5 篇 DOI 是真的，但它其實是 2019 年那篇，清單把年份、卷期、題目都寫錯了。老師做教材時也踩到一次：本來想編一個假 DOI 當例子，一查竟然是真的論文——所以「看起來像亂編的」也要查。</div></div>
+  <h3>示範論文那四篇，摘要裡寫了什麼（老師讀摘要整理的中文重點）</h3>
+  <div class="tw"><table>
+    <tr><th>代號</th><th>是什麼</th><th>摘要裡的重點</th></tr>
+    <tr><td><code>okano2019</code></td><td>Okano 等人，2019，npj Science of Learning</td><td>大學化學入門課發穿戴式裝置給 100 位、88 位完成；睡得品質較好、較久、較規律，成績也較好；<b>考前單一晚睡得如何，跟那次考試成績沒有關係</b>；睡眠指標約解釋成績差異的近 25%。</td></tr>
+    <tr><td><code>creswell2023</code></td><td>Creswell 等人，2023，PNAS</td><td>三所大學、五個研究；大一學期初一個月的睡眠記錄，預測期末的學業平均成績；每晚多睡一小時，期末成績平均高 0.07；每晚少於 6 小時開始不利。</td></tr>
+    <tr><td><code>hershner2014</code></td><td>Hershner 與 Chervin，2014，回顧文章</td><td>約 50% 大學生白天想睡、約 70% 睡眠不足；睡眠不足和成績較低、學業失敗風險、學習受影響有關。</td></tr>
+    <tr><td><code>curcio2006</code></td><td>Curcio 等人，2006，回顧文章</td><td>多數研究是在自然情境下觀察「一起變動」的相關研究；少數研究真的去限制或改善睡眠，表現跟著變差或變好。</td></tr>
+  </table></div>
+  <p class="small">要原文：點代號那篇的 DOI（在 <code>refs.bib</code>）到出版社頁面看英文摘要。doi.org 給的書目本身也不一定完整：老師取回來時，有一篇缺卷號、一篇作者全大寫還把 De Gennaro 黏成一個字，都照 Crossref 與 Europe PMC 補過了。</p>
+</section>
+
+<section id="c5">
+  <h2><span class="num">5</span>練習資料：同一個設定，換種子就換一份</h2>
+  <p>練習資料是電腦照我們給的設定「抽」出來的：每個人的睡眠時間在 6.6 小時附近亂跳，分數＝47＋4×睡眠時間＋每個人的隨機差異。種子（seed）是亂數的起點：<b>同一個種子，每次做出來一模一樣</b>，別人可以照做一次；換一個種子，就是另一群「假想」的人。</p>
+  <p>這也是練習資料<b>不能當證據</b>的原因：結果本來就會照設定走。它的用處是讓你練完整個流程，而且每個人的數字不一樣。</p>
+  <div class="play"><b>動手：換種子，看散點圖和 r 怎麼變（跟預設資料夾 <code>make_data.py</code>、小工具同一套算法）</b>
+    <div class="row"><label>種子 <input id="seedIn" value="20261130" inputmode="numeric" style="width:9em;border:1px solid var(--line);border-radius:8px;padding:2px 6px;background:var(--surface)"></label>
+      <button type="button" class="btn" data-seed="20261130">20261130（示範）</button><button type="button" class="btn" data-seed="7">7</button><button type="button" class="btn" data-seed="123456">123456</button><button type="button" class="btn" id="seedGo">算</button></div>
+    <div id="scatter"></div>
+    <p class="stat" id="seedStat"></p>
+  </div>
+  <div class="guess"><b>先猜：</b>三個種子的設定一模一樣（斜率都是 4），算出來的 r 會差不多嗎？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans">差很多。示範種子 r = 0.74；種子 7 只有 0.13（幾乎看不出關係）；種子 123456 是 0.25。只抽 40 個人，運氣就能讓結果差這麼多——這叫抽樣誤差，也是為什麼真的研究要報告信賴區間和 p 值。</div></div>
+</section>
+
+<section id="c6">
+  <h2><span class="num">6</span>相關不等於因果</h2>
+  <p>「睡得久的人分數比較高」是<b>相關</b>：兩件事一起變動。「多睡就會考高分」是<b>因果</b>：一件事造成另一件事。從一份問卷資料只能看到前者。因為可能有<b>第三個原因</b>同時影響兩邊，也可能是反過來（考得好的人比較不焦慮、睡得比較好）。</p>
+  <div class="play"><b>動手：打開「第三個原因」</b>
+    <div class="row"><button type="button" class="btn" id="thirdBtn">顯示第三個原因</button></div>
+    <svg viewBox="0 0 640 220" role="img" aria-label="睡眠與分數之間的箭頭圖" id="causeSvg">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect x="20" y="140" width="170" height="56" rx="12" fill="none" stroke="var(--teal)" stroke-width="2"/><text x="105" y="174" text-anchor="middle" font-size="18" font-weight="700">睡眠時間</text>
+      <rect x="450" y="140" width="170" height="56" rx="12" fill="none" stroke="var(--teal)" stroke-width="2"/><text x="535" y="174" text-anchor="middle" font-size="18" font-weight="700">考試分數</text>
+      <line x1="195" y1="168" x2="445" y2="168" stroke="var(--mist)" stroke-width="2" stroke-dasharray="6 5"/><text x="320" y="158" text-anchor="middle" font-size="15">一起變動（相關）</text>
+      <g id="third" style="display:none;color:var(--red)">
+        <rect x="235" y="14" width="170" height="56" rx="12" fill="none" stroke="var(--red)" stroke-width="2"/><text x="320" y="40" text-anchor="middle" font-size="16" font-weight="700">課業輕重、作息、</text><text x="320" y="60" text-anchor="middle" font-size="16" font-weight="700">身體狀況……</text>
+        <line x1="270" y1="72" x2="140" y2="136" stroke="var(--red)" stroke-width="2.5" marker-end="url(#ah)"/>
+        <line x1="370" y1="72" x2="500" y2="136" stroke="var(--red)" stroke-width="2.5" marker-end="url(#ah)"/>
+      </g>
+    </svg>
+    <p class="small" id="thirdTxt">現在只看得到兩個變項一起變動。</p>
+  </div>
+  <div class="guess"><b>先猜：</b>下面三句，哪一句是這份資料<b>撐得住</b>的？（A）多睡會提升成績（B）睡得久的人，分數平均比較高（C）學校應該規定學生每天睡 8 小時<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans">只有 <b>B</b>。A 是因果；C 是從因果再往前跳一步的政策建議。何況這還是練習資料，連 B 都只能說「在這份練習資料裡」。</div></div>
+</section>
+
+<section id="c7">
+  <h2><span class="num">7</span>p 值白話：「如果其實沒關係，運氣能做到嗎？」</h2>
+  <p>p 值（p value）回答一個問題：<b>假設睡眠和分數其實完全沒有關係，只靠抽樣的運氣，抽到離 0 這麼遠（或更遠，正負都算）的 r 的機會有多少？</b>機會很小（習慣上小於 0.05），我們才說「看到了關係」；機會不小，就說「沒有看到明顯的關係」——不是「證明沒關係」，只是這份資料看不出來。</p>
+  <p>信賴區間（confidence interval）是另一種說法：這份資料對「真正的相關係數」給出的估計範圍。範圍跨過 0（例如 −0.19 到 0.43），就不能說有關係。</p>
+  <div class="play"><b>動手：讓電腦假裝「其實沒關係」（斜率 0），抽 40 人、算 r，重複 200 次</b>
+    <div class="row"><span>拿來比的 r：</span><button type="button" class="btn on" data-robs="0.74">示範 0.74</button><button type="button" class="btn" data-robs="0.13">種子 7 的 0.13</button><button type="button" class="btn" data-robs="0.25">種子 123456 的 0.25</button></div>
+    <div id="hist"></div>
+    <p class="stat" id="histStat"></p>
+  </div>
+  <div class="guess"><b>先猜：</b>種子 7 的 p = 0.411，意思是什麼？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans">如果睡眠和分數其實沒關係，光靠運氣，大約每 10 次就有 4 次會抽到離 0 跟 0.13 一樣遠或更遠（正負都算，也就是 0.13 以上或 −0.13 以下）的 r。這太常見了，所以只能說「這份資料沒有看到明顯的關係」，論文裡不能寫「兩者呈正相關」。上面的模擬是 200 次，算出來的比例會接近、不會剛好等於 0.411。</div></div>
+</section>
+
+<section id="c8">
+  <h2><span class="num">8</span>引用代號怎麼變成 [1]</h2>
+  <p>正文寫 <code>\cite{okano2019}</code>，大括號裡那串叫引用代號（cite key）。排版要跑四步：xelatex 先記下「這裡要引用 okano2019」→ bibtex 到 <code>refs.bib</code> 找到這篇、排好參考文獻 → xelatex 把參考文獻放進來 → xelatex 再跑一次，把 [1] 填回正文。<code>build.py</code> 與 Overleaf 的 Recompile 都會自動跑完這四步。</p>
+  <div class="play"><b>動手：一步一步按</b>
+    <div class="row"><button type="button" class="btn" id="citeNext">下一步</button><button type="button" class="btn" id="citeReset">從頭</button><button type="button" class="btn" id="citeTypo">代號打錯：okano2091</button></div>
+    <div class="steps4" id="citeSteps"><div>① xelatex</div><div>② bibtex</div><div>③ xelatex</div><div>④ xelatex</div></div>
+    <div class="paper" id="citePaper"></div>
+  </div>
+  <div class="guess"><b>先猜：</b>只跑第 ① 步就看 PDF，正文的引用長什麼樣子？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans"><b>[?]</b>。第一次排版時還不知道 okano2019 排第幾號。代號打錯或 <code>refs.bib</code> 裡沒有，跑幾次都是 [?]——AI 編出來的文獻常常就是這樣露出馬腳。</div></div>
+</section>
+
+<section id="c9">
+  <h2><span class="num">9</span>數字代號：數字會自動換，話不會</h2>
+  <p>預設資料夾的論文裡沒有手打的結果數字，只有代號：<code>\Rval</code> 是 r、<code>\Pval</code> 是 p、<code>\Ntotal</code> 是人數。代號的值由 <code>analyze.py</code>（或小工具）從資料算出來，寫在 <code>numbers.tex</code>。好處是資料一換，全文數字自動跟著換，不會有一處忘了改。</p>
+  <p>但「兩者呈正相關」「點大致從左下往右上分布」這種<b>解讀</b>是人寫的字，不會跟著換。老師用種子 7 試過：PDF 摘要真的印出「結果顯示兩者呈正相關（r = 0.13，p = 0.411）」。</p>
+  <div class="play"><b>動手：換資料，看同一句話</b>
+    <div class="row"><button type="button" class="btn on" data-pick="a">示範種子 20261130</button><button type="button" class="btn" data-pick="b">種子 7</button></div>
+    <div class="paper" id="macroPaper"></div>
+    <div class="row"><button type="button" class="btn" id="macroFix">照數字改寫這句</button></div>
+  </div>
+  <div class="guess"><b>先猜：</b>換成種子 7 之後，摘要、結果、討論，哪一節最容易漏改？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans">都可能，但<b>摘要</b>最常被忘：大家改完結果就以為做完了。所以每次資料換了，從摘要開始整篇讀一遍；請 AI 改的時候，也要它把摘要一起改。</div></div>
+</section>
+
+<section id="c10">
+  <h2><span class="num">10</span>抓 AI 的錯：這段討論有 5 個錯</h2>
+  <p>下面是預設資料夾 <code>練習/AI寫錯的討論.tex</code> 那一段（老師照 AI 常見的錯誤寫的示範）。<b>點你覺得有錯的那一句</b>，會揭曉錯在哪、違反哪一條規則、build 擋不擋得住。</p>
+  <div class="play"><b>動手：點出 5 個錯</b>
+    <div id="errList"></div>
+    <p class="stat" id="errStat">找到 0／5</p>
+  </div>
+  <div class="guess"><b>先猜：</b>五個錯裡，<code>build.py</code> 自己擋得住幾個？<div class="row"><button type="button" class="btn reveal">揭曉</button></div>
+    <div class="ans"><b>兩個</b>：編出來的文獻（<code>wang2020</code> 不在 refs.bib，build 直接停下來）和手打的數字（印出 <code>0.62</code>、<code>8</code>）。假的調查、因果、把 Okano 講反，這三個只有讀過摘要、懂規則的人抓得到。</div></div>
+</section>
+
+<section id="c11">
+  <h2><span class="num">11</span>名詞與想一想</h2>
+  <div class="tw"><table>
+    <tr><th>白話</th><th>英文</th><th>一句話</th></tr>
+    <tr><td>命令列</td><td>CLI</td><td>AI 在終端機打指令、讀印出來的字</td></tr>
+    <tr><td>模型上下文協定</td><td>MCP</td><td>把工具登記到 AI 身上，AI 按名字直接呼叫</td></tr>
+    <tr><td>論文的骨架</td><td>IMRaD</td><td>前言、方法、結果、討論</td></tr>
+    <tr><td>數位物件識別碼</td><td>DOI</td><td>論文的身分證字號，貼到 <code>https://doi.org/</code> 查</td></tr>
+    <tr><td>種子</td><td>seed</td><td>亂數的起點；同一個種子做出同一份資料</td></tr>
+    <tr><td>相關係數</td><td>r</td><td>−1 到 1，兩個變項一起變動的程度</td></tr>
+    <tr><td>p 值</td><td>p value</td><td>如果其實沒關係，運氣抽到這樣的機會</td></tr>
+    <tr><td>信賴區間</td><td>confidence interval</td><td>資料對真正 r 給出的估計範圍；跨過 0 就不能說有關係</td></tr>
+    <tr><td>迴歸線</td><td>regression line</td><td>最貼近所有點的直線；斜率＝橫軸多 1、縱軸平均多多少</td></tr>
+    <tr><td>引用代號</td><td>cite key</td><td><code>\cite{}</code> 大括號裡那串，要在 refs.bib 找得到</td></tr>
+  </table></div>
+  <h3>想一想</h3>
+  <ul>
+    <li>你的種子做出來的 r 是多少？你的論文哪幾句要因此改寫？</li>
+    <li>如果要把這篇變成真的研究，「方法」那一節要多寫哪些事（找誰、怎麼問、多少人回答）？</li>
+    <li>AI 幫你寫的那幾段，哪一句你最不放心？你怎麼核對它？</li>
+    <li>你的 refs.bib 裡每一篇，是哪個工具加的？你讀過它的摘要嗎？</li>
+  </ul>
+</section>
+</main>
+<footer>國立東華大學　資訊科技與應用（115-1）W13 基礎知識互動頁。這一頁不連網路、不收集資料。散點圖、模擬都是頁內程式算的（跟預設資料夾同一套算法）；DOI 查詢結果是老師 2026-11-27 實際查到的，頁內只是重播。所有資料都是練習資料，不是真的調查。</footer>
+<button type="button" class="theme" id="theme" aria-label="切換深淺色">深／淺色</button>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+// 先猜再揭曉
+document.querySelectorAll(".guess .reveal").forEach(function(b){
+  b.addEventListener("click", function(){ var g = b.closest(".guess"); g.classList.toggle("open"); b.textContent = g.classList.contains("open") ? "收起" : "揭曉"; });
+});
+// 深淺色
+var root = document.documentElement, TK = "w13-itapply-theme";
+try { var sv = localStorage.getItem(TK); if (sv) root.setAttribute("data-theme", sv); } catch (e) {}
+$("theme").addEventListener("click", function(){
+  var dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  var nx = dark ? "light" : "dark"; root.setAttribute("data-theme", nx); try { localStorage.setItem(TK, nx); } catch (e) {}
+});
+
+// ---- 1 命令列和 MCP ----
+var MEM = [
+  ["Okano 等（2019）npj Science of Learning 4, 16", "10.1038/s41539-019-0055-z", "ok", "Crossref 查得到：2019 年那篇 Okano 等人，題目、作者、年份都對得上 → 可以用"],
+  ["Chen & Wang（2019）台灣大學生睡眠與考試，J American College Health", "10.1080/07448481.2019.9912345", "bad", "doi.org 與 Crossref 都查不到（404）→ 很可能是編的，不能用"],
+  ["Creswell 等（2023）PNAS 120(8), e2209123120", "10.1073/pnas.2209123120", "ok", "Crossref 查得到：2023 年那篇 Creswell 等人，都對得上 → 可以用"],
+  ["Smith & Lee（2018）統合分析 50 篇，Sleep Medicine Reviews", "10.1016/j.smrv.2018.99.001", "bad", "doi.org 與 Crossref 都查不到（404）→ 很可能是編的，不能用"],
+  ["Okano 等（2021）npj Science of Learning 6, 3", "10.1038/s41539-019-0055-z", "bad", "DOI 是真的，但查到的是 2019 年那篇（卷 4、文章編號 16），題目也不同 → 對不上，不能照抄"]
+];
+var KW = "smartphone use sleep duration college students";
+var SEARCH_TAIL = "提醒：這些是候選，不代表相關。加之前先用 show 或打開 https://doi.org/<DOI> 自己讀摘要。\nSEARCH OK n=5 source=crossref sort=relevance";
+var SEARCH_BODY = "在 Crossref 搜「smartphone use sleep duration college students」（只看期刊文章），前 5 筆：\n\n1. Interrelations of Situational Vertigo, Smartphone Use, Sleep Duration, and Headache Among College Students: A Cross-Sectional Study\n   Al-Momani, Murad | 2025 | Journal of the American Academy of Audiology | 被引用 0 次 | DOI 10.3766/jaaa.240075\n2. The Impact of Problematic Smartphone Use on Sleep Duration and Quality\n   Wang, T. | 2026 | Sleep Medicine | 被引用 0 次 | DOI 10.1016/j.sleep.2025.108519\n3. Impact of Smartphone Use on Sleep Quality Among College Students\n   （沒有作者資料） | 2026 | International Research Journal of Modernization in Engineering Technology & Science | 被引用 0 次 | DOI 10.56726/irjmets85158\n4. Impact of Nocturnal Smartphone Use on Sleep Quality among College-going Students\n   Kajal, Jain 等 2 位 | 2026 | Galore International Journal of Health Sciences and Research | 被引用 0 次 | DOI 10.52403/gijhsr.20260319\n5. Associations Between Both Smartphone Addiction and Objectively Measured Smartphone Use and Sleep Quality and Duration Among University Students: Cross-Sectional Study\n   Yin, Jian 等 6 位 | 2025 | JMIR Mental Health | 被引用 20 次 | DOI 10.2196/77796\n\n";
+function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function paintMode(m){
+  var o = $("modeOut"), h = "";
+  if (m === "mem"){
+    h = '<div class="reply"><p class="small">AI（沒接任何工具，只能憑記憶）：好的，以下是相關文獻——</p><ol>';
+    MEM.forEach(function(d, i){ h += '<li>' + esc(d[0]) + '，DOI <code>' + d[1] + '</code><button type="button" class="btn chk" data-chk="' + i + '">用工具查</button><div class="small" id="chk' + i + '" hidden></div></li>'; });
+    h += '</ol><p class="small">你要三篇，它給了五篇，格式都很像真的。這就是預設資料夾 <code>練習/AI給的文獻清單.txt</code> 那五篇；查詢結果是老師 11/27 實際查到的。</p></div>';
+  } else if (m === "cli"){
+    h = '<p class="small">AI 不憑記憶，改在終端機打指令，讀印出來的字：</p><div class="term"><span class="pr">$ uv run tools/papers.py search "' + KW + '"</span>\n' + esc(SEARCH_BODY + SEARCH_TAIL) + '</div>' +
+      '<p class="small">老師 11/30 實跑的原樣（每一筆都是 Crossref 回來的真實紀錄，之後再搜會不一樣）。注意：五篇都真的存在，但前四篇被引用 0 次、有的連作者都沒有——搜得到不等於相關，也不等於可信。被限流或連不上時，最後一行會變成 <code>source=offline</code>（預設資料夾附的離線候選）。</p>';
+  } else {
+    h = '<p class="small">AI 不打指令，直接呼叫登記在它身上的工具：</p><div class="card"><b>呼叫工具</b>　<code>search_papers</code>（伺服器 <code>paper-kit</code>）<br>參數：query＝"' + KW + '"</div>' +
+      '<div class="card"><b>工具回傳</b><div class="term">' + esc(SEARCH_BODY + SEARCH_TAIL) + '</div></div>' +
+      '<p class="small">同一個預設資料夾還登記了 <code>doctor</code>、<code>show_paper</code>、<code>add_paper</code>、<code>check_refs</code>、<code>make_data</code>、<code>build_paper</code>。回傳的文字跟命令列逐字一樣（伺服器其實就是去跑同一支程式），只是 AI 不必自己打指令。老師 11/30 在 Mac 上用 Claude Code、Codex、Antigravity 命令列版都叫到過這個工具。</p>';
+  }
+  o.innerHTML = h;
+  o.querySelectorAll("[data-chk]").forEach(function(b){ b.addEventListener("click", function(){
+    var d = MEM[+b.dataset.chk], el = $("chk" + b.dataset.chk);
+    el.hidden = false; el.innerHTML = '<span class="' + d[2] + '">' + (d[2] === "ok" ? "對得上" : "有問題") + '：</span>' + d[3]; b.disabled = true;
+  }); });
+}
+document.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){
+  document.querySelectorAll("[data-mode]").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); paintMode(b.dataset.mode);
+}); });
+paintMode("mem");
+
+// ---- 2 從空的到 PDF ----
+var STEPS = [
+  ["檢查工具", "tools/doctor.py", "命令列 <code>uv run tools/doctor.py</code>；MCP 工具 <code>doctor</code>", "一張表（不產生檔）：每樣工具有沒有、缺了怎麼補；最後一行前面一句告訴你這台能不能直接編出 PDF", "這台可以直接編出 PDF。\nDOCTOR OK need=0 optional_missing=1\n（老師的 Mac：缺一樣選配，Zotero 沒開）"],
+  ["開空白論文", "tools/new_paper.py", "命令列 <code>uv run tools/new_paper.py …</code>", "<code>source/</code> 換成空白骨架：<code>main.tex</code> 各節「（待寫）」、<code>refs.bib</code> 0 篇、<code>topic.json</code>；原本的收到 <code>示範/</code>", "NEW OK title=每天滑手機的時間與睡眠時數 refs=0"],
+  ["搜文獻", "tools/papers.py search → Crossref", "命令列 <code>uv run tools/papers.py search</code>；MCP 工具 <code>search_papers</code>", "候選清單（不產生檔）", "SEARCH OK n=5 source=crossref sort=relevance"],
+  ["讀摘要、加文獻、核對", "tools/papers.py show／add／check → Crossref", "命令列 <code>uv run tools/papers.py show／add／check</code>；MCP 工具 <code>show_paper</code>、<code>add_paper</code>、<code>check_refs</code>", "<code>source/refs.bib</code> 多一筆、<code>source/abstracts/&lt;代號&gt;.txt</code> 存摘要", "SHOW OK doi=10.2196/77796 year=2025\nADD OK key=yin2025 refs=1 abstract=yes\n……\nCHECK OK refs=3 ok=3"],
+  ["做練習資料", "source/make_data.py", "命令列 <code>uv run source/make_data.py --seed …</code>；MCP 工具 <code>make_data</code>", "<code>source/data/practice_data.csv</code>（照 <code>topic.json</code> 的設定抽出來，不是真的調查）", "做好了：source/data/practice_data.csv（40 筆，種子 20261130）。這是練習資料，不是真的調查。"],
+  ["編 PDF", "build.py：analyze.py 算數字 → gnuplot 畫圖 → xelatex＋bibtex 排版", "命令列 <code>uv run build.py</code>；MCP 工具 <code>build_paper</code>", "<code>output/numbers.tex</code>、<code>table1.tex</code>、<code>fig1.png</code>、<code>main.pdf</code>（沒有 xelatex 就沒有）、<code>overleaf.zip</code>", "BUILD OK pdf=output/main.pdf pages=2 cites=0 refs=3 hand_numbers=0 overleaf=output/overleaf.zip\n（cites=0：還沒有在正文引用，所以還沒有參考文獻一節）"],
+  ["寫文字", "沒有工具：AI 自己寫字", "你貼「給 AI 的話」，它改 <code>main.tex</code> 的一節，再跑一次 build", "<code>source/main.tex</code> 的那一節", "build 只會擋下編出來的引用代號（BUILD FAILED）、提醒手打的數字（hand_numbers 不是 0）；其他要你讀"],
+  ["你核對", "沒有工具：你自己讀", "抓錯三問：數字是代號嗎？文獻在 refs.bib、摘要真的有寫嗎？有因果的字、說成真的調查嗎？", "改過的 <code>main.tex</code>，和你說得出的一句「AI 哪裡錯了」", "（沒有最後一行：這一步靠你）"]
+];
+var p7 = $("pipe7"), cur = 0;
+STEPS.forEach(function(st, i){
+  var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-step", i + 1);
+  b.textContent = (i + 1) + " " + st[0]; if (i >= 6) b.className = "ai";
+  b.addEventListener("click", function(){ cur = i; paintStep(); });
+  p7.appendChild(b);
+});
+function paintStep(){
+  [].forEach.call(p7.children, function(b, i){ b.classList.toggle("on", i === cur); });
+  var st = STEPS[cur];
+  $("stepOut").innerHTML = '<div class="tw"><table><tr><th>第 ' + (cur + 1) + ' 步</th><td><b>' + st[0] + '</b></td></tr><tr><th>哪個工具</th><td><code>' + esc(st[1]) + '</code></td></tr><tr><th>AI 怎麼叫它</th><td>' + st[2] + '</td></tr><tr><th>產出</th><td>' + st[3] + '</td></tr><tr><th>最後一行</th><td><code>' + esc(st[4]).replace(/\n/g, "<br>") + '</code></td></tr></table></div>';
+}
+paintStep();
+
+// ---- 3 骨架 ----
+var SECS = ["摘要", "前言", "方法", "結果", "討論"];
+var SENT = [
+  ["資料共 40 筆，結果顯示兩者呈正相關；這只是一起變動的關係，不能說明睡多就會考高分。", "摘要"],
+  ["大學生睡不夠、白天想睡的情形很常見。", "前言"],
+  ["本文想回答的問題是：大學生每晚平均睡眠時間和期中考分數有沒有關係？", "前言"],
+  ["資料由 make_data.py 用固定的亂數種子產生，共 40 筆。", "方法"],
+  ["用皮爾森相關係數看兩個變項一起變動的程度，報告 95% 信賴區間與 p 值。", "方法"],
+  ["圖 1 中，點大致從左下往右上分布。", "結果"],
+  ["就算資料是真的，相關也不等於因果。", "討論"],
+  ["第一，資料是練習資料，不是真的調查。", "討論"]
+];
+var ul = $("sortList");
+SENT.forEach(function(s, i){
+  var li = document.createElement("li");
+  var opts = '<option value="">選一節</option>' + SECS.map(function(x){ return '<option>' + x + '</option>'; }).join("");
+  li.innerHTML = (i + 1) + "．" + s[0] + '<select aria-label="第' + (i + 1) + '句屬於哪一節" data-i="' + i + '">' + opts + '</select> <span class="mark"></span>';
+  ul.appendChild(li);
+});
+$("sortCheck").addEventListener("click", function(){
+  var right = 0;
+  ul.querySelectorAll("select").forEach(function(sel){
+    var ans = SENT[+sel.dataset.i][1], m = sel.parentNode.querySelector(".mark");
+    if (sel.value === ans){ right++; m.className = "mark ok"; m.textContent = "對"; }
+    else { m.className = "mark bad"; m.textContent = "→ " + ans; }
+  });
+  $("sortMsg").textContent = "對了 " + right + "／" + SENT.length + "。";
+});
+
+// ---- 4 DOI ----
+var DOIS = [
+  ["Okano 等（2019）npj Science of Learning 4, 16", "10.1038/s41539-019-0055-z", "ok", "跳到 nature.com 那篇；題目、第一作者 Okano、2019 都對 → <b>可以用</b>"],
+  ["Chen & Wang（2019）台灣大學生睡眠與考試，J American College Health", "10.1080/07448481.2019.9912345", "bad", "doi.org 回「找不到」（404），Crossref 也查不到 → <b>編的，不能用</b>"],
+  ["Creswell 等（2023）PNAS 120(8), e2209123120", "10.1073/pnas.2209123120", "ok", "跳到 pnas.org 那篇；題目、第一作者 Creswell、2023 都對 → <b>可以用</b>"],
+  ["Smith & Lee（2018）統合分析 50 篇，Sleep Medicine Reviews", "10.1016/j.smrv.2018.99.001", "bad", "doi.org 回「找不到」（404），Crossref 也查不到 → <b>編的，不能用</b>"],
+  ["Okano 等（2021）npj Science of Learning 6, 3", "10.1038/s41539-019-0055-z", "bad", "DOI 是真的，但跳到的是 <b>2019</b> 年那篇（卷 4、文章編號 16），題目也不同 → 年份、卷期、題目都寫錯，<b>不能照抄</b>"]
+];
+var dl = $("doiList");
+DOIS.forEach(function(d, i){
+  var div = document.createElement("div"); div.className = "doi";
+  div.innerHTML = '<div><b>' + (i + 1) + '．</b>' + d[0] + '<br><code>' + d[1] + '</code></div><button type="button" class="btn">查</button><div class="res"><span class="' + d[2] + '">' + (d[2] === "ok" ? "對得上" : "有問題") + '：</span>' + d[3] + '</div>';
+  div.querySelector("button").addEventListener("click", function(){ div.classList.toggle("open"); });
+  dl.appendChild(div);
+});
+
+// ---- 共用：跟 make_data.py／analyze.py 同一套算法 ----
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = Math.imul(a ^ (a >>> 15), a | 1) >>> 0;
+    t = (((t + (Math.imul(t ^ (t >>> 7), t | 61) >>> 0)) >>> 0) ^ t) >>> 0;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function normal(r){ var s = 0.0; for (var i = 0; i < 12; i++) s += r(); return s - 6.0; }
+function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+function makeData(seed, n, slope){
+  var rnd = mulberry32(seed), xs = [], ys = [];
+  for (var i = 0; i < n; i++){
+    var xk = Math.floor(clamp(6.6 + 1.0 * normal(rnd), 4.0, 9.5) * 10 + 0.5);
+    var y = (slope === 4 ? 47.0 : 73.4) + slope * (xk / 10) + 7.0 * normal(rnd);
+    xs.push(xk / 10); ys.push(clamp(Math.floor(y + 0.5), 0, 100));
+  }
+  return {xs: xs, ys: ys};
+}
+function corr(xs, ys){
+  var n = xs.length, sx = 0, sy = 0, i;
+  for (i = 0; i < n; i++) sx += xs[i];
+  for (i = 0; i < n; i++) sy += ys[i];
+  var mx = sx / n, my = sy / n, sxx = 0, syy = 0, sxy = 0;
+  for (i = 0; i < n; i++) sxx += (xs[i] - mx) * (xs[i] - mx);
+  for (i = 0; i < n; i++) syy += (ys[i] - my) * (ys[i] - my);
+  for (i = 0; i < n; i++) sxy += (xs[i] - mx) * (ys[i] - my);
+  return {r: sxy / Math.sqrt(sxx * syy), slope: sxy / sxx, icpt: my - (sxy / sxx) * mx};
+}
+function f2(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+
+// ---- 5 散點圖 ----
+function drawScatter(seed){
+  var d = makeData(seed, 40, 4), c = corr(d.xs, d.ys);
+  var W = 640, H = 380, L = 56, R = 16, T = 16, B = 46, x0 = 4, x1 = 10, y0 = 0, y1 = 100;
+  var X = function(v){ return L + (v - x0) / (x1 - x0) * (W - L - R); }, Y = function(v){ return T + (H - T - B) - (v - y0) / (y1 - y0) * (H - T - B); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="種子 ' + seed + ' 的散點圖">';
+  for (var g = 0; g <= 100; g += 20) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (Y(g) + 5) + '" text-anchor="end" font-size="13">' + g + '</text>';
+  for (var h = 4; h <= 10; h++) s += '<text x="' + X(h) + '" y="' + (H - B + 20) + '" text-anchor="middle" font-size="13">' + h + '</text>';
+  s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="14">每晚平均睡眠（小時）</text>';
+  s += '<text x="14" y="' + ((T + H - B) / 2) + '" font-size="14" transform="rotate(-90 14 ' + ((T + H - B) / 2) + ')" text-anchor="middle">期中考分數</text>';
+  for (var i = 0; i < d.xs.length; i++) s += '<circle cx="' + X(d.xs[i]).toFixed(1) + '" cy="' + Y(d.ys[i]).toFixed(1) + '" r="5" fill="var(--dot)"/>';
+  var mn = Math.min.apply(null, d.xs), mxx = Math.max.apply(null, d.xs);
+  s += '<line x1="' + X(mn) + '" y1="' + Y(c.icpt + c.slope * mn) + '" x2="' + X(mxx) + '" y2="' + Y(c.icpt + c.slope * mxx) + '" stroke="var(--fit)" stroke-width="3"/>';
+  s += '<text x="' + (W - R - 4) + '" y="' + (T + 14) + '" text-anchor="end" font-size="13" fill="var(--mist)">練習資料，不是真的調查</text></svg>';
+  $("scatter").innerHTML = s;
+  $("seedStat").textContent = "種子 " + seed + "：40 筆，r = " + f2(c.r) + "，斜率 " + f2(c.slope) + "（設定是 4）";
+}
+document.querySelectorAll("[data-seed]").forEach(function(b){ b.addEventListener("click", function(){ $("seedIn").value = b.dataset.seed; drawScatter(+b.dataset.seed); }); });
+$("seedGo").addEventListener("click", function(){
+  var v = $("seedIn").value.trim();
+  if (!/^\d+$/.test(v) || +v > 4294967295){ $("seedStat").textContent = "種子請用 0 到 4294967295 的整數。"; return; }
+  drawScatter(+v);
+});
+drawScatter(20261130);
+
+// ---- 6 第三個原因 ----
+$("thirdBtn").addEventListener("click", function(){
+  var g = $("third"), on = g.style.display === "none";
+  g.style.display = on ? "" : "none"; this.classList.toggle("on", on); this.textContent = on ? "藏起第三個原因" : "顯示第三個原因";
+  $("thirdTxt").textContent = on ? "第三個原因同時推動兩邊：就算睡眠本身不影響分數，資料一樣會看到「一起變動」。" : "現在只看得到兩個變項一起變動。";
+});
+
+// ---- 7 p 值模擬（斜率 0、200 次，固定種子，每次結果一樣） ----
+var SIM = (function(){
+  var rs = [], base = mulberry32(5);
+  for (var k = 0; k < 200; k++){
+    var d = makeData(Math.floor(base() * 4294967296), 40, 0);
+    rs.push(corr(d.xs, d.ys).r);
+  }
+  return rs;
+})();
+function drawHist(robs){
+  var W = 640, H = 260, L = 30, R = 16, T = 14, B = 40, bins = 24, lo = -0.8, hi = 0.8, cnt = [], i;
+  for (i = 0; i < bins; i++) cnt.push(0);
+  SIM.forEach(function(r){ var b = Math.floor((r - lo) / (hi - lo) * bins); if (b >= 0 && b < bins) cnt[b]++; });
+  var mx = Math.max.apply(null, cnt), bw = (W - L - R) / bins, X = function(v){ return L + (v - lo) / (hi - lo) * (W - L - R); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="200 次模擬的 r 分布">';
+  for (i = 0; i < bins; i++){
+    var mid = lo + (i + 0.5) * (hi - lo) / bins, far = Math.abs(mid) >= robs, h = cnt[i] / mx * (H - T - B);
+    s += '<rect x="' + (L + i * bw + 1).toFixed(1) + '" y="' + (H - B - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + (far ? "var(--red)" : "var(--teal)") + '" opacity="' + (far ? 0.9 : 0.55) + '"/>';
+  }
+  [-0.8, -0.4, 0, 0.4, 0.8].forEach(function(v){ s += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="13">' + v + '</text>'; });
+  [robs, -robs].forEach(function(v){ s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="5 4"/>'; });
+  s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="13">「其實沒關係」時抽到的 r</text></svg>';
+  var far = SIM.filter(function(r){ return Math.abs(r) >= robs; }).length;
+  $("hist").innerHTML = s;
+  $("histStat").textContent = far === 0
+    ? "200 次裡，一次都沒有抽到離 0 跟 " + robs + " 一樣遠或更遠的 r（正負都算）。這不代表 p 是 0，只能說 p 大約小於兩百分之一（0.005）——要更準就得抽更多次。"
+    : "200 次裡，有 " + far + " 次的 r 離 0 跟 " + robs + " 一樣遠或更遠（正負都算，紅色），比例約 " + (far / 200).toFixed(2) + "——這就是 p 值在問的事。";
+}
+document.querySelectorAll("[data-robs]").forEach(function(b){ b.addEventListener("click", function(){
+  document.querySelectorAll("[data-robs]").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); drawHist(+b.dataset.robs);
+}); });
+drawHist(0.74);
+
+// ---- 8 引用 ----
+var cstep = 0, typo = false;
+function paintCite(){
+  var key = typo ? "okano2091" : "okano2019";
+  [].forEach.call($("citeSteps").children, function(d, i){ d.className = (i === cstep - 1) ? "now" : ""; });
+  var mark = (cstep >= 4 && !typo) ? "[4]" : "[?]";
+  var refs = cstep >= 3 ? (typo ? '<p class="small">參考文獻：（bibtex 在 refs.bib 找不到 ' + key + '，沒有這一篇）</p>' : '<p class="small">參考文獻：……[4] Kana Okano, … Sleep quality, duration, and consistency … npj Science of Learning, 4(1):16, 2019.</p>') : '<p class="small">參考文獻：' + (cstep === 0 ? "（還沒排版）" : "（還沒有）") + '</p>';
+  var msg = ["原稿：<code>\\cite{" + key + "}</code>，還沒排版。", "① xelatex：只記下「這裡引用 " + key + "」，不知道第幾號。", "② bibtex：到 refs.bib 找 " + key + (typo ? "，找不到（警告）。" : "，排好參考文獻。"), "③ xelatex：參考文獻放進來了，正文還沒更新。", "④ xelatex：" + (typo ? "代號不存在，還是 [?]。" : "[4] 填回正文（plain 依作者排序，Okano 排第 4）。")][cstep];
+  $("citePaper").innerHTML = '<p class="small">' + msg + '</p><p>但考試前一晚睡得如何和那次考試成績沒有關係 <span class="' + (mark === "[?]" ? "wrong" : "hl") + '">' + (cstep === 0 ? "\\cite{" + key + "}" : mark) + '</span>。</p>' + refs;
+}
+$("citeNext").addEventListener("click", function(){ if (cstep < 4) cstep++; paintCite(); });
+$("citeReset").addEventListener("click", function(){ cstep = 0; paintCite(); });
+$("citeTypo").addEventListener("click", function(){ typo = !typo; this.classList.toggle("on", typo); this.textContent = typo ? "改回正確代號 okano2019" : "代號打錯：okano2091"; cstep = 0; paintCite(); });
+paintCite();
+
+// ---- 9 數字代號（兩組值抄自 analyze.py 的實跑結果） ----
+var VALS = {a: {Rval: "0.74", Pval: "< 0.001", Rlow: "0.56", Rhigh: "0.86", seed: "20261130", sig: true},
+            b: {Rval: "0.13", Pval: "= 0.411", Rlow: "-0.19", Rhigh: "0.43", seed: "7", sig: false}};
+var pick = "a", fixed = false;
+function paintMacro(){
+  var v = VALS[pick];
+  var claim = fixed ? (v.sig ? "兩者呈正相關" : "這份資料看不出兩者有明確的關係") : "兩者呈正相關";
+  var bad = !fixed && !v.sig;
+  $("macroPaper").innerHTML = '<p class="small">原稿：結果顯示' + (fixed && !v.sig ? "這份資料看不出兩者有明確的關係" : "兩者呈正相關") + '（<code>$r = \\Rval$</code>，<code>$p$~\\Pval</code>，95% 信賴區間 <code>\\Rlow</code> 到 <code>\\Rhigh</code>）</p>' +
+    '<p>排出來（種子 ' + v.seed + '）：結果顯示<span class="' + (bad ? "wrong" : "hl") + '">' + claim + '</span>（r = <span class="hl">' + v.Rval + '</span>，p <span class="hl">' + v.Pval + '</span>，95% 信賴區間 <span class="hl">' + v.Rlow + '</span> 到 <span class="hl">' + v.Rhigh + '</span>）。</p>' +
+    (bad ? '<p class="bad">數字換了，話沒換：p 大於 0.05、信賴區間跨過 0，不能說「正相關」。</p>' : '<p class="ok">說法跟數字對得上。</p>');
+}
+document.querySelectorAll("[data-pick]").forEach(function(b){ b.addEventListener("click", function(){
+  document.querySelectorAll("[data-pick]").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); pick = b.dataset.pick; fixed = false; paintMacro();
+}); });
+$("macroFix").addEventListener("click", function(){ fixed = true; paintMacro(); });
+paintMacro();
+
+// ---- 10 抓錯 ----
+var ERR = [
+  ["本研究調查了 40 位東華大學學生，", "把練習資料寫成真的調查（規則 4）。build 擋不住：只能靠人讀。應該寫「這份練習資料的 40 筆」。"],
+  ["發現睡眠時間和期中考分數高度相關（r = 0.62）。", "手打數字，而且跟資料算的 0.74 不一樣（規則 3）。build 擋得住：會印出手打的 0.62。要寫成 \\Rval。"],
+  ["這證明了充足的睡眠會提升考試成績，所以學校應該規定學生每天至少睡 8 小時。", "把相關寫成因果，還加了政策建議（規則 5）。build 只抓到 8 是手打數字，抓不到因果。"],
+  ["這個結果和 Okano 等人的發現一致：他們指出考試前一晚睡得好的學生，那次考試的成績明顯比較好。", "把文獻講反了：Okano 的摘要寫的是考前單一晚的睡眠和那次成績「沒有」關係（規則 2）。build 擋不住，要讀過摘要才抓得到。"],
+  ["Wang 與 Lin 也在台灣的大學生身上得到相同的結論 \\cite{wang2020}。", "編出來的文獻：wang2020 不在 refs.bib（規則 1）。build 擋得住：直接停下來。"]
+];
+var found = 0;
+ERR.forEach(function(e){
+  var b = document.createElement("button"); b.type = "button"; b.className = "err";
+  b.innerHTML = e[0].replace(/</g, "&lt;") + '<span class="why">' + e[1] + '</span>';
+  b.addEventListener("click", function(){ if (!b.classList.contains("found")){ b.classList.add("found"); found++; $("errStat").textContent = "找到 " + found + "／5" + (found === 5 ? "，全部找到了！" : ""); } });
+  $("errList").appendChild(b);
+});
+})();
+</script>
+</body>
+</html>

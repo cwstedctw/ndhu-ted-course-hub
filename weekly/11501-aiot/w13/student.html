@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 學生步驟｜量測的誠實：用攝影機量 LED 閃多快</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5E7676;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#D9A441; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --dark:#062524; --red:#B4553F; --red-tint:#F7E4DE; --violet:#5B4B9A; --violet-tint:#ECE8F7;
+  --term-bg:#133E34; --term-ink:#F4F6ED; --out-bg:#F3F6F5; --out-ink:#1B3433;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Heiti TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","SF Mono",Menlo,"DejaVu Sans Mono","Ubuntu Mono","Liberation Mono","Noto Sans Mono CJK TC",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+    --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --dark:#041716; --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+    --term-bg:#071F1A; --term-ink:#E6F2F2; --out-bg:#0D1F1F; --out-ink:#D5E6E5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+  --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --dark:#041716; --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445;
+  --term-bg:#071F1A; --term-ink:#E6F2F2; --out-bg:#0D1F1F; --out-ink:#D5E6E5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16.5px;line-height:1.8}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}
+main{max-width:900px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:var(--dark);color:#E6F2F2;padding:26px 0 20px}
+header.hero .in{max-width:900px;margin:0 auto;padding:0 16px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+h1{font-size:clamp(27px,5vw,44px);line-height:1.25;margin:6px 0 10px;font-weight:900}
+.hero p{margin:6px 0;color:#BFD6D5}
+.hero nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.hero nav a{color:#F3D08A}
+.hero code{background:rgba(255,255,255,.12);color:#F4F6ED}
+h2{font-size:clamp(21px,3.4vw,26px);line-height:1.4;margin:0 0 6px}
+h3{font-size:18px;margin:22px 0 4px}
+section.sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:20px 0;scroll-margin-top:64px}
+.goal{margin:2px 0 4px;font-weight:700}
+.why{margin:2px 0 10px;color:var(--ink-soft)}
+.small{font-size:14.5px;color:var(--mist)}
+/* 進度列 */
+.progress{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.progress .in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{flex:1 1 160px;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.progress .lbl{font-weight:800;font-size:14.5px;white-space:nowrap}
+.progress .toc{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:14px}
+.progress .toc a{text-decoration:none}
+.btn{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:4px 10px;font-size:14px;line-height:1.4}
+.btn:hover{border-color:var(--teal)}
+/* 指令框與輸出框 */
+.box{position:relative;margin:8px 0 10px}
+pre{margin:0;white-space:pre;overflow-x:auto;border-radius:10px;padding:12px 14px;font:15px/1.65 var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;font-size:.92em;background:var(--surface-2);color:var(--ink);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+pre.cmd{background:var(--term-bg);color:var(--term-ink);padding-top:34px}
+pre.cmd::before{position:absolute;left:14px;right:84px;top:8px;font:700 13px/1.4 var(--zh);letter-spacing:.05em;color:#A8D8C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+pre.cmd[data-where="電腦"]::before{content:"在教室機打（Ubuntu 終端機）——視窗 A"}
+pre.cmd[data-where="電腦B"]::before{content:"在教室機打——視窗 B（SSH 進板子之前）"}
+pre.cmd[data-where="電腦C"]::before{content:"在教室機打——視窗 C（第三個）"}
+pre.cmd[data-where="板子"]::before{content:"在板子裡打——SSH 視窗 B";color:#F1D58F}
+pre.out{background:var(--out-bg);color:var(--out-ink);border:2px dashed var(--line);padding-top:30px}
+pre.out::before{content:"你應該看到（例）——不用打";position:absolute;left:14px;top:6px;font:700 13px/1.4 var(--zh);color:var(--mist)}
+.copy{position:absolute;right:8px;top:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:1px 10px;font-size:13px}
+.copy:hover{background:rgba(255,255,255,.25)}
+/* 步驟 */
+ol.steps{padding-left:0;list-style:none;counter-reset:st;margin:8px 0}
+ol.steps > li{counter-increment:st;position:relative;padding:4px 0 6px 40px;margin:6px 0}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--teal-tint);color:var(--teal);font-weight:900;display:grid;place-items:center;font-size:15px}
+ol.steps > li > p{margin:2px 0}
+.lab{display:inline-block;margin-right:8px;padding:0 8px;border-radius:7px;font-size:13px;font-weight:800;letter-spacing:.04em;line-height:1.6;vertical-align:1px}
+.do-l{background:var(--teal-tint);color:var(--teal)}
+.type-l{background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line)}
+.see-l{background:var(--gold-tint);color:var(--gold-deep)}
+.dur-l{background:var(--violet-tint);color:var(--violet)}
+.dur{display:inline-block;margin-left:8px;padding:0 8px;border-radius:7px;background:var(--violet-tint);color:var(--violet);font-size:13.5px;font-weight:700}
+.dur::before{content:"⏱ "}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 2px;padding:10px 14px;border-radius:12px;background:var(--teal-tint);border:1px solid var(--teal);font-weight:700}
+.check input{width:22px;height:22px;margin-top:3px;flex:0 0 auto;accent-color:var(--teal)}
+.check.done{opacity:.75}
+.check > span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.check code{white-space:normal;overflow-wrap:anywhere}
+.note{padding:10px 14px;border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.warn{padding:10px 14px;border-left:4px solid var(--red);background:var(--red-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.seelist p{margin:2px 0;padding-left:14px;position:relative}
+.seelist p + p::before{content:"•";position:absolute;left:2px;color:var(--gold-deep)}
+.deep{font-size:14.5px;margin:10px 0 0;color:var(--ink-soft)}
+/* 五個重點提醒 */
+.musts{border:2px solid var(--red);border-radius:16px;padding:12px 16px 6px;margin:14px 0;background:var(--red-tint)}
+.musts h3{margin:0 0 6px;color:var(--red);font-size:18px}
+.musts ol{margin:0;padding-left:0;list-style:none;counter-reset:m}
+.musts li{counter-increment:m;position:relative;padding:2px 0 8px 36px}
+.musts li::before{content:counter(m);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--surface);font-weight:900;display:grid;place-items:center;font-size:14px}
+.pin{display:inline-block;background:var(--red);color:var(--surface);border-radius:7px;padding:0 7px;font-size:13px;font-weight:800;margin-right:6px;vertical-align:1px}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:10px 0;background:var(--surface)}
+details > summary{cursor:pointer;font-weight:700;padding:4px 0;color:var(--ink)}
+details[open] > summary{margin-bottom:6px}
+details.stuck > summary::before{content:"🆘 ";}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.blank{color:var(--mist);font-style:italic}
+.verdict-chip{display:inline-block;padding:0 8px;border-radius:7px;background:var(--teal-tint);color:var(--teal);font-weight:800}
+/* 量測圖 */
+.brains{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:10px;align-items:stretch;margin:12px 0}
+.brain{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface-2)}
+.brain b{display:block;font-size:13px;letter-spacing:.08em;color:var(--teal)}
+.brain strong{display:block;font-size:18px;line-height:1.4}
+.brain p{margin:4px 0 0;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+.brain.esp{border-color:var(--gold)}
+.brain.esp b{color:var(--gold-deep)}
+.brain.uno{border-color:var(--teal)}
+.wires{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.wire{border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;text-align:center;border:1px dashed var(--line);background:var(--surface)}
+.wire b{display:block;font-size:15px}
+.wire.w b{color:var(--teal)}
+.wire.b b{color:var(--violet)}
+.hl{font-weight:800;color:var(--ink)}
+.usb{grid-column:1 / -1;border-radius:12px;padding:8px 12px;background:var(--gold-tint);color:var(--gold-deep);font-size:14.5px;font-weight:700;text-align:center}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.stop{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface-2);text-decoration:none;color:var(--ink)}
+.stop b{display:block;color:var(--teal);font-size:13px;letter-spacing:.08em}
+.stop span{display:block;font-weight:800;line-height:1.4}
+.stop small{display:block;color:var(--mist);font-size:13.5px;line-height:1.5;margin-top:4px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0}
+.legend > div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.pick > div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface-2);font-size:15px;line-height:1.7}
+.pick h4{margin:0 0 4px;font-size:16.5px;color:var(--teal)}
+.search{width:100%;padding:8px 12px;border:2px solid var(--teal);border-radius:10px;background:var(--surface);font-size:16px}
+.nomatch{display:none;margin:8px 0;color:var(--red);font-weight:700}
+.part{margin:34px 0 -4px;padding:12px 18px;border-radius:16px;background:var(--dark);color:#E6F2F2;scroll-margin-top:64px}
+.part b{display:block;color:var(--gold);font-size:13px;letter-spacing:.12em}
+.part span{display:block;font-size:clamp(19px,3vw,23px);font-weight:900;line-height:1.4}
+footer{margin:30px 0 0;color:var(--mist);font-size:14px}
+@media (max-width:640px){
+  section.sec{padding:16px 14px}
+  .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brains{grid-template-columns:minmax(0,1fr)}
+  .pick{grid-template-columns:minmax(0,1fr)}
+  pre{font-size:14px;padding:10px 12px}
+  pre.cmd{padding-top:32px}
+  ol.steps > li{padding-left:34px}
+  .musts li{padding-left:32px}
+  .progress .toc{display:none}
+}
+@media print{
+  .progress,.copy,.search{display:none}
+  header.hero{background:none;color:#000}
+  .hero p{color:#333}
+  section.sec{border:0;padding:0}
+  details{border:0}
+  details > *{display:block}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="kicker">AIoT 智慧裝置實作　WEEK 13　學生步驟（完整版）</div>
+  <h1>量測的誠實：<br>用攝影機量 LED 閃多快</h1>
+  <p>12/03（四）14:10–17:00，理工二館 E307（Ubuntu 教室機）。三節課、四個部分，最後收尾交作業。</p>
+  <p>上週 UNO Q 的大腦每秒問 ESP32 一次光線，可是 ESP32 每 2 秒才更新一次數字——你以為拿到「每秒一筆」，其實常常是同一筆讀了兩次。<b>儀器會說謊，除非你懂它怎麼說謊。</b>今天把你的 <b>USB 攝影機變成一台儀器</b>：UNO Q 上的 LED 照設定閃，攝影機看著它，量它「真的」閃多快；再親手重演一個真實案件——<b>時間明明是對的，程式卻判它錯</b>。原則照舊：<b>畫面說成功不算，你親眼看到才算。</b>卡住了，先把<b>完整錯誤訊息貼給 AI agent</b>（板子密碼不要貼），再舉手。</p>
+  <nav><a href="cheatsheet.html">指令小抄（A4）</a><a href="concept.html">互動概念頁</a><a href="deck.html">投影片</a><a href="#faq">卡關總表</a><a href="#basics">基礎知識補給站</a></nav>
+</div></header>
+
+<div class="progress" aria-label="進度"><div class="in">
+  <span class="lbl" id="plbl">完成 0／0</span>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span>
+  <span class="toc"><a href="#how">怎麼讀</a><a href="#s0">0 準備</a><a href="#p1">1 攝影機</a><a href="#p2">2 掃頻</a><a href="#p3">3 85 毫秒</a><a href="#p4">4 三種判決</a><a href="#wrap">收尾</a><a href="#faq">卡住了</a><a href="#basics">基礎</a><a href="#terms">名詞</a></span>
+  <button type="button" class="btn" id="preset">清除勾選</button>
+</div></div>
+
+<main>
+
+<section class="sec" id="how">
+  <h2>怎麼讀這一頁：今天在做什麼</h2>
+  <p class="goal">一張圖：LED 在板子上閃，攝影機在教室機上看，量測台（瀏覽器）算它真的閃多快。</p>
+  <div class="brains" role="img" aria-label="量測圖：左邊 UNO Q 的 LED 在閃，中間攝影機看著它，右邊教室機的瀏覽器量測台；教室機用 USB 線連 UNO Q，可以遙控 LED">
+    <div class="brain esp"><b>受測物</b><strong>UNO Q 的綠燈</strong><p><code>blink.py</code> 叫 Linux 每 T 毫秒切換一次 LED（寫 LED 檔案，<span class="hl">不用 sudo</span>）<br>T＝300 就是一秒閃約 1.7 下</p></div>
+    <div class="wires">
+      <div class="wire w"><b>攝影機（你的 USB 攝影機）</b>每秒拍幾十張——每秒幾幀（fps）；每張只看一瞬間——它是一台<span class="hl">取樣器</span></div>
+      <div class="wire b"><b>遙控（選用）</b>量測台叫板子換閃法，等 0.8 秒再錄：自動驗收、自動掃頻</div>
+    </div>
+    <div class="brain uno"><b>儀器</b><strong>教室機的量測台</strong><p><code>measure.html</code>：框住 LED、記下每一張的亮度和時間 → 找出「切換」→ 算間隔 → 判決：通過（PASS）、受測物錯（FAIL）或儀器不夠（SKIP）</p></div>
+    <div class="usb">攝影機插<b>教室機</b>（不是板子）；教室機 ⇄ UNO Q 照舊一條 USB 線，SSH 連 <code>192.168.7.2</code></div>
+  </div>
+
+  <div class="musts" id="musts">
+    <h3>今天五件一定要記得的事</h3>
+    <ol>
+      <li><b>量測台要用 <code>http://localhost:8000/measure.html</code> 開</b>（先在教室機跑本機網頁伺服器）。瀏覽器只肯在 localhost 或 https 交出攝影機——W6 你看過，換成別的網址，攝影機選單就消失。</li>
+      <li><b>板子上不用 sudo、不用安裝任何東西</b>：起始檔全部只用 Python 內建的模組。AI 叫你 pip 安裝或加 sudo，先給老師看。</li>
+      <li><b>量測台第 2 格的「設定每幾 ms」一定要跟板子上 <code>blink.py</code> 的 <code>--ms</code> 一樣</b>。填錯了，判決就是錯的——那不是儀器的錯。</li>
+      <li><b>「相機說的 fps」和「實際量到的 fps」不一樣時，相信量到的。</b>教室暗、攝影機自動拉長曝光，fps 會掉。</li>
+      <li><b>老師 11/27 只在一塊板子＋假的攝影機上跑過</b>：板子的 LED、<code>blink.py</code>、遙控、量測台的計算都驗過；<b>你的 USB 攝影機在教室機上給幾 fps、能不能手動曝光、LED 在鏡頭裡夠不夠亮，都還沒驗，以現場為準</b>。數字今天你自己量。</li>
+    </ol>
+  </div>
+
+  <div class="legend">
+    <div><b>每一步分四欄</b>：<span class="lab do-l">做什麼</span>（這一步要做的事，和為什麼）、<span class="lab type-l">打什麼</span>（深色指令框，或寫「不用打」）、<span class="lab see-l">應該看到</span>（老師實跑看到的；你的數字會不同）、<span class="lab dur-l">多久</span>。</div>
+    <div><b>深色框＝指令</b>。左上角寫在哪裡打：<b>教室機視窗 A</b>（開網頁伺服器，一直開著）、<b>板子 SSH 視窗 B</b>、<b>教室機視窗 C</b>（第三部分用）。右上角有「複製」鈕。一次打一行，看完它回什麼再打下一行。</div>
+    <div><b>淺色虛線框＝畫面上會看到的樣子</b>，不用打。<code>…</code> 是會變的數字。</div>
+    <div><b>🆘 卡住了</b>：每一部分最後都有；全部整理在<a href="#faq">卡關總表</a>，可以搜尋。</div>
+    <div><b>綠色勾選框＝檢查點</b>。親眼看到了才勾；進度只存在你這台電腦的瀏覽器。</div>
+  </div>
+  <ul>
+    <li>Ubuntu 終端機裡，複製是 <b>Ctrl＋Shift＋C</b>、貼上是 <b>Ctrl＋Shift＋V</b>。少了 Shift 的 Ctrl＋C 是「中斷」（停 <code>blink.py</code>、停網頁伺服器都用它）。</li>
+    <li>切換間隔 T 毫秒的意思：每 T 毫秒「亮變暗」或「暗變亮」一次，<b>一亮一暗是一個週期 2T</b>，所以一秒閃 <b>500 ÷ T</b> 下（T＝100 → 5 下）。</li>
+    <li>名詞第一次出現會先講白話、再附英文；看不懂查<a href="#basics">基礎知識補給站</a>和<a href="#terms">名詞小抄</a>。</li>
+  </ul>
+</section>
+
+<section class="sec" id="s0">
+  <h2>0　準備：起始檔放上教室機和板子、開本機網頁伺服器</h2>
+  <p class="goal">目標：教室機有 <code>~/w13-starter</code>、視窗 A 開著網頁伺服器；視窗 B 進到板子，板子上也有 <code>~/w13-starter</code>。</p>
+  <div class="route">
+    <a class="stop" href="#p1"><b>第一部分 14:20</b><span>攝影機當儀器</span><small>開相機、看 fps 和曝光、框 LED、量一次</small></a>
+    <a class="stop" href="#p2"><b>第二部分 15:10</b><span>取樣定理掃頻</span><small>量測台遙控板子，1 到 31 Hz 掃一遍</small></a>
+    <a class="stop" href="#p3"><b>第三部分 15:30</b><span>85 毫秒懸案</span><small>重演一個真的 bug，改 <code>judge.py</code> 修好它</small></a>
+    <a class="stop" href="#p4"><b>第四部分 16:10</b><span>三種判決</span><small>做出 PASS、FAIL、SKIP 各一個；收尾交作業</small></a>
+  </div>
+  <p class="why">今天開三個終端機：<b>視窗 A</b> 在教室機開網頁伺服器（一直開著）、<b>視窗 B</b> SSH 進板子跑 <code>blink.py</code>、<b>視窗 C</b> 在教室機跑第三部分的程式。起始檔只有幾十 KB，先在教室機抓，再傳一份到板子。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>接線：UNO Q 用 USB-C 資料線插教室機；<b>你的 USB 攝影機也插教室機</b>。<span class="dur">多久：等到心跳動畫出現</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>UNO Q 點陣變成心跳動畫；攝影機的小燈可能還沒亮（要等網頁開它）。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>打開終端機（Ctrl＋Alt＋T），這是<b>視窗 A</b>。抓起始檔、解開，再傳一份到板子。三行一行一行打；<b>哪一行印錯誤就停在這裡</b>，看下面「卡住了」。<span class="dur">多久：幾秒；scp 要打板子的密碼</span></p>
+      <div class="box"><pre class="cmd" data-where="電腦" data-src="src">curl -fLO https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w13/starter/w13-starter.tar.gz</pre></div>
+      <div class="box"><pre class="cmd" data-where="電腦" data-src="src">tar xzf w13-starter.tar.gz</pre></div>
+      <div class="box"><pre class="cmd" data-where="電腦" data-src="src">scp w13-starter.tar.gz arduino@192.168.7.2:~/</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b><code>curl</code> 印一小段進度；<code>tar</code> 什麼都不印；<code>scp</code> 問密碼，打完印一行 <code>w13-starter.tar.gz 100%</code>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>還在<b>視窗 A</b>：走進起始檔資料夾，開<b>本機網頁伺服器</b>。它會一直跑著、不會回到提示字元——這個視窗今天就讓它開著。<span class="dur">多久：馬上</span></p>
+      <div class="box"><pre class="cmd" data-where="電腦" data-src="src">cd ~/w13-starter
+python3 -m http.server 8000 --bind 127.0.0.1</pre></div>
+      <div class="box"><pre class="out" data-src="out">Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>上面那一行，之後每開一次網頁會多一行 <code>GET</code>。<code>--bind 127.0.0.1</code> 的意思是只讓這台電腦自己連，別人連不進來。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>再開一個終端機當<b>視窗 B</b>，SSH 進板子，解開起始檔、走進去。<span class="dur">多久：打完密碼就進去</span></p>
+      <div class="box"><pre class="cmd" data-where="電腦B" data-src="src">ssh arduino@192.168.7.2</pre></div>
+      <div class="box"><pre class="cmd" data-where="板子" data-src="src">tar xzf w13-starter.tar.gz
+cd ~/w13-starter
+ls</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>提示字元變成 <code>arduino@</code> 開頭；<code>ls</code> 列出 <code>README.md</code>、<code>analyze.py</code>、<code>blink.py</code>、<code>judge.py</code>、<code>measure.html</code>、<code>simcam.py</code>。</p></li>
+  </ol>
+  <details class="stuck"><summary>卡住了：抓不到、連不上</summary>
+    <ul>
+      <li><code>curl:</code> 開頭的錯誤（例如 <code>404</code>）：課程網還沒放上去。跟老師拿 <code>w13-starter.tar.gz</code>（隨身碟或 e學苑），放到家目錄，從 <code>tar xzf</code> 那行接著做。</li>
+      <li><code>ssh arduino@192.168.7.2</code> 沒反應、<code>No route to host</code>：板子的 USB 網卡沒起來。拔線重插、等心跳再試。</li>
+      <li><code>REMOTE HOST IDENTIFICATION HAS CHANGED</code>：教室機記著別塊板的鑰匙。在<b>教室機</b>打下面這行，再連一次。</li>
+    </ul>
+    <div class="box"><pre class="cmd" data-where="電腦B" data-src="src">ssh-keygen -R 192.168.7.2</pre></div>
+    <ul>
+      <li><code>OSError: [Errno 98] Address already in use</code>：8000 埠已經有人開了（多半是你前一個網頁伺服器）。找到那個視窗按 Ctrl＋C 再開一次。</li>
+    </ul>
+  </details>
+  <label class="check"><input type="checkbox" data-ck="s0"><span>視窗 A 印著 <code>Serving HTTP on 127.0.0.1 port 8000</code>；視窗 B 是 <code>arduino@</code> 開頭、<code>ls</code> 看到 <code>blink.py</code>。</span></label>
+</section>
+
+<div class="part" id="part1"><b>第一部分　14:20–15:00（40 分）</b><span>攝影機當儀器：開相機、看 fps 和曝光、量一次</span></div>
+
+<section class="sec" id="p1">
+  <h2>1　攝影機當儀器（<code>measure.html</code>＋<code>blink.py</code>）</h2>
+  <p class="goal">目標：量測台看得到你的攝影機、知道它<b>實際</b>每秒拍幾幀；板子的綠燈每 300 ms 切換一次；量一次拿到 PASS。產出：截圖一張。</p>
+  <p class="why">攝影機每秒拍的張數叫<b>每秒幾幀（fps）</b>。它不是連續在看，而是每隔一小段時間「看一眼」——每一眼之間發生的事，它完全不知道。所以第一件事是弄清楚：<b>它到底多久看一眼</b>。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>教室機打開 Chrome，網址列打下面的網址。按「<b>開相機</b>」，瀏覽器問能不能用攝影機時按<b>允許</b>。「哪一支」選你的 USB 攝影機。<span class="dur">多久：1 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>網址列打 <code>http://localhost:8000/measure.html</code>。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>左邊出現攝影機的畫面；右邊「攝影機現在的樣子」填上數字：<b>相機說的 fps</b>（驅動回報的設定）、<b>實際量到的 fps</b>（這一頁最近 2 秒真的收到幾幀）、每幀間隔、時間來源。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>比一比兩個 fps</b>，抄在紙上。再用手把鏡頭遮住幾秒、放開，看「實際量到的 fps」有沒有變。曝光那格有滑桿的話，選「手動」，把滑桿往左拉（曝光變短），再看一次。<span class="dur">多久：5 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打，在網頁上操作。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>（老師還沒在教室機實測，以現場為準）一般 USB 攝影機開 640×480 會說 30 fps；<b>環境暗時，自動曝光會把每一幀的快門開久一點，一秒就拍不滿那麼多張</b>，實際 fps 會往下掉。曝光那格寫「這支相機不給調」也正常：不是每支攝影機、每個瀏覽器都讓網頁調曝光。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>回<b>視窗 B</b>（板子），讓綠燈每 300 毫秒切換一次。它會一直閃，直到你按 Ctrl＋C。<span class="dur">多久：馬上</span></p>
+      <div class="box"><pre class="cmd" data-where="板子" data-src="src">python3 blink.py --ms 300</pre></div>
+      <div class="box"><pre class="out" data-src="out">green 燈每 300 ms 切換一次（一秒閃 1.67 下）。Ctrl+C 停。</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>上面那一行，板子上的<b>綠燈</b>一亮一暗。它其實就是在寫一個檔案：<code>/sys/class/leds/unoq:user-green1/brightness</code>，寫 1 亮、寫 0 滅（Linux 一切皆檔案）。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>把攝影機對準板子的綠燈，<b>距離 10–20 公分</b>。按「<b>自動找 LED（錄 2 秒）</b>」；找錯了就直接在畫面上點綠燈。<span class="dur">多久：3 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>綠燈上出現紅框；右邊那條亮度線開始上下跳（方波）。自動找的原理：畫面上<b>亮度變化最大</b>的那一點，就是在閃的 LED。說「畫面裡沒有東西在閃」：LED 在鏡頭裡嗎？太亮的頂燈下 LED 看不清楚，可以用手遮一下。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>在「<b>2 量一次</b>」填：設定每 <b>300</b> ms 切換、錄 <b>5</b> 秒，按「<b>開始錄</b>」，錄的時候<b>別動鏡頭</b>。錄好了，<b>截圖</b>（整個量一次那格）。<span class="dur">多久：5 秒＋看結果</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <div class="see seelist"><p><b class="lab see-l">應該看到</b>（老師用假的攝影機播 300 ms 的影片跑過）錄到約 150 幀、實測 fps 約 30、切換 17 次左右，中位數和頭尾平均都在 300 附近，<span class="verdict-chip">PASS</span>。底下兩張圖：亮度方波（金色直線＝偵測到的切換），和每個切換間隔的分布。</p>
+        <p>為什麼 5 秒只有約 17 次切換？300 ms 一次，5 秒最多 16–17 次。<b>這就是量測：你可以先算出應該是多少，再看儀器說多少。</b></p></div></li>
+  </ol>
+  <details class="stuck"><summary>卡住了：開不了相機、找不到 LED</summary>
+    <ul>
+      <li>畫面寫「這個網址拿不到攝影機」：網址要是 <code>http://localhost:8000/measure.html</code>，不是直接點檔案、也不是板子的 IP。</li>
+      <li>「開不了相機：NotReadableError」：別的分頁或程式正在用這支攝影機（例如 W6 的網頁），關掉它再按「開相機」。</li>
+      <li>「哪一支」選單只有筆電鏡頭、沒有 USB 攝影機：拔掉重插，再按一次「開相機」。</li>
+      <li>網址列左邊說攝影機被封鎖：點網址列左邊的圖示 → 攝影機 → 允許，重新整理。</li>
+      <li>亮暗差很小（判決寫「只看到 0 次切換」）：太遠、太亮或沒框到；靠近一點、手遮掉頂燈、重新框。</li>
+    </ul>
+  </details>
+  <label class="check"><input type="checkbox" data-ck="p1"><span>抄下「相機說的 fps」和「實際量到的 fps」；量一次拿到 PASS，截圖存好。</span></label>
+</section>
+
+<div class="part" id="part2"><b>第二部分　15:10–15:30（20 分）</b><span>取樣定理：讓 LED 越閃越快，看攝影機什麼時候開始說謊</span></div>
+
+<section class="sec" id="p2">
+  <h2>2　取樣定理掃頻（量測台遙控板子）</h2>
+  <p class="goal">目標：讓量測台自動把 LED 從一秒 1 下調到 31 下，每個頻率錄 3 秒，畫出「真的頻率」對「攝影機看起來的頻率」。產出：掃頻圖截圖＋一句話。</p>
+  <p class="why">攝影機每秒看 fs 眼（fs＝實際 fps）。<b>取樣定理（Nyquist）</b>說：能信得過的最高頻率只有 <b>fs ÷ 2</b>（30 fps 就是 15 Hz）。比這個快的閃爍<b>不會消失</b>，而是<b>摺回來、假扮成一個比較慢的頻率</b>——這叫<b>摺返（aliasing）</b>。電影裡車輪看起來倒轉，就是它。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>先猜，寫在紙上</b>：攝影機 30 fps，LED 真的一秒閃 <b>29 下</b>，量測台會說它閃幾下？15 Hz 之後，曲線會往上、持平、還是往下？<span class="dur">多久：2 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打，寫在紙上。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>（先別看答案，做完第 4 步再對。）</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>視窗 B</b> 按 Ctrl＋C 停掉剛才的 <code>blink.py</code>，改用<b>遙控模式</b>開：量測台會透過 USB 線告訴它「換成每幾 ms」。<span class="dur">多久：馬上</span></p>
+      <div class="box"><pre class="cmd" data-where="板子" data-src="src">python3 blink.py --serve</pre></div>
+      <div class="box"><pre class="out" data-src="out">遙控開好了：measure.html 的「板子位址」填 http://192.168.7.2:8093（LED＝green，先不亮）
+停止：Ctrl+C</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>上面兩行；綠燈先不亮，等量測台叫它。停 <code>--ms 300</code> 那支時會先印 <code>停了，燈關了。</code> 和一行「程式自己記的…」——那是程式說的時間，等一下拿來跟攝影機比。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>量測台第 3 格：板子位址保持 <code>http://192.168.7.2:8093</code>，按「<b>連線測試</b>」。<span class="dur">多久：馬上</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>「連上了：LED＝green，現在設定 0 ms。」</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>按「<b>自動掃頻</b>」，<b>別動鏡頭</b>。量測台會一個一個頻率：叫板子換、等 0.8 秒、錄 3 秒。做完<b>截圖</b>第 4 格的掃頻圖。<span class="dur">多久：約 1 分半</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <div class="see seelist"><p><b class="lab see-l">應該看到</b>（老師用假的攝影機程式 <code>simcam.py --sweep</code> 算過，真機以現場為準）視窗 B 一行一行印 <code>網頁設定：每 … ms 切換一次</code>；結果表一列一列長出來；掃頻圖上的點：</p>
+        <p>1 到 13 Hz 貼著斜線往上（量得準）；14 到 18 Hz 附近亂跳（每個亮、暗只剩 1–2 幀，數不準）；之後<b>往下掉</b>：20 Hz 看起來像 10、25 像 5、<b>29 像 1</b>、30 幾乎是 0（LED 跟快門同步，像車輪停住）、31 又變回 1。點會貼著虛線（取樣定理的預測）。</p></div></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>對答案：你第 1 步猜的對嗎？用一句話寫下<b>29 Hz 那一點為什麼落在 1 Hz</b>（作業要交）。<span class="dur">多久：3 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>提示：30 fps 每 1/30 秒看一眼；29 Hz 的 LED 每一眼都比上一眼「晚一點點」，晚到第 30 眼剛好落後一整個週期——攝影機看起來，它一秒只走了一圈。想看動畫，去<a href="concept.html#alias">概念頁〈摺返〉</a>拉滑桿。</p></li>
+  </ol>
+  <details class="stuck"><summary>卡住了：連不到板子、點亂跳</summary>
+    <ul>
+      <li>「連不到板子：…」：視窗 B 的 <code>blink.py --serve</code> 還在跑嗎？位址是 <code>http://192.168.7.2:8093</code> 嗎（最後沒有斜線也可以）？</li>
+      <li>視窗 B 印「埠 8093 已經有人在用」：前一個 <code>--serve</code> 沒關。找到那個視窗 Ctrl＋C，或加 <code>--port 8094</code>，量測台位址也改 8094。</li>
+      <li>低頻（1–10 Hz）的點也亂跳：框掉了或亮暗差太小。按「自動找 LED」重框，再掃一次。</li>
+      <li>你的實際 fps 不是 30：取樣定理的線會跟著變——上限是「你的 fps ÷ 2」，虛線是用你量到的 fps 畫的。</li>
+    </ul>
+  </details>
+  <label class="check"><input type="checkbox" data-ck="p2"><span>掃頻圖截好；寫下一句「29 Hz 為什麼看起來像 1 Hz」。</span></label>
+</section>
+
+<div class="part" id="part3"><b>第三部分　15:30–16:00（30 分）</b><span>85 毫秒懸案：時間明明是對的，程式卻判它錯</span></div>
+
+<section class="sec" id="p3">
+  <h2>3　重演並修復 85 毫秒懸案（<code>judge.py</code>）</h2>
+  <p class="goal">目標：用假的攝影機重演案發現場，看見兩個 bug，改 <code>judge.py</code> 兩處修好。產出：修改前後兩行判決＋你改了哪兩處、為什麼。</p>
+  <div class="note"><b>案件卷宗（真實，2026-07-18 開發這套量測台時自己踩到的）</b>：指令板子每 <b>100 ms</b> 切換一次 LED。攝影機錄 4 秒，數到 <b>40 次切換</b>。40 次 ÷ 4 秒 → 平均間隔 <b>100 ms，完全正確</b>。但程式回報：「實測 <b>85 ms</b>，誤差 −15.2%，<b>FAIL</b>」。同一案還有第二個怪事：程式說「攝影機 25.0 fps，需要至少 25 fps——跳過」。<b>時間是對的，程式卻說它錯。誰在說謊？</b></div>
+  <p class="why">起始檔的 <code>judge.py</code> 就是那個「帶病版本」。這一部分不用板子、不用攝影機：<code>simcam.py</code> 是一台<b>假的攝影機</b>，算出 25 fps 的攝影機看每 100 ms 切換的 LED 會拍到什麼。在<b>教室機</b>做（板子上也跑得動）。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>教室機再開一個終端機當<b>視窗 C</b>，走進起始檔資料夾，讓假的攝影機「拍」4 秒——每一幀存成一行，變成一個一行一筆的表格檔（CSV）——再交給 <code>judge.py</code> 判決。<code>--seed 1</code> 讓每個人拍到的一模一樣，方便對答案。<span class="dur">多久：馬上</span></p>
+      <div class="box"><pre class="cmd" data-where="電腦C" data-src="src">cd ~/w13-starter
+python3 simcam.py --ms 100 --fps 25 --seed 1
+python3 analyze.py sim_100ms_25fps.csv</pre></div>
+      <div class="box"><pre class="out" data-src="out">檔案：sim_100ms_25fps.csv（101 幀，4.00 秒）
+實測 fps：25.001　亮暗差：178 個灰階
+設定：每 100 ms 切換一次（一秒閃 5.00 下）
+切換：40 次，第一次在 42.6 ms、最後一次在 3920.7 ms
+每個切換間隔的分布（每 5 ms 一格）：
+      80 ms | ######################################## 19
+      85 ms | ## 1
+     115 ms | ## 1
+     120 ms | #################################### 17
+     125 ms | ## 1
+判決：FAIL　設定 100 ms，實測 82.8 ms（誤差 -17.2%）</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>上面那幾行（<code>simcam.py</code> 自己還會先印兩行「存到…」「下一步…」）。<b>案發現場重現了</b>：40 次切換、時間對，判決卻是 FAIL。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>看直方圖，自己破案</b>：為什麼間隔<b>只有 80 和 120</b>，沒有 100？用第一次和最後一次切換的時間<b>手算</b>平均間隔：（最後一次 − 第一次）÷（切換次數 − 1）。<span class="dur">多久：5 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打，用計算機。</p>
+      <div class="see seelist"><p><b class="lab see-l">應該看到</b>（3920.7 − 42.6）÷ 39 ＝ <b>99.4</b>——平均是對的。</p>
+        <p>破案提示：25 fps 一幀是 40 ms，100 ms＝<b>2.5 幀</b>。切換只能「在某一幀被看見」，所以每個間隔只能是 2 幀（80）或 3 幀（120），交錯出現。<code>judge.py</code> 取的是<b>中位數</b>（排序後正中間那個）：80 只要多一個，中位數就掉到 80 那一群。這不是雜訊，是<b>演算法造成的偏差</b>，跑一百次錯得一樣。</p></div></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>再拍一次，換一個亂數種子（另存一個檔名），看<b>第二個 bug</b>。<span class="dur">多久：馬上</span></p>
+      <div class="box"><pre class="cmd" data-where="電腦C" data-src="src">python3 simcam.py --ms 100 --fps 25 --seed 2 --out s2.csv
+python3 analyze.py s2.csv</pre></div>
+      <div class="box"><pre class="out" data-src="out">實測 fps：24.982　亮暗差：179 個灰階
+判決：SKIP　攝影機 25.0 fps，需要至少 25 fps — 儀器不夠快，跳過（不是板子的錯）</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>（中間幾行省略）上一行說 24.982，判決卻印 <b>25.0</b>，又說不夠 25——<b>畫面給你看的數字，跟程式拿來判斷的數字不一樣</b>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>修 <code>judge.py</code></b>（視窗 C 用 nano 開）。檔案裡有兩個「← 病灶」註解，就在要改的地方：<br>① <code>measured_interval()</code>：中位數改成<b>頭尾平均</b>＝（最後一次 − 第一次）÷（次數 − 1）。<br>② <code>verdict()</code> 的 SKIP 判斷：給 fps 留 <b>0.5 的容忍帶</b>（<code>fps &lt; need - 0.5</code>），印出來改成<b>兩位小數</b>（<code>{fps:.2f}</code>）。<br>改完 Ctrl＋O、Enter 存檔，Ctrl＋X 離開。<span class="dur">多久：10 分鐘</span></p>
+      <div class="box"><pre class="cmd" data-where="電腦C" data-src="src">nano judge.py</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>存檔後 nano 底下印 <code>Wrote … lines</code>。卡住了先想：頭尾平均只需要 <code>toggles</code> 這串的第一個和最後一個；<code>toggles[-1]</code> 是最後一個。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>重跑兩份，<b>抄下修改前後的判決行</b>（作業要交）。<span class="dur">多久：馬上</span></p>
+      <div class="box"><pre class="cmd" data-where="電腦C" data-src="src">python3 analyze.py sim_100ms_25fps.csv
+python3 analyze.py s2.csv</pre></div>
+      <div class="box"><pre class="out" data-src="out">判決：PASS　設定 100 ms，實測 99.4 ms（誤差 -0.6%）
+判決：PASS　設定 100 ms，實測 99.5 ms（誤差 -0.5%）</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>兩份的最後一行都變 PASS（老師用修好的版本跑過）。中間每一次切換「早半幀、晚半幀」的誤差，加起來<b>頭尾相消</b>，只剩第一次和最後一次的誤差，再被 39 個間隔平分——誤差從 17% 掉到 1% 以內。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>想一想</b>（寫一句在作業裡）：那當初為什麼有人選中位數？提示：如果漏看了一次切換，會多出一個 200 ms 的間隔——中位數和平均，誰會被它拉走？去<a href="concept.html#headtail">概念頁〈頭尾平均怕什麼〉</a>按「漏一拍」看看。<span class="dur">多久：3 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>沒有「永遠對的統計量」，只有「懂它什麼時候會錯的工程師」。</p></li>
+  </ol>
+  <details class="stuck"><summary>加碼（攝影機給得了 25 fps 的人）：真機重演一次</summary>
+    <p>⚠️ 老師還沒用真的 USB 攝影機試過 25 fps，很多攝影機只給 30 或 15。量測台「想要的 fps」選 25 →「套用」，看「實際量到的 fps」有沒有變 25；有的話：視窗 B 停掉 <code>--serve</code>，改跑下面這行，量測台量一次（設定 100、錄 4 秒）→「下載 CSV」→ 視窗 C 把它交給你修好的 <code>judge.py</code>（檔名照你下載到的，在「下載」資料夾）。</p>
+    <div class="box"><pre class="cmd" data-where="板子" data-src="src">python3 blink.py --ms 100</pre></div>
+    <div class="box"><pre class="cmd" data-where="電腦C" data-src="rewrite:new" data-note="analyze.py 的用法（檔名是 measure.html 下載時取的 rec_<ms>ms_<時間>.csv，Chrome 存到 ~/Downloads）">python3 analyze.py ~/Downloads/rec_100ms_….csv</pre></div>
+  </details>
+  <details class="stuck"><summary>卡住了：改完還是一樣、跑不動</summary>
+    <ul>
+      <li>改了沒變：確認存檔了（nano 是 Ctrl＋O、Enter）；確認改的是 <code>~/w13-starter/judge.py</code>。</li>
+      <li><code>IndentationError</code>、<code>SyntaxError</code>：縮排沒對齊（Python 用空白對齊，別混 Tab），或少了括號；看它指的那一行。</li>
+      <li><code>ZeroDivisionError</code>：頭尾平均的分母寫成 <code>len(toggles)</code> 而且切換只有 1 次？函式開頭已經擋掉少於 3 次的，檢查你有沒有刪到那兩行。</li>
+      <li>改壞了想重來：視窗 C 打 <code>tar xzf ~/w13-starter.tar.gz -C ~</code> 會把起始檔整夾還原（你改過的檔會被蓋掉）。</li>
+    </ul>
+  </details>
+  <label class="check"><input type="checkbox" data-ck="p3"><span>兩份都從 FAIL／SKIP 變 PASS；抄下修改前後的判決行和改的兩處。</span></label>
+</section>
+
+<div class="part" id="part4"><b>第四部分　16:10–16:35（25 分）</b><span>三種判決：PASS、FAIL、SKIP 各做出一個</span></div>
+
+<section class="sec" id="p4">
+  <h2>4　PASS／FAIL／SKIP：量測的品格</h2>
+  <p class="goal">目標：結果表裡 PASS、FAIL、SKIP 各至少一列，每一列說得出「為什麼是這個判決」。產出：結果表截圖。</p>
+  <div class="tw"><table>
+    <tr><th>判決</th><th>意思</th><th>例子</th></tr>
+    <tr><td><b>通過（PASS）</b></td><td>受測物照規格做</td><td>設定 300 ms，頭尾平均 300 左右</td></tr>
+    <tr><td><b>受測物錯（FAIL）</b></td><td>受測物沒照規格做</td><td>設定 100 ms，實測 300 ms；或指令關燈卻在閃</td></tr>
+    <tr><td><b>儀器不夠、跳過（SKIP）</b></td><td><b>儀器量不了，不能判</b></td><td>設定 30 ms 需要 83 fps，你的攝影機只有 30</td></tr>
+  </table></div>
+  <p class="why">把 SKIP 誤標成 FAIL，是量測系統最常見的品格問題——它把「我不知道」謊報成「你錯了」。SKIP 的規則：每個亮、暗至少要被拍到 2–3 幀，所以 <b>fps 至少要 2500 ÷ 切換間隔</b>（100 ms → 25 fps）。</p>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>視窗 B 的 <code>blink.py --serve</code> 還開著的話，量測台第 3 格按「<b>自動驗收</b>」（300、1000、100 ms、關燈，跟 7/18 那台驗收台同一份計畫）。<span class="dur">多久：約 25 秒</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打（沒開就先打 <code>python3 blink.py --serve</code>）。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>結果表多四列。老師用假攝影機跑時，板子那邊印了四行 <code>網頁設定：…</code>（每 300、每 1000、每 100、關燈），量測台跑完寫「自動驗收做完了」——那次攝影機是假的（一直播 300 ms 的影片），後三列都是 FAIL：<b>鏡頭沒看著板子，就是這種判決</b>。你的鏡頭看著真的 LED，應該是四個 PASS（以現場為準）。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>故意做一個 FAIL</b>：視窗 B Ctrl＋C，改跑 <code>--ms 300</code>；量測台第 2 格<b>故意填 200</b>，錄 5 秒。<span class="dur">多久：1 分鐘</span></p>
+      <div class="box"><pre class="cmd" data-where="板子" data-src="src">python3 blink.py --ms 300</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>FAIL，頭尾平均 300 左右、誤差約 +50%。這個 FAIL 是對的：受測物（照你填的規格）真的不對。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>做一個 SKIP</b>：視窗 B Ctrl＋C，改跑 <code>--ms 30</code>（一秒閃約 17 下）；量測台第 2 格填 <b>30</b>，錄 4 秒。看右邊那條亮度線像不像一秒閃 17 下。<span class="dur">多久：1 分鐘</span></p>
+      <div class="box"><pre class="cmd" data-where="板子" data-src="src">python3 blink.py --ms 30</pre></div>
+      <p class="see"><b class="lab see-l">應該看到</b>SKIP：「攝影機 … fps，需要至少 83 fps — 儀器不夠快，跳過（不是板子的錯）」。你的眼睛看得出它在快閃，攝影機卻量不準——<b>這時候說 FAIL 就是冤枉板子</b>。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b><b>截圖結果表</b>，每一種判決挑一列，寫一句「為什麼是這個判決」。做完視窗 B 按 Ctrl＋C。<span class="dur">多久：5 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>視窗 B 停的時候印 <code>停了，燈關了。</code> 和「程式自己記的（最後一段，設定 30 ms）：…頭尾平均 30.00 ms…」——<b>程式說它切得很準，攝影機卻量不了</b>：板子沒錯，是儀器不夠快。</p></li>
+  </ol>
+  <details class="stuck"><summary>選做：一張照片量閃爍（逐行曝光）</summary>
+    <p>多數便宜的攝影機不是「整張一起拍」，而是<b>由上往下一行一行讀</b>——<b>逐行曝光（rolling shutter）</b>。LED 閃得比「讀完一張」還快時，同一張照片的上面幾行和下面幾行拍到的是不同時刻——照片上會出現<b>橫條紋</b>，條紋的間距就是閃爍的週期。先去<a href="concept.html#rolling">概念頁〈逐行曝光〉</a>拉滑桿看原理。</p>
+    <p>⚠️ 老師還沒在真機試過，拍不拍得出來以現場為準：LED 只是一個小點，要讓它<b>照亮一大片</b>才看得到條紋——把綠燈貼近一張白紙、鏡頭對著白紙，曝光調「手動」、拉到最短，再讓它每 1 毫秒切換：</p>
+    <div class="box"><pre class="cmd" data-where="板子" data-src="src">python3 blink.py --ms 1</pre></div>
+    <p>看到條紋的話截圖，數一數畫面高度裡有幾條。這是講義最精緻的一擊：<b>一張靜態照片，變成一台看時間的儀器。</b></p>
+  </details>
+  <label class="check"><input type="checkbox" data-ck="p4"><span>結果表有 PASS、FAIL、SKIP 各至少一列；截圖；每種寫一句為什麼。</span></label>
+</section>
+
+<section class="sec" id="wrap">
+  <h2>收尾：判決書、交作業、關掉程式</h2>
+  <ol class="steps">
+    <li><p class="do"><b class="lab do-l">做什麼</b>全部停掉：視窗 B 的 <code>blink.py</code> Ctrl＋C（燈會關）、視窗 A 的網頁伺服器 Ctrl＋C、量測台分頁關掉（攝影機的燈會熄）。<span class="dur">多久：馬上</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>三個地方各按一次 Ctrl＋C 或關分頁。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>板子綠燈不亮；攝影機的小燈熄掉。</p></li>
+    <li><p class="do"><b class="lab do-l">做什麼</b>全班合寫<b>85 毫秒懸案判決書</b>三段：① 現象（時間對、回報錯）② 成因（整數幀的量化 → 中位數偏差；顯示精度跟判斷不一致）③ 系統性修正（頭尾平均、容忍帶與兩位小數、SKIP 分類）。<span class="dur">多久：10 分鐘</span></p>
+      <p class="type"><b class="lab type-l">打什麼</b>不用打。</p>
+      <p class="see"><b class="lab see-l">應該看到</b>你自己的版本寫進作業。</p></li>
+  </ol>
+  <div class="note"><b>週作業（10 點，交 e學苑；到期日照作業頁）</b>
+    <ol>
+      <li><b>掃頻圖</b>截圖＋一句話：29 Hz 為什麼看起來像 1 Hz。</li>
+      <li><b>85 毫秒判決書</b>三段（現象、成因、修正）＋你改的 <code>judge.py</code> 兩處（貼改前、改後）＋修改前後兩行判決。</li>
+      <li><b>結果表</b>截圖（PASS、FAIL、SKIP 各至少一列）＋各一句「為什麼是這個判決」。</li>
+    </ol>
+    <b>選做加分</b>：假設你是工廠驗收的攻擊者，怎麼讓一顆亂閃的壞 LED 騙過 30 fps 的驗收台拿到 PASS？再寫你會怎麼防（提示：換不同的 fps 再量一次、取樣時間亂一點）。<b>真機的攝影機量不了、只做出假攝影機的</b>：第 1、3 項照實寫「沒有真機數字」，附 <code>simcam.py --sweep</code> 的表代替掃頻圖。</div>
+  <p class="small">下週（W14）量「每秒幾幀」和延遲，就用今天的「實際量到的 fps」和「頭尾平均」。</p>
+  <label class="check"><input type="checkbox" data-ck="wrap"><span>程式都停了；作業三項都有；交了。</span></label>
+</section>
+
+<section class="sec" id="faq">
+  <h2>卡關總表（可以搜尋）</h2>
+  <p class="why">先把<b>整段錯誤訊息</b>複製下來，貼進搜尋框找；表上找不到，就把完整錯誤訊息貼給 AI agent（板子密碼不要貼），再不行舉手叫老師。</p>
+  <input type="search" class="search" id="q" placeholder="貼上錯誤訊息或關鍵字，例如 攝影機、fps、連不到、IndentationError" aria-label="搜尋卡關對照">
+  <p class="nomatch" id="nomatch">表上沒有這一條：把完整錯誤訊息貼給 AI agent（板子密碼不要貼），或舉手叫老師。</p>
+  <div class="tw"><table id="faq-table">
+    <tr><th>看到什麼</th><th>先做這個</th></tr>
+    <tr><td colspan="2"><b>0 準備</b></td></tr>
+    <tr><td><code>curl:</code> 開頭的錯誤（例如 <code>404</code>）</td><td>課程網還沒放上去：跟老師拿 <code>w13-starter.tar.gz</code>，從 <code>tar xzf</code> 那行接著做。</td></tr>
+    <tr><td><code>ssh arduino@192.168.7.2</code> 沒反應、<code>No route to host</code></td><td>USB 網卡沒起來：拔線重插、等心跳再試。</td></tr>
+    <tr><td><code>REMOTE HOST IDENTIFICATION HAS CHANGED</code></td><td>教室機打 <code>ssh-keygen -R 192.168.7.2</code>，再連。</td></tr>
+    <tr><td><code>OSError: [Errno 98] Address already in use</code>（網頁伺服器）</td><td>8000 埠被前一個網頁伺服器佔著：找到那個視窗 Ctrl＋C 再開。</td></tr>
+    <tr><td colspan="2"><b>第一部分 攝影機</b></td></tr>
+    <tr><td>「這個網址拿不到攝影機」</td><td>網址要 <code>http://localhost:8000/measure.html</code>（瀏覽器只在 localhost 或 https 給攝影機）。</td></tr>
+    <tr><td>「開不了相機：NotReadableError」</td><td>別的分頁或程式在用這支攝影機：關掉它再按「開相機」。</td></tr>
+    <tr><td>「開不了相機：NotAllowedError」</td><td>剛剛按了封鎖：網址列左邊的圖示 → 攝影機 → 允許，重新整理。</td></tr>
+    <tr><td>選單裡沒有 USB 攝影機</td><td>拔掉重插，再按「開相機」。</td></tr>
+    <tr><td>實際量到的 fps 比相機說的低很多</td><td>環境太暗、自動曝光拉長：開燈，或曝光選「手動」往左拉。</td></tr>
+    <tr><td>曝光寫「這支相機不給調」</td><td>正常：不是每支攝影機都讓網頁調。照自動曝光做。</td></tr>
+    <tr><td>「畫面裡沒有東西在閃」</td><td><code>blink.py</code> 有在跑嗎？LED 在鏡頭裡嗎？靠近到 10–20 公分。</td></tr>
+    <tr><td>「只看到 0 次切換（LED 沒在閃，或框沒框到 LED）」</td><td>重框（直接點 LED）；遮掉頂燈；看右邊亮度線有沒有上下跳。</td></tr>
+    <tr><td>FAIL，頭尾平均離設定很遠</td><td>第 2 格填的 ms 跟板子的 <code>--ms</code> 一樣嗎？</td></tr>
+    <tr><td><code>沒有權限寫 …：帳號要在 gpiod 群組（打 id 看）。今天不用 sudo，舉手找老師。</code></td><td>舉手。</td></tr>
+    <tr><td colspan="2"><b>第二部分 掃頻</b></td></tr>
+    <tr><td>「連不到板子：…」</td><td>視窗 B 的 <code>python3 blink.py --serve</code> 在跑嗎？位址 <code>http://192.168.7.2:8093</code>。</td></tr>
+    <tr><td><code>埠 8093 已經有人在用：是不是前一個 blink.py --serve 還沒關？關掉它，或加 --port 換一個埠。</code></td><td>前一個沒關：Ctrl＋C 它；或加 <code>--port 8094</code>，量測台位址跟著改。</td></tr>
+    <tr><td>14–18 Hz 的點亂跳</td><td><b>正常</b>：快到 fps ÷ 2 時，每個亮、暗只剩 1–2 幀，數不準。</td></tr>
+    <tr><td>30 Hz 附近每個人的點不一樣</td><td><b>正常</b>：LED 跟快門差不多同步，看你剛好在哪個時間點開始錄（老師的講義也這樣寫）。</td></tr>
+    <tr><td>同一組共用一塊板子，只有一台連得到</td><td><code>192.168.7.2</code> 只有接著 USB 線的那台連得到：其他人用第 2 格手動填板子現在的設定量。</td></tr>
+    <tr><td colspan="2"><b>第三部分 85 毫秒</b></td></tr>
+    <tr><td><code>No such file or directory</code>（<code>simcam.py</code>、<code>analyze.py</code>）</td><td>視窗 C 沒走進資料夾：<code>cd ~/w13-starter</code>。</td></tr>
+    <tr><td>改了 <code>judge.py</code> 判決沒變</td><td>存檔了嗎（Ctrl＋O、Enter）？改的是 <code>~/w13-starter/judge.py</code> 嗎？</td></tr>
+    <tr><td><code>IndentationError</code>、<code>SyntaxError</code></td><td>縮排沒對齊或少括號：看它指的那一行；別混用 Tab。</td></tr>
+    <tr><td>修完 <code>s2.csv</code> 還是 SKIP</td><td>容忍帶：判斷要寫成 <code>fps &lt; need - 0.5</code>。</td></tr>
+    <tr><td>想從頭再來</td><td><code>tar xzf ~/w13-starter.tar.gz -C ~</code> 會還原整夾（你改的會被蓋掉）。</td></tr>
+    <tr><td colspan="2"><b>第四部分</b></td></tr>
+    <tr><td>自動驗收四個都 FAIL</td><td>鏡頭沒看著 LED，或框到別處：重框再跑。</td></tr>
+    <tr><td>設 30 ms 卻是 FAIL 不是 SKIP</td><td>你的攝影機實際 fps 夠高？看實測 fps；要 83 以上才不會 SKIP。</td></tr>
+    <tr><td>AI 叫你 pip 安裝 opencv、numpy，或加 <code>sudo</code></td><td>不用也不要：起始檔只用內建模組。先給老師看。</td></tr>
+  </table></div>
+  <h3>問 AI 可以，但照這三條</h3>
+  <ol>
+    <li><b>把事實給足</b>：你打的完整指令、原本預期看到什麼、實際看到的完整錯誤原文、量測台上的數字（相機說的、實際量到的 fps）。</li>
+    <li><b>板子密碼不給 AI。</b></li>
+    <li><b>第三部分的 <code>judge.py</code> 自己改</b>：可以問 AI「中位數和平均差在哪」，別叫它直接改好——判決書要寫的是你懂了什麼。</li>
+  </ol>
+</section>
+
+<section class="sec" id="basics">
+  <h2>基礎知識補給站：看不懂某個詞，來這裡查</h2>
+  <p class="why">做步驟的時候不用先讀完這一節。想看會動的版本，去<a href="concept.html">互動概念頁</a>。</p>
+
+  <h3>攝影機是一台取樣器：每秒幾幀（fps）和曝光</h3>
+  <p>攝影機每隔一小段時間拍一張，一秒拍幾張叫<b>每秒幾幀（fps）</b>；30 fps＝每 33.3 毫秒一張。每一張的快門會開一小段時間（曝光），那段時間的光平均起來就是這一張的亮度——LED 剛好在快門開著時切換，那一張就是「半亮」。暗的時候攝影機會自動把曝光拉長，一張要開更久，一秒就拍不滿那麼多張，<b>fps 會掉</b>。「相機說的 fps」是驅動回報的設定，「實際量到的 fps」是量測台真的收到幾張——兩個不一樣時，相信量到的。</p>
+
+  <h3>取樣定理（Nyquist）與摺返（aliasing）</h3>
+  <p>每秒看 fs 眼，能信得過的最高頻率是 <b>fs ÷ 2</b>。比它快的不會消失，會<b>摺回來</b>：看起來的頻率＝真的頻率跟「fs 的整數倍」差多少（30 fps 看 29 Hz → 差 1 → 看起來 1 Hz；看 20 Hz → 差 10）。實際量的時候還要更保守：每個亮、暗至少被拍到 2–3 幀才數得準，所以<b>fps 至少要 2500 ÷ 切換間隔（毫秒）</b>。</p>
+
+  <h3>量化偏差、中位數、頭尾平均</h3>
+  <p>攝影機只能在「某一幀」看見切換，所以每個量到的間隔都是整數幀。真的間隔是 2.5 幀時，量到的只會是 2 幀、3 幀交錯。<b>中位數</b>（排序後正中間那個）會黏在其中一群；<b>頭尾平均</b>＝（最後一次切換 − 第一次）÷（次數 − 1），中間每一次的誤差在相加時互相抵掉，只剩頭尾兩次，再被 n−1 平分。但頭尾平均也有怕的：漏看一次切換、或混到前一段不同速度的資料，它會被拉走——中位數就不怕。</p>
+
+  <h3>PASS、FAIL、SKIP</h3>
+  <p><b>通過（PASS）</b>＝受測物照規格；<b>受測物錯（FAIL）</b>＝受測物不照規格；<b>儀器不夠、跳過（SKIP）</b>＝儀器量不了這個，不能判。顯示的數字要跟判斷用的數字一致：程式拿 24.96 判斷，就不能印成 25.0。</p>
+
+  <h3>Linux 的 LED 檔案</h3>
+  <p>UNO Q 的 Linux 把板子上的燈做成檔案：<code>/sys/class/leds/unoq:user-green1/brightness</code>，寫 1 亮、寫 0 滅；你的帳號在 <code>gpiod</code> 群組，所以不用 sudo。<code>blink.py</code> 照「第 k 次切換排在 開始時間＋k×間隔」的時間表寫它，不會越跑越慢。老師 11/27 在一塊板子上量過（程式自己記的）：板子閒著時誤差不到 1 毫秒；四個核心全忙時，個別一次會差好幾毫秒。這是<b>程式說的</b>，LED 真的有沒有照做，要用攝影機看。</p>
+
+  <h3>一行一筆的表格檔（CSV）</h3>
+  <p>量測台「下載 CSV」和 <code>simcam.py</code> 存的檔：開頭 <code>#</code> 的是說明（設定幾 ms），之後每一行是一幀：時間（毫秒）、亮度。<code>analyze.py</code> 讀它、交給 <code>judge.py</code> 判決。</p>
+</section>
+
+<section class="sec" id="terms">
+  <h2>名詞小抄</h2>
+  <div class="tw"><table id="terms-table">
+    <tr><th>名詞</th><th>英文</th><th>一句話</th></tr>
+    <tr><td>每秒幾幀</td><td>fps</td><td>攝影機一秒拍幾張；量測台會分「相機說的」和「實際量到的」</td></tr>
+    <tr><td>取樣定理</td><td>Nyquist</td><td>每秒看 fs 眼，信得過的上限是 fs ÷ 2</td></tr>
+    <tr><td>摺返、混疊</td><td>aliasing</td><td>太快的閃爍摺回來假扮成慢的（29 Hz 在 30 fps 看起來是 1 Hz）</td></tr>
+    <tr><td>逐行曝光</td><td>rolling shutter</td><td>一張照片由上往下一行一行讀；快閃的光會變成橫條紋</td></tr>
+    <tr><td>一行一筆的表格檔</td><td>CSV</td><td>量測台下載的亮度紀錄，給 <code>analyze.py</code></td></tr>
+    <tr><td>通過</td><td>PASS</td><td>受測物照規格做</td></tr>
+    <tr><td>受測物錯</td><td>FAIL</td><td>受測物沒照規格做</td></tr>
+    <tr><td>儀器不夠、跳過</td><td>SKIP</td><td>儀器量不了，不能判——不是受測物的錯</td></tr>
+    <tr><td>切換間隔</td><td>—</td><td><code>blink.py --ms</code> 的數字；一秒閃 500 ÷ 它 下</td></tr>
+    <tr><td>頭尾平均</td><td>—</td><td>（最後一次切換 − 第一次）÷（次數 − 1）</td></tr>
+    <tr><td>量化偏差</td><td>—</td><td>只能用整數幀量，量到的間隔黏在整數幀上</td></tr>
+    <tr><td>LED 框</td><td>—</td><td>量測台畫面上的紅框，只看框裡的平均亮度</td></tr>
+  </table></div>
+  <p class="small">SSH、USB 網卡（<code>192.168.7.2</code>）、localhost 是前幾週的詞。</p>
+</section>
+
+<footer>國立東華大學　AIoT 智慧裝置實作（115-1）　W13 學生步驟（完整版）。這一頁沒有接 AI、不收集任何資料，離線打得開；勾選進度只存在你這台電腦的瀏覽器。量測台只在你的瀏覽器裡算，不傳到別處。字樣是老師 11/27 在一塊 UNO Q 和假的攝影機上實跑的；標「以現場為準」的還沒在 E307 驗過。改寫自 arduino-q 講義〈W13 量測的誠實〉與 verify-rig。</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  // 複製鈕：只複製指令本身（框上方的「在教室機／在板子」是 CSS 畫的，不會被複製）
+  var pres = document.querySelectorAll("pre.cmd");
+  for (var i = 0; i < pres.length; i++) {
+    (function(pre){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "copy"; b.textContent = "複製";
+      b.addEventListener("click", function(){
+        var t = pre.textContent;
+        function done(ok){ b.textContent = ok ? "已複製" : "請手動選取"; setTimeout(function(){ b.textContent = "複製"; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(fallback(t)); });
+        } else { done(fallback(t)); }
+      });
+      pre.parentNode.appendChild(b);
+    })(pres[i]);
+  }
+  function fallback(t){
+    try {
+      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; document.body.appendChild(ta);
+      ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+
+  // 進度：勾選框存在這台電腦的瀏覽器（存不了也照常運作）
+  var KEY = "w13-aiot-progress-v1";
+  var boxes = document.querySelectorAll("input[data-ck]");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function paint(){
+    var n = 0;
+    for (var i = 0; i < boxes.length; i++) {
+      var on = !!state[boxes[i].getAttribute("data-ck")];
+      boxes[i].checked = on; boxes[i].parentNode.classList.toggle("done", on); if (on) n++;
+    }
+    document.getElementById("plbl").textContent = "完成 " + n + "／" + boxes.length;
+    document.getElementById("pbar").style.width = (boxes.length ? (100 * n / boxes.length) : 0) + "%";
+  }
+  for (var j = 0; j < boxes.length; j++) {
+    boxes[j].addEventListener("change", function(){ state[this.getAttribute("data-ck")] = this.checked; save(); paint(); });
+  }
+  document.getElementById("preset").addEventListener("click", function(){ state = {}; save(); paint(); });
+  paint();
+
+  // 卡關搜尋（分組標題列跟著整組顯示）
+  var q = document.getElementById("q"), rows = document.querySelectorAll("#faq-table tr"), nm = document.getElementById("nomatch");
+  q.addEventListener("input", function(){
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    for (var k = 1; k < rows.length; k++) {
+      var isHead = rows[k].cells.length === 1;
+      var txt = rows[k].textContent.toLowerCase();
+      var hit = !v || isHead || txt.indexOf(v) >= 0 || v.split(/\s+/).filter(function(w){ return w.length > 2; }).some(function(w){ return txt.indexOf(w) >= 0; });
+      rows[k].style.display = hit ? "" : "none"; if (hit && !isHead) shown++;
+    }
+    nm.style.display = (v && !shown) ? "block" : "none";
+  });
+})();
+</script>
+</body>
+</html>
