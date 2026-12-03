@@ -444,7 +444,11 @@
       "worksheetUrl": null,
       "materials": [
         {
-          "label": "講者簡報（PDF，34 頁）",
+          "label": "講者完整版講義網站（12/03 新增：44 頁投影片，多了開場「AI 如何繪製地圖」10 頁，另有延伸學習與 5 題自我檢測）",
+          "url": "https://jinlinkuo.github.io/geoai-hualien-lecture/"
+        },
+        {
+          "label": "講者簡報（PDF，34 頁，11/28 版；開場新增的 10 頁在上面的講義網站）",
           "url": "https://drive.google.com/file/d/1z8FjIs7ZgBpBKzVpf_A3cB_B3gLR4EAM/view"
         },
         {
