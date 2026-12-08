@@ -32,7 +32,8 @@
       "hubUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/courses/11501-ai-coding/",
       "deckUrl": "/decks/11501-ai-coding.html",
       "slidoEvent": "7610459",
-      "slidoEventUrl": "https://app.sli.do/event/wRUZnss93KLtd6QqMLhfJ2"
+      "slidoEventUrl": "https://app.sli.do/event/wRUZnss93KLtd6QqMLhfJ2",
+      "scheduleNote": "9/28（W4）教師節、10/26（W8）補假停課。12/07（W14）不上課、準備期末專題；期末發表與 demo 在 12/14（W15）與 12/21（W16），專題 repo 網址與簡報 12/21（一）09:00 前交 e學苑，上台順序自己到登記表登記。"
     }
   ],
   "intro": {
@@ -101,15 +102,15 @@
       {
         "w": "2",
         "label": "面板 v0：有你名字的網頁，下課前存成帶得走的單檔",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w02/student.html",
         "labelShort": "面板 v0・你的名字",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w02/student.html",
         "part": 1
       },
       {
         "w": "3",
         "label": "上週裝的四樣今天全用上：AI agent 替你建倉庫、上線、做成 app、弄壞再救回",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w03/student.html",
         "labelShort": "agent＋GitHub・你的網址",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w03/student.html",
         "part": 1
       },
       {
@@ -120,22 +121,22 @@
       {
         "w": "5",
         "label": "會記事的 LINE 機器人：用 Apps Script 做第一版，AI 讀懂你傳的待辦、寫進試算表，有日期時間就排進日曆",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w05/index.html",
         "labelShort": "LINE 機器人・會記事",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w05/index.html",
         "part": 1
       },
       {
         "w": "6",
         "label": "LINE 機器人學會看照片、存進雲端硬碟，再接上你電腦裡會自己上網查的開源模型；裝 gws，讓 AI agent 替你下指令",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w06/student.html",
         "labelShort": "本地模型・gws 下指令",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w06/student.html",
         "part": 2
       },
       {
         "w": "7",
         "label": "Apps Script 當 Webhook：機器人留在雲端收訊息，「查 …」轉回你電腦的開源模型上網查；期中發題，題目自己選",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w07/student.html",
         "labelShort": "Webhook（期中發題）",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w07/student.html",
         "part": 2
       },
       {
@@ -145,67 +146,67 @@
       },
       {
         "w": "9",
-        "label": "期中開箱：三件同時活著、90 秒跑給大家看；下半場同儕互掃＋講評＋Colab 環境預檢（開好帳號，還不是教 Python）",
-        "labelShort": "期中開箱・90 秒展示",
-        "part": 2,
-        "milestone": true
+        "label": "期中專題（30%）：做一個你自己想做的東西，跑給大家看",
+        "labelShort": "期中專題",
+        "milestone": true,
+        "part": 2
       },
       {
         "w": "10",
         "label": "班級求援板：用 Apps Script 做手機投票網站，每一票寫進試算表，做完再請 AI 幫你改一行",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w10/student.html",
         "labelShort": "班級求援板・投票網站",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w10/student.html",
         "part": 3
       },
       {
         "w": "11",
         "label": "我的學習紀錄：四個帳號完整走一輪，做一個要登入、每人只看得到自己紀錄的網站",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w11/student.html",
         "labelShort": "學習紀錄・四個帳號",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w11/student.html",
         "part": 3
       },
       {
         "w": "12",
         "label": "先講清楚、先出考卷，再請 AI 動手：同一個「最近 7 天」，先寫規則、請 AI 先寫測試、另開對話寫功能，最後跟一句話版比",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w12/student.html",
         "labelShort": "先出考卷，再請 AI 動手",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w12/student.html",
         "part": 3
       },
       {
         "w": "13",
         "label": "自己做一個點名網頁，再去改老師的：寫規則、請 AI 做第一版，Fork 老師的那一份、開 Issue、先加測試再改、送出 Pull Request",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w13-rollcall/student.html",
         "labelShort": "點名網頁・Fork 與 PR",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-coding/w13-rollcall/student.html",
         "part": 4
       },
       {
         "w": "14",
-        "label": "派工單：你寫工單、agent 照著改版（期末發題）",
-        "labelShort": "派工單（期末發題）",
+        "label": "不上課：準備期末專題",
+        "labelShort": "不上課・準備期末",
         "part": 4
       },
       {
         "w": "15",
-        "label": "一個被合併的 PR＋復原、secret scan、成長時間軸上傳 repo",
-        "labelShort": "合併 PR・成長時間軸",
+        "label": "期末專題發表與 demo（一）：每個人上台，用自己的作品實際操作",
+        "labelShort": "期末發表（一）",
+        "milestone": true,
         "part": 4
       },
       {
         "w": "16",
-        "label": "期末發表・第一場：做好了就自願先上，重點短講不限時",
-        "labelShort": "期末發表・第一場",
-        "part": 4,
-        "milestone": true
+        "label": "期末專題發表與 demo（二）；專題 repo 與簡報 12/21（一）09:00 前交 e學苑",
+        "labelShort": "期末發表（二）",
+        "milestone": true,
+        "part": 4
       },
       {
         "w": "17",
-        "label": "期末發表・第二場＋QR 牆與課程收束；專題 repo 網址與簡報在 12/28 09:00 上課前交 e學苑",
-        "labelShort": "期末發表・第二場",
-        "part": 4,
-        "milestone": true
+        "label": "期末發表已提前到 W15、W16；這週安排以 e學苑 公告為準",
+        "labelShort": "依 e學苑 公告",
+        "part": 4
       }
     ],
-    "weeklyPlanNote": "週次與停課日照 115-1 教學計畫；工具屬活內容層，開學前依當時生態再校一次",
+    "weeklyPlanNote": "週次內容照 e學苑 各週實際上課整理（2026-12-08 核對）。W4、W8 停課；W14（12/07）不上課，期末發表提前到 W15（12/14）、W16（12/21）。",
     "grading": [
       {
         "pct": 10,
@@ -225,7 +226,7 @@
       {
         "pct": 40,
         "label": "期末專案",
-        "sub": "W16／W17 期末專案展示＋repo 與簡報"
+        "sub": "W15／W16 期末專案展示＋repo 與簡報"
       }
     ],
     "gradingNote": "沒有筆試、不考語法。個人計分——可以結伴互幫，成績各算；失敗的版本只要證據完整，照樣拿分。期末也不是最後一週才開始：期末專案期間每週都有不計分的檢查點，幫你把進度分攤開。",
@@ -391,7 +392,7 @@
       },
       {
         "q": "期中、期末要做什麼？",
-        "a": "期中（30%）在第九週：題目自己選，用這學期學到的東西做一個你想做的作品，讓它跑給大家看，範圍 W2–W7。期末（40%）分兩場：W16 做好了就自願先上、W17 其餘同學——每個人都要上台，用自己的作品實際操作給大家看；要交專題的 GitHub repo 網址和展示用的簡報，12/28（一）09:00、W17 上課前交 e學苑，不另收書面報告。個人計分：可以結伴互幫，成績各算；失敗的版本只要證據完整，照樣拿分。",
+        "a": "期中（30%）在第九週：題目自己選，用這學期學到的東西做一個你想做的作品，讓它跑給大家看，範圍 W2–W7。期末（40%）在 W15（12/14）、W16（12/21）兩場發表——每個人都要上台，用自己的作品實際操作給大家看，上台順序自己到登記表登記；要交專題的 GitHub repo 網址和展示用的簡報，12/21（一）09:00、W16 上課前交 e學苑，不另收書面報告。個人計分：可以結伴互幫，成績各算；失敗的版本只要證據完整，照樣拿分。",
         "status": "confirmed",
         "source": "課程計畫 2026-08-31 版；期中改開放題＝寫程式 W7 教材（陳文盛 2026-10-17 定）"
       },
@@ -496,7 +497,7 @@
     ]
   },
   "meta": {
-    "lastReviewed": "2026-08-31",
+    "lastReviewed": "2026-12-08",
     "validForSemester": "115-1",
     "owner": "陳文盛（陳文盛）",
     "sources": [
@@ -508,7 +509,8 @@
       "課務組上課節次時間對照表（rb004.ndhu.edu.tw/p/404-1004-14620.php）＝節次→鐘點：第N節＝N+5時10分起、每節50分",
       "學生版文字紀律照 course-plan §七之三／§七之五：不用「開機」對外、Python 標不必先會、期末帶緩衝句、不寫「那一秒就變」「貼進就閃」類承諾",
       "workspace/teaching/material/ai-coding-course/README.md＋weeks/w05、w06、w07、w10/README.md（2026-11-08 對齊）＝W5–W7、W10 週次標籤、W3／W5–W7 每週教材連結、第一至三段總述、終點第二站",
-      "2026-11-08 晚拍板（照建議改）：常見問題期中／Git／軟體三則、工具區（含 GitHub 卡拿掉「全程網頁版」）、課前準備、頁首三處週次；依據＝寫程式 W3、W7 教材與 ai-coding-course/README.md"
+      "2026-11-08 晚拍板（照建議改）：常見問題期中／Git／軟體三則、工具區（含 GitHub 卡拿掉「全程網頁版」）、課前準備、頁首三處週次；依據＝寫程式 W3、W7 教材與 ai-coding-course/README.md",
+      "e學苑 八門課程頁與作業總表（2026-12-08 唯讀盤點）＝實際各週活動、停課週與期末發表日期；週次表依此改寫"
     ]
   },
   "hub": {

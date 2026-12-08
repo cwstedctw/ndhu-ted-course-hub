@@ -29,7 +29,7 @@
         "note": "節次與教室據 AA 教師開課查詢（2026-07-03）；鐘點據課務組上課節次時間對照表（第N節＝N+5時10分起）"
       },
       "room": "理工二館 E403",
-      "scheduleNote": "9/28（W4）教師節、10/26（W8）補假停課。W4＋W5 於10/05合併上課；W7＋W8 於10/19合併上課。放假日不補課、不加作業，週次編號不變。",
+      "scheduleNote": "9/28（W4）教師節、10/26（W8）補假停課；W7＋W8 於 10/19 合併上課。12/07（W14）不上課、準備期末專題；期末發表在 12/14（W15）與 12/21（W16），用英文發表、每個人當場 demo；12/28（W17）只做成績確認。",
       "hubUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/courses/11501-ai-intro-aa/",
       "deckUrl": "/decks/11501-ai-intro-aa.html",
       "deckUrlEn": "/decks/11501-ai-intro-aa-en.html",
@@ -46,30 +46,48 @@
       "slidoEventUrl": "https://app.sli.do/event/4XbfTmABWkNbZnEu1cKWgn",
       "weeklyOverrides": {
         "4": {
-          "label": "9/28 教師節停課；版本安全（Git／GitHub）併入10/05（W5）",
+          "label": "9/28 教師節停課",
           "labelShort": "9/28 教師節停課",
-          "labelEn": "Sep 28: Teachers’ Day — no class. Version safety (Git/GitHub) moves to Oct 5 (W5).",
+          "labelEn": "Sep 28: Teachers’ Day, no class",
           "labelEnShort": "9/28 No class",
           "holiday": true
         },
         "5": {
-          "label": "10/05 合併W4＋W5：版本安全（Git／GitHub）＋AI如何從資料學習",
-          "labelShort": "W4＋W5 版本＋學習",
-          "labelEn": "Oct 5: W4 + W5 combined — version safety (Git/GitHub) and how AI learns from data.",
-          "labelEnShort": "10/05 Git + AI learning"
+          "label": "10/05 Teachable Machine＋讓 AI 幫你完成一件校園小事",
+          "labelShort": "10/05 TM＋校園小事",
+          "labelEn": "Oct 5: Teachable Machine + let AI do a small campus task",
+          "labelEnShort": "10/05 TM + campus task"
         },
         "7": {
-          "label": "10/19 合併W7＋W8：有來源的AI研究＋聲音、影片與多模態",
-          "labelShort": "W7＋W8 查證＋多模態",
-          "labelEn": "Oct 19: W7 + W8 combined — source-grounded research and audio, video, and multimodal storytelling.",
-          "labelEnShort": "10/19 Sources + media"
+          "label": "10/19 合併 W7＋W8：一個目標、一個小隊、一支預告片",
+          "labelShort": "10/19 預告片（W7＋W8）",
+          "labelEn": "Oct 19, W7 + W8 combined: one target, one team, one trailer",
+          "labelEnShort": "10/19 Trailer"
         },
         "8": {
-          "label": "10/26 補假停課；多模態內容提前併入10/19（W7）",
+          "label": "10/26 補假停課",
           "labelShort": "10/26 補假停課",
-          "labelEn": "Oct 26: substitute holiday — no class. Multimodal content is covered on Oct 19 (W7).",
+          "labelEn": "Oct 26: substitute holiday, no class",
           "labelEnShort": "10/26 No class",
           "holiday": true
+        },
+        "12": {
+          "label": "LLM 怎麼運作：用 Gemma 實跑（一步一頁陪讀站＋Colab）",
+          "labelShort": "LLM 怎麼運作（Gemma）",
+          "labelEn": "How LLMs work, hands-on with Gemma (step-by-step site + Colab)",
+          "labelEnShort": "How LLMs work"
+        },
+        "15": {
+          "label": "12/14 期末專題發表（一）：用英文上台、當場 demo",
+          "labelShort": "12/14 期末發表（一）",
+          "labelEn": "Dec 14: final project presentations (1), in English with a live demo",
+          "labelEnShort": "12/14 Finals (1)"
+        },
+        "16": {
+          "label": "12/21 期末專題發表（二）",
+          "labelShort": "12/21 期末發表（二）",
+          "labelEn": "Dec 21: final project presentations (2)",
+          "labelEnShort": "12/21 Finals (2)"
         }
       }
     },
@@ -83,7 +101,7 @@
         "note": "節次與教室據 AA 教師開課查詢（2026-07-03）；鐘點據課務組上課節次時間對照表（第N節＝N+5時10分起）"
       },
       "room": "理工二館 E403",
-      "scheduleNote": null,
+      "scheduleNote": "10/27（W8）不上課、做期中專題。11/24（W12）改到環境及海洋學院聽專題演講。12/08（W14）不上課；期末發表在 12/15（W15）與 12/22（W16），每個人當場 demo；12/29（W17）只做成績確認。",
       "hubUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/courses/11501-ai-intro-ab/",
       "deckUrl": "/decks/11501-ai-intro-ab.html",
       "langProfile": {
@@ -162,84 +180,94 @@
       },
       {
         "w": "3",
-        "label": "用 AI 做第一個 web app",
+        "label": "Git 練習台：commit 三次、push 一次（Antigravity 裝好 git 與 gh）",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w03/index-ab.html",
+        "materialsUrlEn": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w03/index-aa.html",
         "part": 1
       },
       {
         "w": "4",
-        "label": "用 AI 做版本安全（Git／GitHub）",
+        "label": "用例子教 AI，再調它怎麼學（Teachable Machine 三類模型）",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w04/index-ab.html",
         "part": 1
       },
       {
         "w": "5",
-        "label": "AI 如何從資料學習",
+        "label": "Teachable Machine＋讓 AI 幫你完成一件校園小事",
         "part": 1
       },
       {
         "w": "6",
-        "label": "失敗、偏誤與重訓",
+        "label": "查你的 commit、帶兩個 AI 做事",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w06/index-ab.html",
+        "materialsUrlEn": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w06/index-aa.html",
         "part": 1
       },
       {
         "w": "7",
-        "label": "有來源的 AI 研究",
+        "label": "一個目標、一個小隊、一支預告片：AI 小隊接力做 30 秒影片",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w07/index-ab.html",
+        "materialsUrlEn": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w07/index-aa.html",
         "part": 1
       },
       {
         "w": "8",
-        "label": "AI 聲音、影片與多模態故事",
+        "label": "不上課：做期中專題",
         "part": 1
       },
       {
         "w": "9",
-        "label": "期中 AI 作品展・範圍＝W2–W7 的能力",
-        "labelShort": "期中 AI 作品展",
-        "part": 1,
-        "milestone": true
+        "label": "期中專題（30%）：用 AI 做出一件能分享給別人的東西",
+        "labelShort": "期中專題",
+        "milestone": true,
+        "part": 1
       },
       {
         "w": "10",
-        "label": "什麼才算真正的 AI Agent？",
+        "label": "看不見的指令：兩回合的 AI 評分遊戲",
         "part": 2
       },
       {
         "w": "11",
-        "label": "Agent 輔助資料分析",
+        "label": "排行榜遊戲：資料故事卡＋用命令列參加 Kaggle 比賽",
         "part": 2
       },
       {
         "w": "12",
-        "label": "監督 Agent 動作",
+        "label": "專題演講：資料科學 × AI 如何改變現代警政",
         "part": 2
       },
       {
         "w": "13",
-        "label": "Agent 控制的 web app",
+        "label": "從一條規則到一個模型：自己訓練模型，交上 Kaggle",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w13/student-ab.html",
+        "materialsUrlEn": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-ai-intro/w13/student.html",
         "part": 2
       },
       {
         "w": "14",
-        "label": "連接 AI 與外部系統",
+        "label": "不上課：準備期末專題",
         "part": 2
       },
       {
         "w": "15",
-        "label": "期末專題衝刺",
+        "label": "期末專題發表（一）：每個人上台、當場 demo",
+        "milestone": true,
         "part": 3
       },
       {
         "w": "16",
-        "label": "紅隊、修復與復原",
+        "label": "期末專題發表（二）",
+        "milestone": true,
         "part": 3
       },
       {
         "w": "17",
-        "label": "AI 期末成果節",
-        "part": 3,
-        "milestone": true
+        "label": "只做成績確認",
+        "part": 3
       }
     ],
-    "weeklyPlanNote": "週次內容是 AA／AB 共用正本；產品名稱屬活內容層，開學前一週依當時生態再校一次，能力與評分標準不隨產品變動。",
+    "weeklyPlanNote": "週次內容照 e學苑 各週實際上課整理（2026-12-08 核對）；AA、AB 不同的週在各班頁面上分開寫。兩班第 14 週不上課，第 15、16 週期末發表，第 17 週只做成績確認。",
     "grading": [
       {
         "pct": 10,
@@ -564,12 +592,12 @@
       "AB": {
         "time": "Tuesday, periods 8–10 · 13:10–16:00",
         "room": "Science & Engineering Building II, Room E403",
-        "scheduleNote": null
+        "scheduleNote": "No class on Oct 27 (W8): work on the midterm project. On Nov 24 (W12) we attend a guest talk instead of meeting in E403. No class on Dec 8 (W14). Final presentations are on Dec 15 (W15) and Dec 22 (W16), each with a live demo. Dec 29 (W17) is for confirming scores only."
       },
       "AA": {
         "time": "Monday, periods 8–10 · 13:10–16:00",
         "room": "Science & Engineering Building II, Room E403",
-        "scheduleNote": "No class on Sep 28 (W4, Teachers’ Day) or Oct 26 (W8, substitute holiday). W4 + W5 meet together on Oct 5; W7 + W8 meet together on Oct 19. No make-up classes or extra holiday assignments; week numbers stay unchanged."
+        "scheduleNote": "No class on Sep 28 (W4, Teachers’ Day) or Oct 26 (W8, substitute holiday); W7 + W8 met together on Oct 19. No class on Dec 7 (W14): work on your final project. Final presentations are on Dec 14 (W15) and Dec 21 (W16), in English with a live demo. Dec 28 (W17) is for confirming scores only."
       }
     },
     "showcase": {
@@ -657,23 +685,23 @@
       "weeklyPlan": [
         "Course introduction & orientation (activity: is this AI a tool, a teammate, a workflow, or an agent?)",
         "Prompting, images, and human judgment",
-        "First web app with AI",
-        "Version safety with AI (Git/GitHub)",
-        "How AI learns from data",
-        "Failure, bias, and retraining",
-        "Source-grounded AI research",
-        "AI sound, video, and multimodal storytelling",
-        "Midterm AI maker gallery · Weeks 2–7 skills",
-        "What makes a real AI agent?",
-        "Agent-assisted data analysis",
-        "Supervising agent actions",
-        "Agent-controlled web app",
-        "Connecting AI to external systems",
-        "Capstone sprint",
-        "Red-team, repair, and recovery",
-        "AI maker festival"
+        "Git practice bench: three commits, one push (Antigravity installs git and gh)",
+        "Teach AI with examples, then tune how it learns (Teachable Machine, three classes)",
+        "Teachable Machine + let AI do a small campus task",
+        "Check your commits, run your own AI team",
+        "One target, one team, one trailer: an AI team makes a 30-second video",
+        "No class: work on the midterm project",
+        "Midterm project (30%): use AI to make something you can share",
+        "The invisible instruction game: two rounds of AI grading",
+        "The leaderboard game: a data story card, then a real Kaggle competition from the command line",
+        "Guest talk: how data science and AI are changing modern policing",
+        "From one rule to a model: train your own and submit it to Kaggle",
+        "No class: work on your final project",
+        "Final project presentations (1): everyone presents with a live demo",
+        "Final project presentations (2)",
+        "Score confirmation only"
       ],
-      "weeklyPlanNote": "The weekly topics are the shared master for both sections. Product names are a living layer—rechecked the week before term starts; the capabilities and the grading standard do not change with them.",
+      "weeklyPlanNote": "Weekly topics follow what each class actually did on e-Learning (checked Dec 8, 2026); where Sections AA and AB differ, each section page shows its own. Both sections: no class in W14, final presentations in W15 and W16, score confirmation in W17.",
       "grading": [
         {
           "label": "Participation",
@@ -853,7 +881,7 @@
     }
   },
   "meta": {
-    "lastReviewed": "2026-09-02",
+    "lastReviewed": "2026-12-08",
     "validForSemester": "115-1",
     "owner": "陳文盛（陳文盛）",
     "sources": [
@@ -865,7 +893,8 @@
       "20260611-wailan-設計系統補齊指示.md",
       "reviews/20260611-wailan-最終整合報告.md（四方定稿）",
       "AA 教師開課查詢 SubjTransfer（2026-07-03 抓取）＝正式節次與教室真值：AA 一8–10／AB 二8–10，皆理工二館 E403",
-      "課務組上課節次時間對照表（rb004.ndhu.edu.tw/p/404-1004-14620.php）＝節次→鐘點：第N節＝N+5時10分起、每節50分"
+      "課務組上課節次時間對照表（rb004.ndhu.edu.tw/p/404-1004-14620.php）＝節次→鐘點：第N節＝N+5時10分起、每節50分",
+      "e學苑 八門課程頁與作業總表（2026-12-08 唯讀盤點）＝實際各週活動、停課週與期末發表日期；週次表依此改寫"
     ]
   },
   "hub": {

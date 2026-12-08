@@ -31,20 +31,27 @@
       "room": "理工二館 E403",
       "hubUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/courses/11501-it-apply-aa/",
       "deckUrl": "/decks/11501-it-apply-aa.html",
-      "scheduleNote": "9/28（W4）教師節停課，結構化文件內容與W5合併於10/05上課。10/26（W8）補假停課，當週僅為複習整理，沒有新內容，不合併、不補課、不要求繳交；週次編號不變。",
+      "scheduleNote": "9/28（W4）教師節、10/26（W8）補假停課，不補課。12/07（W14）不上課、準備期末專題；期末發表在 12/14（W15）與 12/21（W16），期末專題作業 12/21（一）16:10 前交 e學苑；12/28（W17）只做成績確認。",
       "slidoEvent": "41952171",
       "slidoEventUrl": "https://app.sli.do/event/3yXMYkZgHjr7L6RiiujNYM",
       "weeklyOverrides": {
-        "4–5": {
-          "label": "9/28（W4）教師節停課；10/05（W5）合併上課：結構化文件、樣式、目錄、圖表與引用",
-          "labelShort": "9/28 停課；10/05 結構化文件",
-          "labelEn": "Sep 28 (W4): no class. Oct 5 (W5): combined session on structured documents, styles, contents, figures and citations.",
-          "labelEnShort": "9/28 No class; 10/05 Documents"
+        "2": {
+          "label": "哪一個才是最新版？工作檔案櫃起步＋AI 生圖與小組討論",
+          "labelShort": "最新版？檔案櫃起步",
+          "labelEn": "Which one is the latest version? Starting your work cabinet, plus AI images and group discussion",
+          "labelEnShort": "Latest version?"
+        },
+        "4": {
+          "label": "9/28 教師節停課",
+          "labelShort": "9/28 停課",
+          "labelEn": "Sep 28: Teachers’ Day, no class",
+          "labelEnShort": "9/28 No class",
+          "holiday": true
         },
         "8": {
-          "label": "10/26 補假停課；複習整理週無新內容，不合併、不補課、不要求繳交",
-          "labelShort": "10/26 補假停課",
-          "labelEn": "Oct 26: no class (substitute holiday). No new content, merged session, make-up class or submission.",
+          "label": "10/26 補假停課，做期中專題",
+          "labelShort": "10/26 停課",
+          "labelEn": "Oct 26: substitute holiday, no class; work on the midterm project",
           "labelEnShort": "10/26 No class",
           "holiday": true
         }
@@ -63,7 +70,29 @@
       "hubUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/courses/11501-it-apply-ab/",
       "deckUrl": "/decks/11501-it-apply-ab.html",
       "slidoEvent": "41952172",
-      "slidoEventUrl": "https://app.sli.do/event/84WbBLoshYUS8scDXLemgY"
+      "slidoEventUrl": "https://app.sli.do/event/84WbBLoshYUS8scDXLemgY",
+      "weeklyOverrides": {
+        "2": {
+          "label": "「AI 會毀滅人類」的新聞，你怎麼判斷？小組討論＋AI 生圖",
+          "labelShort": "新聞判斷＋AI 生圖",
+          "labelEn": "“AI will destroy humanity”: how do you judge the news? Group discussion plus AI images",
+          "labelEnShort": "News check + AI images"
+        },
+        "3": {
+          "label": "Git 練習台＋用 Antigravity 把 W2 的新聞判斷簡報再做一次",
+          "labelShort": "Git 練習台＋重做簡報",
+          "labelEn": "Git practice bench, then redo the W2 news-check slides with Antigravity",
+          "labelEnShort": "Git + redo slides"
+        },
+        "8": {
+          "label": "10/27 不上課，做期中專題",
+          "labelShort": "10/27 不上課",
+          "labelEn": "Oct 27: no class; work on the midterm project",
+          "labelEnShort": "10/27 No class",
+          "holiday": true
+        }
+      },
+      "scheduleNote": "10/27（W8）不上課、做期中專題。12/08（W14）不上課、準備期末專題；期末發表在 12/15（W15）與 12/22（W16），期末專題作業 12/22（二）16:10 前交 e學苑；12/29（W17）只做成績確認。"
     }
   ],
   "intro": {
@@ -71,11 +100,11 @@
     "chips": [
       "有自己的檔案櫃",
       "報告有來源",
-      "期末發表兩輪"
+      "期末上台 demo"
     ],
     "destination": {
       "title": "這門課的終點：一件你說得出怎麼做的作品",
-      "sub": "沒有紙筆考試。期末兩週發表——第一輪讓同學照清單挑毛病，第二輪帶著「我改了什麼」回來驗收。",
+      "sub": "沒有紙筆考試。期末在第 15、16 週發表，每個人都上台、當場 demo 自己的作品。",
       "steps": [
         {
           "label": "先有自己的檔案櫃",
@@ -107,7 +136,7 @@
       {
         "id": 3,
         "title": "做出來，站上去交代",
-        "body": "五張簡報、期末製作，最後兩週發表：第一輪被同學挑毛病，第二輪帶著修正紀錄回來驗收。",
+        "body": "第 14 週不上課、專心做期末專題；第 15、16 週上台發表、當場 demo，第 17 週只做成績確認。",
         "weeks": "W14–W17"
       }
     ],
@@ -120,51 +149,56 @@
       },
       {
         "w": "2",
-        "label": "你的工作檔案櫃：repo 起步",
+        "label": "哪一個才是最新版？工作檔案櫃起步＋AI 生圖與小組討論",
         "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w02/student.html",
         "part": 1
       },
       {
         "w": "3",
-        "label": "改自己的網站：任務契約、退回與還原",
+        "label": "Git 練習台：從建檔到 commit，commit 三次、push 一次",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w03/student.html",
         "part": 1
       },
       {
         "w": "4",
-        "label": "AB：看上週簡報作業，請 AI 用設計技能（UI／UX skill）把它變好看",
+        "label": "看上週的簡報，請 AI 用設計技能（UI／UX skill）把它變好看",
         "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w04/student.html",
         "part": 1
       },
       {
         "w": "5",
-        "label": "結構化文件：樣式、目錄、圖表與引用",
+        "label": "圖表換順序，「見圖 3」就錯了：Word 樣式、目錄、圖表與引用",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w05/student.html",
         "part": 2
       },
       {
         "w": "6",
-        "label": "研究問題與來源查證",
+        "label": "深度研究報告：AI 幫你查，你來把關",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w06/deep-research/student.html",
         "part": 2
       },
       {
         "w": "7",
-        "label": "來源導向閱讀與 NotebookLM",
+        "label": "三份不一樣的表，併成一張看得懂的圖（Excel）；W5 報告照 AI 審稿修訂",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w07/student.html",
         "part": 2
       },
       {
         "w": "8",
-        "label": "複習與整理",
+        "label": "不上課：做期中專題",
         "part": 2
       },
       {
         "w": "9",
-        "label": "期中組裝與走查",
-        "part": 2,
-        "milestone": true
+        "label": "期中專題（30%）：用台灣開放資料回答你自己的問題",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/midterm/index.html",
+        "milestone": true,
+        "part": 2
       },
       {
         "w": "10",
-        "label": "LaTeX 一頁成功體驗",
-        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w10/student.html",
+        "label": "讓 AI agent 接上 Gemini Notebook：先用手操作，再透過 Google Cloud API 建筆記本",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w10/notebook-agent/student.html",
         "part": 2
       },
       {
@@ -181,28 +215,34 @@
       },
       {
         "w": "13",
-        "label": "把工具接到 AI 上：從空資料夾做出一篇小論文",
+        "label": "把工具接到 AI 上：從空的資料夾做出一篇小論文",
         "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-it-apply/w13/student.html",
         "part": 2
       },
       {
         "w": "14",
-        "label": "五張簡報＋期末開題",
+        "label": "不上課：準備期末專題",
         "part": 3
       },
       {
         "w": "15",
-        "label": "期末製作與 AI 代理監督",
+        "label": "期末專題發表（一）：每個人上台、當場 demo",
+        "milestone": true,
         "part": 3
       },
       {
-        "w": "16–17",
-        "label": "期末發表兩輪：紅隊互評與修正後驗收",
-        "part": 3,
-        "milestone": true
+        "w": "16",
+        "label": "期末專題發表（二）",
+        "milestone": true,
+        "part": 3
+      },
+      {
+        "w": "17",
+        "label": "不上課，只做成績確認",
+        "part": 3
       }
     ],
-    "weeklyPlanNote": "AA 班（週一）9/28 教師節、10/26 光復節補假停課，第 8 週停課不補。AB 班（週二）整學期 17 週全上；第 4 週（9/29）改上 UI／UX 設計技能，結構化文件兩班都從第 5 週開始（AA 10/05、AB 10/06）。",
+    "weeklyPlanNote": "週次內容照 e學苑 各週實際上課整理（2026-12-08 核對）。AA 班（週一）9/28、10/26 停課；AB 班（週二）第 4 週上 UI／UX 設計技能、10/27 不上課做期中。兩班第 14 週都不上課，第 15、16 週期末發表，每個人都上台、當場 demo，順序照登記；第 17 週只做成績確認。",
     "grading": [
       {
         "pct": 10,
@@ -222,7 +262,7 @@
       {
         "pct": 40,
         "label": "期末作品",
-        "sub": "W16／W17 期末作品＋發表"
+        "sub": "W15／W16 期末作品＋上台發表"
       }
     ],
     "gradingNote": "全學期不考紙筆。AI 可以用好用滿，但要交一頁「AI 使用證據卡」：哪些採用、哪些改了、哪些退回，以及你怎麼查證。這門課不猜你有沒有用 AI、也不看文風，只看你說不說得出來。作業逾期一週內八折、逾一週不收；持公假或證明假者另約補做、同分。",
@@ -381,7 +421,7 @@
       },
       {
         "q": "考試怎麼考？",
-        "a": "不考紙筆。期中交一份有來源的短報告，期末兩週發表：第一輪讓同學挑毛病，第二輪帶著「我改了什麼」回來驗收。",
+        "a": "不考紙筆。期中交一份有來源的短報告，期末在第 15、16 週上台發表，每個人都要當場 demo 自己的作品。",
         "status": "confirmed",
         "source": "115-1 課程計畫正本 v6.2（wailan_agent/workspace/teaching/material/it-apply-course/course-plan.md）"
       },
@@ -399,7 +439,7 @@
       },
       {
         "q": "作業量大概多少？",
-        "a": "多數週當堂做完、當堂收，課後不必再做。八個重週（第 2、3、4、5、9、13、14、15 週）課堂做到「跑得起來的半成品」就算數，完整版在下週上課前交 e學苑。正式作業兩件（一份文件、一份資料故事）、期中一份短報告、期末兩輪發表。",
+        "a": "多數週當堂做完、當堂收，課後不必再做。八個重週（第 2、3、4、5、9、13、14、15 週）課堂做到「跑得起來的半成品」就算數，完整版在下週上課前交 e學苑。正式作業兩件（一份文件、一份資料故事）、期中一份短報告、期末上台發表。",
         "status": "confirmed",
         "source": "115-1 課程計畫正本 v6.2（wailan_agent/workspace/teaching/material/it-apply-course/course-plan.md）"
       }
@@ -496,7 +536,7 @@
     "showcaseNote": "這四件是上學期同學做的網站專題。**本學期改做文件與資料**——期末交的是一件整合作品加五張簡報，「一頁網站」只是六種形式裡的一種。放在這裡是讓你看看學長姐做到什麼程度，不是這學期的規格。"
   },
   "meta": {
-    "lastReviewed": "2026-09-02",
+    "lastReviewed": "2026-12-08",
     "validForSemester": "115-1",
     "owner": "陳文盛（陳文盛）",
     "sources": [
@@ -506,7 +546,8 @@
       "OneDrive 11501/開課與行政/115-1校核心通識課程統計表_文盛.xlsx（送件版）＝節次複核＋教室（AA E403／AB E402）、限修 40",
       "AA 教師開課查詢 SubjTransfer（2026-07-03 抓取）＝正式節次與教室真值：AA 一11–12 E403／AB 二11–12 E403（送件版 E402 已改）",
       "課務組上課節次時間對照表（rb004.ndhu.edu.tw/p/404-1004-14620.php）＝節次→鐘點：第N節＝N+5時10分起、每節50分",
-      "洄瀾 2026-07-03 草稿：intro 文案與 FAQ 語氣待 陳文盛 過目"
+      "洄瀾 2026-07-03 草稿：intro 文案與 FAQ 語氣待 陳文盛 過目",
+      "e學苑 八門課程頁與作業總表（2026-12-08 唯讀盤點）＝實際各週活動、停課週與期末發表日期；週次表依此改寫"
     ]
   },
   "hub": {

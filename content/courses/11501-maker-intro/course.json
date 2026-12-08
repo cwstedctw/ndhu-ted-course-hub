@@ -44,7 +44,7 @@
     ],
     "destination": {
       "title": "這門課的終點：一台從模擬走到實體的智慧生活裝置",
-      "sub": "W2–W8 用 Wokwi 建立元件與程式基礎，W9 完成模擬作品；W10 領板並進入 VS Code，W11 起用 AI vibe coding 協助完成實體作品，W16、W17 正式發表。",
+      "sub": "W2–W8 用 Wokwi 建立元件與程式基礎，W9 完成模擬作品；W10 領板並進入 VS Code，W11 起用 AI vibe coding 協助完成實體作品，W16（12/22）全班正式發表。",
       "steps": [
         {
           "label": "先學元件與程式",
@@ -82,8 +82,8 @@
       {
         "id": 4,
         "title": "實體開發與發表",
-        "body": "W10 領板並進入 VS Code，W11 起加入 AI vibe coding；W15 完成測試與彩排，W16、W17 正式發表。",
-        "weeks": "W10–17"
+        "body": "W10 領板並進入 VS Code，W11 起加入 AI vibe coding；W15 不上課、自己做期末專題，W16（12/22）全班正式發表。",
+        "weeks": "W10–16"
       }
     ],
     "phasesNote": "期中前先把基礎練穩，期中後才領板、進 VS Code 與 AI vibe coding",
@@ -95,63 +95,68 @@
       },
       {
         "w": "2",
-        "label": "電子元件與 Wokwi 入門",
+        "label": "一顆 LED 的亮與滅：電子元件與 Wokwi 入門",
         "part": 2
       },
       {
         "w": "3",
-        "label": "MicroPython 程式基礎",
+        "label": "程式怎麼一行一行跑：閃爍節奏、紅綠燈、按鈕去彈跳",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-maker-intro/w03/student.html",
         "part": 2
       },
       {
         "w": "4",
-        "label": "數位輸出與燈光控制",
+        "label": "一顆按鈕，怎麼記住、怎麼不漏：RS 閂鎖、計時器與中斷",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-maker-intro/w04/student.html",
         "part": 2
       },
       {
         "w": "5",
-        "label": "數位輸入與按鈕互動",
+        "label": "讀旋鈕、調亮度：ADC 與 PWM",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-maker-intro/w05/deck.html",
         "part": 2
       },
       {
         "w": "6",
-        "label": "類比感測與 PWM 控制",
+        "label": "把旋鈕的數字放上小螢幕：I2C OLED、單線 RGB 燈",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-maker-intro/w06/deck.html",
         "part": 2
       },
       {
         "w": "7",
-        "label": "感測器·I2C·OLED 顯示",
+        "label": "讓 ESP32 傳訊息到你的手機：WiFi、Telegram、DHT11",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-maker-intro/w07/deck.html",
         "part": 2
       },
       {
         "w": "8",
-        "label": "Wokwi 整合與期中準備",
+        "label": "不上課：做期中專題",
         "part": 2
       },
       {
         "w": "9",
-        "label": "期中：Wokwi 模擬作品",
-        "part": 3,
-        "milestone": true
+        "label": "期中專題：用一個課堂沒教過的零件，做一個會動的小系統（Wokwi）",
+        "milestone": true,
+        "part": 3
       },
       {
         "w": "10",
-        "label": "領取實體板·VS Code 入門",
+        "label": "領板：VS Code＋Codex＋ESP32 第一次實體上傳",
         "part": 4
       },
       {
         "w": "11",
-        "label": "AI vibe coding 入門",
+        "label": "用手機遙控 ESP32（WiFi 網頁、藍牙），再讓它上網抓空氣品質",
         "part": 4
       },
       {
         "w": "12",
-        "label": "從 Wokwi 搬到實體裝置",
+        "label": "遙控器變遊戲手把：紅外線遙控、OLED 接球遊戲、網頁透過 USB 跟板子講話",
         "part": 4
       },
       {
         "w": "13",
-        "label": "智慧裝置功能整合",
+        "label": "網頁 IDE：請 AI 寫程式、經 USB 寫進 ESP32，做一個有 AI 的板子 app",
         "part": 4
       },
       {
@@ -161,23 +166,22 @@
       },
       {
         "w": "15",
-        "label": "作品整合·測試·彩排",
+        "label": "不上課：期末專題製作週",
         "part": 4
       },
       {
         "w": "16",
-        "label": "期末成果發表（一）",
-        "part": 4,
-        "milestone": true
+        "label": "期末專題發表（全班）：交投影片、GitHub repo、demo 影片；發表完歸還 ESP32 套件",
+        "milestone": true,
+        "part": 4
       },
       {
         "w": "17",
-        "label": "期末成果發表（二）",
-        "part": 4,
-        "milestone": true
+        "label": "不上課（期末發表已在 W16 完成）",
+        "part": 4
       }
     ],
-    "weeklyPlanNote": "依 Ted 2026-09-01 定案與東華 115-1 行事曆重排；W9 為期中評量週，W16、W17 均為期末成果發表",
+    "weeklyPlanNote": "週次內容照 e學苑 各週實際上課整理（2026-12-08 核對）。W8（10/27）、W15（12/15）、W17（12/29）不上課；W9 期中，期末發表全部在 W16（12/22），作業 12/22（二）09:00 前交 e學苑。",
     "grading": [
       {
         "pct": 10,
@@ -197,7 +201,7 @@
       {
         "pct": 40,
         "label": "期末專題",
-        "sub": "W16、W17 實體作品展示與口頭說明"
+        "sub": "W16（12/22） 實體作品展示與口頭說明"
       }
     ],
     "gradingNote": "本課沒有另外的期中或期末筆試。作業內容與次數由教師依班級進度安排，期中看模擬作品，期末看實體作品與現場說明。",
@@ -321,7 +325,7 @@
       },
       {
         "q": "期中、期末考什麼？",
-        "a": "都不是另外的筆試。W9 以 Wokwi 模擬作品進行期中評量；W16、W17 都是期末成果發表，展示實體裝置並做現場說明。",
+        "a": "都不是另外的筆試。W9 以 Wokwi 模擬作品進行期中評量；期末成果發表全部在 W16（12/22），展示實體裝置並做現場說明。",
         "status": "confirmed",
         "source": "Ted 2026-09-01 定案與東華 115-1 行事曆"
       },
@@ -363,7 +367,7 @@
     ]
   },
   "meta": {
-    "lastReviewed": "2026-09-02",
+    "lastReviewed": "2026-12-08",
     "validForSemester": "115-1",
     "owner": "陳文盛（陳文盛）",
     "sources": [
@@ -373,7 +377,8 @@
       "_課程資訊.json（2026-06-05 快照）＝systemId 115182437",
       "OneDrive 11501/開課與行政/115-1校核心通識課程統計表_文盛.xlsx（送件版）＝節次（週二 4–6）、教室 D309、限修 40",
       "校方教師開課查詢系統 SubjTransfer（2026-07-03 抓取）＝正式節次與教室真值：二4–6 理工二館 D301（送件版 D309 已改）；本課為單班，無 AA／AB 班別",
-      "課務組上課節次時間對照表（rb004.ndhu.edu.tw/p/404-1004-14620.php）＝節次→鐘點：第N節＝N+5時10分起、每節50分"
+      "課務組上課節次時間對照表（rb004.ndhu.edu.tw/p/404-1004-14620.php）＝節次→鐘點：第N節＝N+5時10分起、每節50分",
+      "e學苑 八門課程頁與作業總表（2026-12-08 唯讀盤點）＝實際各週活動、停課週與期末發表日期；週次表依此改寫"
     ]
   },
   "hub": {

@@ -83,7 +83,7 @@
         "id": 4,
         "title": "雙腦整合",
         "body": "把模型輸出經 Bridge 交給 MCU 致動，完成可現場驗收的 AIoT 專題。",
-        "weeks": "W15–17"
+        "weeks": "W14–17"
       }
     ],
     "phasesNote": "雙語授課（中英並行）、任務導向；W1 先用一小時做課程導覽，接著由教師示範；不發板，W10 校運停課",
@@ -95,44 +95,50 @@
       },
       {
         "w": "2",
-        "label": "App Lab·Git·開發板連線",
+        "label": "App Lab·Git·開發板連線：讓板子動起來",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w02/student.html",
         "part": 1
       },
       {
         "w": "3",
-        "label": "Linux·SSH·AI 輔助開發",
+        "label": "走進板子：修好 SSH、在板子上裝 Antigravity CLI、請 AI 點亮點陣",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w03/student.html",
         "part": 1
       },
       {
         "w": "4",
-        "label": "GPIO 與數位／類比 I/O",
+        "label": "實驗室學生機修復＋Ubuntu 上四個 App 同框",
         "part": 2
       },
       {
         "w": "5",
-        "label": "感測器匯流排與資料清理",
+        "label": "板子上網，點陣跑出空氣品質",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w05/student.html",
         "part": 2
       },
       {
         "w": "6",
-        "label": "致動器與即時反應",
+        "label": "借眼睛：攝影機走 USB 進板子，臉框影片 20 FPS（adb／USB 網路）",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w06/student.html",
         "part": 2
       },
       {
         "w": "7",
-        "label": "多感測器控制小系統",
+        "label": "兩種換核心（apt 升級再退回、跳線帽刷系統）＋藍牙健康手環",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w07/student.html",
         "part": 2
       },
       {
         "w": "8",
-        "label": "期中整合·除錯·彩排",
+        "label": "藍牙手環收尾＋自己編 USB 音效卡核心模組＋板子裡的語音小助理",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w08/student.html",
         "part": 2
       },
       {
         "w": "9",
-        "label": "期中專題展示",
-        "part": 2,
-        "milestone": true
+        "label": "期中專題（30%）：在你的 UNO Q 上做一個自己的專題",
+        "milestone": true,
+        "part": 2
       },
       {
         "w": "10",
@@ -141,43 +147,45 @@
       },
       {
         "w": "11",
-        "label": "MPU：Linux 與 Python 服務",
+        "label": "期中專題補交與重做（重做打九折，11/26 09:00 前）",
         "part": 3
       },
       {
         "w": "12",
-        "label": "音訊·KWS·UAC2",
+        "label": "雙腦合作：UNO Q 當大腦、ESP32 當手腳（WiFi、藍牙）",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w12/student.html",
         "part": 3
       },
       {
         "w": "13",
-        "label": "資料集·FOMO 訓練·UNO Q build",
+        "label": "量測的誠實：用攝影機量 LED 閃多快",
+        "materialsUrl": "https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w13/student.html",
         "part": 3
       },
       {
         "w": "14",
-        "label": "App Lab 部署·板上量測·IoT 儀表板",
+        "label": "不上課：準備期末專題",
         "part": 3
       },
       {
         "w": "15",
-        "label": "模型→Bridge→LED 雙腦整合",
+        "label": "期末專題發表（一）：在自己的 UNO Q 上當場 demo",
+        "milestone": true,
         "part": 4
       },
       {
         "w": "16",
-        "label": "期末展示與儀器驗收（一）",
-        "part": 4,
-        "milestone": true
+        "label": "期末專題發表（二）",
+        "milestone": true,
+        "part": 4
       },
       {
         "w": "17",
-        "label": "期末展示與儀器驗收（二）",
-        "part": 4,
-        "milestone": true
+        "label": "不上課，只做成績確認",
+        "part": 4
       }
     ],
-    "weeklyPlanNote": "週次照 115-1 教學計畫（中秋、國慶、光復節、行憲紀念日皆不影響週四上課；W10 運動會停課）",
+    "weeklyPlanNote": "週次內容照 e學苑 各週實際上課整理（2026-12-08 核對）。W10（11/12）運動會停課、W14（12/10）不上課；期末發表在 W15（12/17）與 W16（12/24），作業 12/24（四）14:10 前交 e學苑；W17（12/31）只做成績確認。",
     "grading": [
       {
         "pct": 10,
@@ -445,7 +453,7 @@
     "placeholders": []
   },
   "meta": {
-    "lastReviewed": "2026-09-01",
+    "lastReviewed": "2026-12-08",
     "validForSemester": "115-1",
     "owner": "陳文盛（陳文盛）",
     "sources": [
@@ -454,7 +462,8 @@
       "AA 教師開課查詢 SubjTransfer（2026-07-03 抓取）＝正式節次與教室真值：四9–11 理工二館 E307",
       "課務組上課節次時間對照表（rb004.ndhu.edu.tw/p/404-1004-14620.php）＝節次→鐘點：第N節＝N+5時10分起、每節50分",
       "workspace/teaching/material/aiot-course/course-plan.md v1.4（2026-08-28）＝四部主線、W1 導覽、W10 停課、W16／W17 雙週期末發表與 10／20／30／40 評量真值",
-      "洄瀾 2026-07-03 草稿：開課單位由骨架的通識中心更正為資訊工程學系（依教學計畫）"
+      "洄瀾 2026-07-03 草稿：開課單位由骨架的通識中心更正為資訊工程學系（依教學計畫）",
+      "e學苑 八門課程頁與作業總表（2026-12-08 唯讀盤點）＝實際各週活動、停課週與期末發表日期；週次表依此改寫"
     ]
   },
   "hub": {
