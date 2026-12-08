@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 指令小抄｜用攝影機量 LED 閃多快</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --ink:#132525; --mist:#5E7676; --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF;
+  --gold-tint:#FBF0D9; --gold-deep:#7A5510; --red:#B4553F; --red-tint:#F7E4DE; --code-bg:#F3F6F5; --dark:#062524;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","SF Mono",Menlo,"DejaVu Sans Mono","Ubuntu Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0B1A1A;--surface:#112424;--ink:#E6F2F2;--mist:#8FA9A8;--line:#26403F;--teal:#5CC8C6;--teal-tint:#123A39;--gold-tint:#3A2F18;--gold-deep:#F3D08A;--red:#E58B74;--red-tint:#3A2019;--code-bg:#0D1F1F;--dark:#041716;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0B1A1A;--surface:#112424;--ink:#E6F2F2;--mist:#8FA9A8;--line:#26403F;--teal:#5CC8C6;--teal-tint:#123A39;--gold-tint:#3A2F18;--gold-deep:#F3D08A;--red:#E58B74;--red-tint:#3A2019;--code-bg:#0D1F1F;--dark:#041716;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:15px;line-height:1.55}
+main{max-width:1280px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--mist);font-size:13.5px;margin:0 0 10px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.pg2{margin-top:14px}
+.part > h2{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:var(--dark);color:#E6F2F2;font-size:15.5px;line-height:1.35}
+.part > h2 small{display:block;color:#E8B85A;font-size:12px;font-weight:700;letter-spacing:.08em}
+.card{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.card h3{font-size:14.5px;margin:0 0 4px;color:var(--teal)}
+.card.stuck{border-color:var(--red);background:var(--red-tint)}
+.card.stuck h3{color:var(--red)}
+.where{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:6px;background:var(--teal-tint);color:var(--teal);margin-right:4px}
+.where.b{background:var(--gold-tint);color:var(--gold-deep)}
+.where.p{background:var(--code-bg);color:var(--ink);border:1px solid var(--line)}
+pre{margin:4px 0 6px;padding:6px 8px;background:var(--code-bg);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:12.8px/1.5 var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--code-bg);border-radius:4px;padding:0 3px;font-variant-ligatures:none;overflow-wrap:anywhere}
+p{margin:3px 0}
+.k{font-size:13px;color:var(--mist)}
+.warn{color:var(--red);font-weight:700}
+.musts{border:2px solid var(--red);border-radius:12px;padding:6px 12px;margin:0 0 12px;background:var(--red-tint);font-size:14px}
+.musts b{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:8px}
+a{color:var(--teal)}
+@media (max-width:900px){ .parts{grid-template-columns:minmax(0,1fr)} }
+@media print{
+  @page{size:A4;margin:9mm}
+  body{background:#fff;color:#000;font-size:12.2px;line-height:1.38}
+  main{padding:0;max-width:none}
+  nav{display:none}
+  h1{font-size:18px}
+  .sub{font-size:11.5px;margin-bottom:6px}
+  .musts{font-size:12px;padding:4px 8px;margin-bottom:8px;border-radius:6px}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .part > h2{font-size:14px;padding:4px 8px;margin-bottom:6px;border-radius:6px;background:#062524;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .part > h2 small{font-size:10.5px;color:#E8B85A}
+  .card{padding:4px 8px;margin:0 0 6px;border-radius:6px}
+  .card h3{font-size:13.5px;margin-bottom:2px}
+  pre{font-size:10.6px;line-height:1.34;padding:2px 6px;margin:2px 0}
+  p{margin:2px 0}
+  .k{font-size:10.9px}
+  .where{font-size:10.5px}
+  .pg2{break-before:page;margin-top:0}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="student.html">學生步驟（完整版）</a><a href="concept.html">互動概念頁</a><a href="deck.html">投影片</a></nav>
+<h1>W13 指令小抄：用攝影機量 LED 閃多快</h1>
+<p class="sub">AIoT 智慧裝置實作 115-1｜12/03（四）14:10–17:00 E307｜每一行都跟學生頁的指令框一樣；看不懂回學生頁查。</p>
+<div class="musts"><b>五件要記得</b>：① 量測台只用 <code>http://localhost:8000/measure.html</code> 開　② 不用 sudo、不用安裝　③ 第 2 格的 ms 要跟 <code>blink.py --ms</code> 一樣　④ 相信「實際量到的 fps」　⑤ 攝影機插教室機，不插板子</div>
+<div class="parts">
+<section class="part">
+<h2><small>準備 14:10</small>起始檔放教室機與板子、開網頁伺服器</h2>
+<div class="card"><h3>視窗 A（教室機）：抓、解開、傳到板子</h3>
+<pre>curl -fLO https://cwstedctw.github.io/ndhu-ted-course-hub/weekly/11501-aiot/w13/starter/w13-starter.tar.gz
+tar xzf w13-starter.tar.gz
+scp w13-starter.tar.gz arduino@192.168.7.2:~/</pre></div>
+<div class="card"><h3>視窗 A：本機網頁伺服器（一直開著）</h3>
+<pre>cd ~/w13-starter
+python3 -m http.server 8000 --bind 127.0.0.1</pre>
+<p class="k">應該看到 <code>Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...</code>；Chrome 開 <code>http://localhost:8000/measure.html</code></p></div>
+<div class="card"><h3>視窗 B：進板子、解開</h3>
+<pre>ssh arduino@192.168.7.2
+tar xzf w13-starter.tar.gz
+cd ~/w13-starter</pre></div>
+<div class="card"><h3>第一部分：板子閃、量測台量</h3>
+<pre>python3 blink.py --ms 300</pre>
+<p class="k">量測台：開相機 → 允許 → 選你的 USB 攝影機 → 對準綠燈 10–20 公分 → 自動找 LED → 第 2 格填 300、錄 5 秒 → 開始錄 → PASS 截圖。抄下「相機說的」和「實際量到的」fps。</p></div>
+</section>
+<section class="part">
+<h2><small>第二部分 15:10</small>取樣定理掃頻（量測台遙控板子）</h2>
+<div class="card"><h3>視窗 B：Ctrl＋C 停掉上一個，改開遙控</h3>
+<pre>python3 blink.py --serve</pre>
+<p class="k">量測台第 3 格：位址 <code>http://192.168.7.2:8093</code> → 連線測試 → 自動掃頻（約 1 分半）→ 掃頻圖截圖。先猜：30 fps 看 29 Hz 是幾 Hz？</p></div>
+<div class="card"><h3>一秒閃幾下、要多少 fps</h3>
+<p>切換間隔 T 毫秒 → 一秒閃 <b>500 ÷ T</b> 下；fps 至少 <b>2500 ÷ T</b> 才量得準；信得過的上限＝fps ÷ 2。</p></div>
+<h2><small>第三部分 15:30</small>85 毫秒懸案（視窗 C，教室機）</h2>
+<div class="card"><h3>重演：FAIL 82.8</h3>
+<pre>cd ~/w13-starter
+python3 simcam.py --ms 100 --fps 25 --seed 1
+python3 analyze.py sim_100ms_25fps.csv</pre></div>
+<div class="card"><h3>第二個 bug：SKIP 卻印 25.0</h3>
+<pre>python3 simcam.py --ms 100 --fps 25 --seed 2 --out s2.csv
+python3 analyze.py s2.csv</pre></div>
+<div class="card"><h3>修 <code>judge.py</code> 兩處，再跑一次</h3>
+<pre>nano judge.py</pre>
+<p class="k">① 中位數 → 頭尾平均（最後一次 − 第一次）÷（次數 − 1）② SKIP 判斷 <code>fps &lt; need - 0.5</code>、印 <code>{fps:.2f}</code>。Ctrl＋O、Enter 存檔，Ctrl＋X 離開。修好兩份都 PASS（99.4、99.5 ms）。</p></div>
+<h2><small>第四部分 16:10</small>PASS、FAIL、SKIP 各做一個</h2>
+<div class="card"><h3>自動驗收（<code>--serve</code> 開著）→ 再做 FAIL 和 SKIP</h3>
+<pre>python3 blink.py --ms 300</pre>
+<p class="k">第 2 格故意填 200 → FAIL（受測物照你填的規格是錯的）</p>
+<pre>python3 blink.py --ms 30</pre>
+<p class="k">第 2 格填 30 → SKIP（需要 83 fps，攝影機不夠快，不是板子的錯）</p></div>
+<div class="card stuck"><h3>卡住了</h3>
+<p>拿不到攝影機：網址要 localhost｜NotReadableError：別的分頁在用攝影機｜只看到 0 次切換：重框、遮頂燈｜連不到板子：<code>blink.py --serve</code> 在跑嗎｜埠被佔：前一個沒關，Ctrl＋C｜<code>IndentationError</code>：縮排對齊、別混 Tab｜改壞了：<code>tar xzf ~/w13-starter.tar.gz -C ~</code> 還原整夾</p></div>
+<p class="k">作業三項：掃頻圖＋一句話（29 Hz）｜判決書三段＋<code>judge.py</code> 改前改後＋前後判決｜結果表 PASS／FAIL／SKIP 各一列＋為什麼。</p>
+</section>
+</div>
+</main>
+</body>
+</html>

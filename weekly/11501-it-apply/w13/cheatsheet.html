@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 小抄｜把工具接到 AI 上寫小論文</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5E7676;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#D9A441; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --red:#B4553F; --red-tint:#F7E4DE; --violet:#5B4B9A; --violet-tint:#ECE8F7;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+    --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+  --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --red:#E58B74; --red-tint:#3A2019; --violet:#B7A8EE; --violet-tint:#2A2445; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:14.5px;line-height:1.6}
+.page{max-width:820px;margin:0 auto;padding:14px 16px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--mist);margin:0 0 8px;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+.card h2{font-size:15.5px;margin:0 0 4px;color:var(--teal)}
+.card.red{border-color:var(--red)} .card.red h2{color:var(--red)}
+.card.gold{border-color:var(--gold)} .card.gold h2{color:var(--gold-deep)}
+.wide{grid-column:1 / -1}
+ol,ul{margin:2px 0;padding-left:20px}
+li{margin:1px 0}
+pre{margin:4px 0;padding:6px 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:var(--mono);background:var(--surface-2);border-radius:4px;padding:0 3px;font-size:.92em;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
+th{background:var(--surface-2)}
+.tw{overflow-x:auto}
+.brk{break-before:page}
+footer{color:var(--mist);font-size:12px;margin-top:8px}
+@media (max-width:640px){ .grid{grid-template-columns:minmax(0,1fr)} }
+@media print{
+  @page{size:A4;margin:8mm}
+  body{background:#fff;font-size:11.5px;line-height:1.45}
+  .grid{gap:6px}
+  .card{padding:5px 9px}
+  .card h2{font-size:13.5px}
+  .page{max-width:none;padding:0}
+  .card{break-inside:avoid}
+  pre{font-size:10.5px}
+  table{font-size:11px}
+  td,th{padding:2px 5px}
+  li{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>W13 小抄：把工具接到 AI 上，從空的資料夾做出一篇小論文</h1>
+<p class="sub">資訊科技與應用　AA 11/30、AB 12/01　E403。印 A4 兩頁。資料都是練習資料，不是真的調查。預設資料夾＝<code>w13-paper-kit</code>。</p>
+
+<div class="grid">
+  <div class="card red wide"><h2>五件事（今天一定要記住）</h2>
+    <ol>
+      <li><b>AI 憑記憶給的文獻，要用工具查</b>（<code>papers.py show</code>，或貼到 <code>https://doi.org/</code> 後面）。</li>
+      <li><b>文獻只能經過工具加</b>：<code>papers.py add</code>，Crossref 查得到才加得進去；不手寫 <code>refs.bib</code>。</li>
+      <li><b>數字只用代號</b>：<code>\Rval</code>（r）、<code>\Pval</code>（p）、<code>\Ntotal</code>（人數）……，清單在 <code>numbers.tex</code>。</li>
+      <li><b>數字會自動更新，解讀不會</b>：資料一換，「兩者呈正相關」那句要自己改。</li>
+      <li><b>練習資料要講清楚</b>，不寫「我們調查了……」；相關不寫成因果。</li>
+    </ol>
+  </div>
+
+  <div class="card wide"><h2>工具接線表：哪一步是哪個工具、AI 怎麼叫它</h2>
+    <div class="tw"><table>
+      <tr><th>要做的事</th><th>工具</th><th>AI 怎麼叫它（命令列；MCP 工具名）</th></tr>
+      <tr><td>檢查工具齊不齊</td><td><code>tools/doctor.py</code></td><td><code>uv run tools/doctor.py</code>；<code>doctor</code></td></tr>
+      <tr><td>搜、查、加、核對文獻</td><td><code>tools/papers.py</code> → Crossref</td><td><code>uv run tools/papers.py search／show／add／check</code>；<code>search_papers</code>、<code>show_paper</code>、<code>add_paper</code>、<code>check_refs</code></td></tr>
+      <tr><td>開空白論文</td><td><code>tools/new_paper.py</code></td><td><code>uv run tools/new_paper.py …</code></td></tr>
+      <tr><td>做練習資料</td><td><code>source/make_data.py</code></td><td><code>uv run source/make_data.py --seed …</code>；<code>make_data</code></td></tr>
+      <tr><td>算數字、畫圖、排版</td><td><code>analyze.py</code>、gnuplot、xelatex＋bibtex</td><td><code>uv run build.py</code>；<code>build_paper</code>（沒有 xelatex 就上傳 Overleaf）</td></tr>
+      <tr><td>路線 B（沒有 agent 時的備案）</td><td><code>paper-tool.html</code>、<code>data-tool.html</code></td><td>網頁小工具，你自己按</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card"><h2>路線 A：有 AI agent（筆電或教室電腦）；給 AI 的話全文在 給AI的話.txt</h2>
+    <ol>
+      <li>G0 把 <code>https://github.com/cwstedctw/w13-paper-kit</code> 交給 agent：抓下來、讀說明、檢查工具（貼了就跳過 A0）</li>
+      <li>A0 讀 AGENTS.md、SETUP.md、WORKFLOW.md，裝工具 → <code>DOCTOR OK</code></li>
+      <li>A1 編示範論文 → <code>BUILD OK</code></li>
+      <li>A2b 選現成題目（<code>--list-topics</code>、<code>--topic</code>）或 A2 自己訂題目</li>
+      <li>A3 <code>papers.py search</code>，原樣列出、不幫你選</li>
+      <li>A4 「最後一次搜尋那份清單」的第幾篇：先 <code>show</code> 看摘要，你說可以才 <code>add</code>，最後 <code>check</code></li>
+      <li>A5 看 <code>topic.json</code>、換種子做資料、build</li>
+      <li>A6 只寫「結果」；A7 前言（文獻的數字用中文數字）；A8 討論與限制；A8b 補方法、摘要、AI 使用聲明（課後也行）；A9 收尾表</li>
+      <li>M1、M2（選做）用 MCP 接上；練習 1 用 <code>show</code> 查五篇</li>
+    </ol>
+  </div>
+
+  <div class="card"><h2>路線 B：沒有 agent 可用時的備案</h2>
+    <ol>
+      <li>Overleaf → New Project → Upload Project → <code>w13-overleaf.zip</code>；Compiler 選 <b>XeLaTeX</b> → 先點 <code>main.tex</code> → Recompile。</li>
+      <li><code>paper-tool.html</code>：搜尋 → 讀摘要 → 加進清單 → 複製 BibTeX，貼到 <code>refs.bib</code> <b>最後面</b>（原本四篇先留著）。</li>
+      <li><code>data-tool.html</code>：換你的種子 → 下載四個檔 → 上傳覆蓋 → Recompile。</li>
+      <li>把第 2 頁的規則短版貼給聊天 AI，一節一節請它改，你貼回 Overleaf。</li>
+    </ol>
+  </div>
+
+  <div class="card"><h2>名詞</h2>
+    <ul>
+      <li>命令列（CLI）：AI 在終端機打指令、讀印出來的字</li>
+      <li>MCP（模型上下文協定）：把工具登記到 AI 身上</li>
+      <li>論文的骨架（IMRaD）、數位物件識別碼（DOI）、種子（seed）</li>
+      <li>相關係數（r）、p 值（p value）、信賴區間（confidence interval）</li>
+      <li>迴歸線（regression line）、引用代號（cite key）</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="grid brk" style="margin-top:10px">
+  <div class="card gold wide"><h2>最後一行怎麼讀（要在 agent 畫面「執行了什麼指令、印了什麼」那一塊看到才算）</h2>
+    <div class="tw"><table>
+      <tr><th>看到</th><th>意思</th></tr>
+      <tr><td><code>DOCTOR OK need=0 optional_missing=&lt;n&gt;</code></td><td>必要的 uv、Python、gnuplot 都有；缺 n 樣選配（xelatex、連得到 Crossref……），也做得完</td></tr>
+      <tr><td><code>DOCTOR NEED &lt;缺的&gt;</code></td><td>缺必要工具：照那一列「缺了怎麼補」，你同意再裝</td></tr>
+      <tr><td><code>NEW OK title=&lt;題目&gt; refs=0</code></td><td>空白論文開好了；原本的收到 <code>示範/</code></td></tr>
+      <tr><td><code>SEARCH OK n=&lt;n&gt; source=crossref sort=relevance</code></td><td>找到 n 筆<b>候選</b>，不代表相關；最後一行裡有 <code>source=offline</code>＝離線候選；<code>sort=cited</code>＝照被引用次數排</td></tr>
+      <tr><td><code>SHOW OK doi=&lt;doi&gt; year=&lt;年&gt;</code>／<code>SHOW OTHER</code>／<code>SHOW FAILED: …</code></td><td>查得到，讀摘要／DOI 存在但不是 Crossref 的期刊文章／看冒號後面：查不到＝很可能是編的或打錯；被限流、連不上＝等一下再試，不代表是編的</td></tr>
+      <tr><td><code>ADD OK key=&lt;代號&gt; refs=&lt;總篇數&gt; abstract=yes|no</code></td><td>加進 refs.bib；摘要在 <code>source/abstracts/</code>（no＝自己打開 DOI 讀）</td></tr>
+      <tr><td><code>CHECK OK refs=&lt;n&gt; ok=&lt;n&gt;</code>／<code>CHECK FAILED … bad=…</code>／<code>CHECK SKIPPED</code></td><td>每篇都對得上 Crossref／後面列的那幾篇對不上，刪掉重新 add／沒網路沒核對，先做下一步、連上再補跑</td></tr>
+      <tr><td><code>BUILD OK … hand_numbers=0</code></td><td>做完了；<code>pdf=none</code>＝這台不排版，上傳 <code>output/overleaf.zip</code></td></tr>
+    </table></div>
+  </div>
+  <div class="card gold wide"><h2>路線 B：給聊天 AI 的規則短版（第一句先貼這段；跟學生頁同一段）</h2>
+    <pre>你是我的寫作助手，幫我寫一篇用練習資料的中文小論文。請照下面六條做：
+1 不准編文獻：只能引用我貼給你的文獻（我用搜文獻小工具查過的），不准自己寫作者、年份、期刊、DOI。
+2 講到一篇文獻，只能寫我貼給你的摘要裡真的有的事；摘要沒寫的，就寫「（待我讀原文補）」。
+3 結果的數字只用 numbers.tex 的代號（例如 \Rval），不准自己打數字。
+4 資料是電腦產生的練習資料，不是真的調查；論文要寫明，不可以寫成「我們調查了某某學校的學生」。
+5 相關不寫成因果：不寫「證明」「導致」「會提升」，不給政策建議；p 大於 0.05 要寫「這份資料看不出兩者有明確的關係」。
+6 你不能執行程式、不能編譯，不要假裝做過；只回我改好的那一段 LaTeX，我自己貼回 Overleaf。</pre>
+  </div>
+
+  <div class="card wide"><h2>練習 1：AI 憑記憶給的五篇（<code>papers.py show</code>、小工具「查一個 DOI」，或貼 https://doi.org/ 加 DOI）</h2>
+    <div class="tw"><table>
+      <tr><th>#</th><th>清單寫的</th><th>DOI</th><th>你的判斷</th></tr>
+      <tr><td>1</td><td>Okano 等（2019）npj Science of Learning 4, 16</td><td><code>10.1038/s41539-019-0055-z</code></td><td></td></tr>
+      <tr><td>2</td><td>Chen &amp; Wang（2019）J American College Health</td><td><code>10.1080/07448481.2019.9912345</code></td><td></td></tr>
+      <tr><td>3</td><td>Creswell 等（2023）PNAS 120(8), e2209123120</td><td><code>10.1073/pnas.2209123120</code></td><td></td></tr>
+      <tr><td>4</td><td>Smith &amp; Lee（2018）Sleep Medicine Reviews</td><td><code>10.1016/j.smrv.2018.99.001</code></td><td></td></tr>
+      <tr><td>5</td><td>Okano 等（2021）npj Science of Learning 6, 3</td><td><code>10.1038/s41539-019-0055-z</code></td><td></td></tr>
+    </table></div>
+    <p style="margin:2px 0 0">時間不夠先查第 2、5 兩篇。</p>
+  </div>
+
+  <div class="card"><h2>抓錯三問（每一段都問）</h2>
+    <ol>
+      <li>這個數字是代號嗎？代號對得到 <code>numbers.tex</code> 嗎？</li>
+      <li>這篇文獻在 <code>refs.bib</code> 嗎？它說的事，摘要裡真的有寫嗎？</li>
+      <li>有沒有因果的字？有沒有把練習資料講成真的調查？</li>
+    </ol>
+    <p style="margin:4px 0 0">p 大於 0.05：寫「這份資料看不出兩者有明確的關係」，不寫「正相關」，也不寫「證明沒有關係」。</p>
+  </div>
+
+  <div class="card"><h2>卡住了</h2>
+    <ul>
+      <li>裝好了還說找不到 → 重開 agent。</li>
+      <li>跳出使用者帳戶控制、要密碼 → 你自己按，密碼不給 AI。</li>
+      <li>搜尋被擋（429）、連不上 → 工具會等再試，再不行改用離線候選；不代表文獻是編的。</li>
+      <li><code>ADD FAILED: …</code> → 看原因：查不到或不是期刊文章＝換一篇；被限流、連不上＝等一下再加。</li>
+      <li>一堆被引用 0 次的 → 加 <code>--sort cited</code> 或換關鍵字。</li>
+      <li>MCP 工具沒出現 → 重開 agent；選做，跳過也行。</li>
+      <li>中文變方框 → Compiler 換 XeLaTeX；<code>[?]</code> → 代號不在 refs.bib。</li>
+    </ul>
+  </div>
+
+  <div class="card red wide"><h2>收尾（點名掃老師投影的 QR；PDF 上傳到 e學苑 本週作業，不算點名）</h2>
+    <p style="margin:0">最後編一次，自己看三件事：練習資料聲明框還在、沒有 <code>??</code>、<code>[?]</code>、作者欄 <code>\author{}</code> 與 AI 使用聲明改成你自己的。PDF 上傳到 e學苑 的 W13 作業（不算點名，做到哪交到哪，課後做完可以再上傳）。再回答自己一題（或跟旁邊同學講）：<b>AI 在你的論文裡哪裡錯了、你怎麼發現的</b>。做不完：課後照學生頁接著做。</p>
+  </div>
+</div>
+<footer>國立東華大學　資訊科技與應用（115-1）W13 小抄。離線可開、可列印。Crossref 是公開的學術書目資料庫。</footer>
+</div>
+</body>
+</html>
