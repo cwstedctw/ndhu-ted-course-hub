@@ -531,7 +531,25 @@
       ],
       "poster": "/images/talks/t12-poster.webp",
       "worksheetUrl": null,
-      "materials": []
+      "materials": [
+        {
+          "label": "講者講義（PDF，53 頁，12/16 版；簡報裡的影片當天現場播）",
+          "url": "https://drive.google.com/file/d/1n9Qabcfzxj4W4cPPq6OucYR-U332X_w3/view"
+        },
+        {
+          "label": "講前導讀一頁卡（原圖，3 分鐘看完）",
+          "url": "https://cwstedctw.github.io/ndhu-ted-course-hub/images/talks/t12-preread.webp"
+        },
+        {
+          "label": "30 秒預告短片（橫式）",
+          "url": "https://drive.google.com/file/d/1pP14WU9vzsDkINO1VxZR1d9G5e_bVxcZ/view"
+        }
+      ],
+      "preread": "/images/talks/t12-preread.webp",
+      "teaser": {
+        "src": "/videos/t12-teaser-720p.mp4",
+        "poster": "/images/talks/t12-teaser-poster.jpg"
+      }
     }
   ]
 }
