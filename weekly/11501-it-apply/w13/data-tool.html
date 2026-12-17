@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 練習資料小工具｜做資料、算數字、畫圖 1</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5E7676;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#D9A441; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --dark:#062524; --red:#B4553F; --red-tint:#F7E4DE;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono","Noto Sans Mono CJK TC",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+    --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --dark:#041716; --red:#E58B74; --red-tint:#3A2019; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+  --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --dark:#041716; --red:#E58B74; --red-tint:#3A2019; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16px;line-height:1.75}
+header{background:var(--dark);color:#E6F2F2;padding:22px 0 16px}
+header .in,main{max-width:960px;margin:0 auto;padding:0 16px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.16em;color:var(--gold)}
+h1{font-size:clamp(24px,4.6vw,36px);margin:4px 0 8px;line-height:1.3}
+header p{margin:4px 0;color:#BFD6D5}
+h2{font-size:21px;margin:0 0 6px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.warn{padding:10px 14px;border-left:4px solid var(--red);background:var(--red-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.note{padding:10px 14px;border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 14px}
+label{display:flex;flex-direction:column;font-size:14px;font-weight:700;color:var(--ink-soft);min-width:0}
+input,select{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;min-width:0}
+legend{font-weight:800;padding:0 6px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:8px 16px;font-weight:800}
+button.sub{background:var(--surface-2);color:var(--ink);border-color:var(--line);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+pre{margin:6px 0;white-space:pre;overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13.5px/1.6 var(--mono)}
+code{font-family:var(--mono);background:var(--surface-2);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+.err{color:var(--red);font-weight:800}
+.out-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:14px}
+.out-h b{font-size:16px}
+#fig{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.small{font-size:14px;color:var(--mist)}
+footer{max-width:960px;margin:0 auto;padding:10px 16px 40px;font-size:13.5px;color:var(--mist)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="kicker">資訊科技與應用　W13　路線 B 用的小工具</div>
+  <h1>練習資料小工具：做資料、算數字、畫圖 1</h1>
+  <p>沒有 Python、不能裝東西的電腦（例如教室電腦）用這一頁。它跟起始包的 <code>make_data.py</code>、<code>analyze.py</code> 用同一套算法：同樣的設定、同樣的種子，做出來的資料檔、<code>numbers.tex</code>、<code>table1.tex</code> 一個字都不差。</p>
+  <p>這一頁不連網路、不收集任何資料，全部在你的瀏覽器裡算。</p>
+</div></header>
+<main>
+
+<section>
+  <h2>1　設定</h2>
+  <div class="warn"><b>做出來的是練習資料，不是真的調查。</b>檔案第一行和論文裡都要寫明；不可以寫成「我們調查了某某學校的學生」。</div>
+  <div class="row">
+    <label style="flex:1 1 220px">題目範本
+      <select id="preset">
+        <option value="sleep">示範：睡眠時間與期中考分數</option>
+        <option value="phone">另一個例子：每天滑手機時間與睡眠時間</option>
+        <option value="custom">自己填（下面每一格都可以改）</option>
+      </select>
+    </label>
+    <label style="flex:1 1 160px">種子（換一個數字＝換一份資料）<input id="seed" inputmode="numeric" value="20261130"></label>
+    <label style="flex:0 1 120px">人數（20–200）<input id="n" inputmode="numeric" value="40"></label>
+  </div>
+  <fieldset><legend>第一個變項（橫軸）</legend><div class="grid">
+    <label>欄名（英文、不空白）<input id="xcol"></label>
+    <label>中文名稱<input id="xname"></label>
+    <label>單位<input id="xunit"></label>
+    <label>圖上的英文軸標<input id="xlab"></label>
+    <label>大概的平均<input id="xmean" inputmode="decimal"></label>
+    <label>分散程度（標準差）<input id="xsd" inputmode="decimal"></label>
+    <label>最小（不低於 0）<input id="xmin" inputmode="decimal"></label>
+    <label>最大<input id="xmax" inputmode="decimal"></label>
+  </div></fieldset>
+  <fieldset><legend>第二個變項（縱軸）＝ 基準 ＋ 斜率 × 第一個變項 ＋ 隨機差異</legend><div class="grid">
+    <label>欄名（英文、不空白）<input id="ycol"></label>
+    <label>中文名稱<input id="yname"></label>
+    <label>單位<input id="yunit"></label>
+    <label>圖上的英文軸標<input id="ylab"></label>
+    <label>基準<input id="ybase" inputmode="decimal"></label>
+    <label>斜率（設定的關係）<input id="yslope" inputmode="decimal"></label>
+    <label>隨機差異（越大越散）<input id="ynoise" inputmode="decimal"></label>
+    <label>最小（整數）<input id="ymin" inputmode="numeric"></label>
+    <label>最大（整數）<input id="ymax" inputmode="numeric"></label>
+  </div></fieldset>
+  <div class="row"><button type="button" id="go">做資料＋算數字＋畫圖</button><span id="msg" class="small"></span></div>
+</section>
+
+<section id="result" hidden>
+  <h2>2　結果</h2>
+  <p id="summary"></p>
+  <div class="note">把下面四個檔放進你的 Overleaf 專案（同名的就覆蓋）：<code>practice_data.csv</code>、<code>numbers.tex</code>、<code>table1.tex</code>、<code>fig1.png</code>。論文 <code>main.tex</code> 不用改就會換成你的數字；但文字裡的說法（例如「正相關」「點從左下往右上」）要你自己對著新數字讀一遍。</div>
+
+  <div class="out-h"><b>圖 1：fig1.png</b><span><button type="button" class="sub" data-dl="fig">下載 fig1.png</button></span></div>
+  <img id="fig" alt="練習資料的散點圖與迴歸線" width="750" height="500">
+  <p class="small">下載鈕沒反應：在圖上按右鍵 →「另存圖片」，檔名存成 <code>fig1.png</code>。</p>
+
+  <div class="out-h"><b>numbers.tex（數字代號）</b><span><button type="button" class="sub" data-copy="numbers">複製</button> <button type="button" class="sub" data-dl="numbers">下載</button></span></div>
+  <pre id="numbers"></pre>
+  <div class="out-h"><b>table1.tex（表 1）</b><span><button type="button" class="sub" data-copy="table1">複製</button> <button type="button" class="sub" data-dl="table1">下載</button></span></div>
+  <pre id="table1"></pre>
+  <div class="out-h"><b>practice_data.csv（練習資料）</b><span><button type="button" class="sub" data-copy="csv">複製</button> <button type="button" class="sub" data-dl="csv">下載</button></span></div>
+  <pre id="csv"></pre>
+</section>
+
+<section>
+  <h2>這一頁怎麼算的</h2>
+  <p>亂數：一個叫 mulberry32 的小亂數產生器，從你給的種子開始；每個人的第一個變項＝平均＋標準差×「12 個 0 到 1 的亂數加起來減 6」（很接近常態分布），截在最小與最大之間、取到小數一位；第二個變項＝基準＋斜率×第一個變項＋隨機差異×同樣的亂數，取整數、截在範圍內。</p>
+  <p>數字：平均、標準差（除以 n−1）、皮爾森相關係數 r、t 值、雙尾 p 值、r 的 95% 信賴區間（費雪 z 轉換）、迴歸斜率與截距。四捨五入用「五入」（0.125 → 0.13），跟 Excel 一樣。</p>
+  <p class="small">起始包的 <code>make_data.py</code>、<code>analyze.py</code> 一行一行對應這一頁的程式；老師用檢查程式比對過，預設設定與另外兩個種子做出來的三個檔逐字相同。</p>
+</section>
+</main>
+<footer>國立東華大學　資訊科技與應用（115-1）W13。這一頁沒有接 AI、不收集任何資料，離線打得開。</footer>
+
+<script>
+(function(){
+"use strict";
+var PRESETS = {
+  sleep: {xcol:"sleep_hours", xname:"每晚平均睡眠時間", xunit:"小時", xlab:"Sleep per night (hours)", xmean:"6.6", xsd:"1.0", xmin:"4.0", xmax:"9.5",
+          ycol:"score", yname:"期中考分數", yunit:"分", ylab:"Exam score (points)", ybase:"47.0", yslope:"4.0", ynoise:"7.0", ymin:"0", ymax:"100"},
+  phone: {xcol:"phone_hours", xname:"每天滑手機時間", xunit:"小時", xlab:"Phone use per day (hours)", xmean:"4.5", xsd:"1.5", xmin:"0.5", xmax:"10.0",
+          ycol:"sleep_minutes", yname:"每晚睡眠時間", yunit:"分鐘", ylab:"Sleep per night (minutes)", ybase:"460", yslope:"-12", ynoise:"35", ymin:"240", ymax:"600"}
+};
+var FIELDS = ["xcol","xname","xunit","xlab","xmean","xsd","xmin","xmax","ycol","yname","yunit","ylab","ybase","yslope","ynoise","ymin","ymax"];
+var $ = function(id){ return document.getElementById(id); };
+function applyPreset(k){ var p = PRESETS[k]; if (!p) return; FIELDS.forEach(function(f){ $(f).value = p[f]; }); }
+$("preset").addEventListener("change", function(){ applyPreset(this.value); });
+FIELDS.forEach(function(f){ $(f).addEventListener("input", function(){ if ($("preset").value !== "custom") $("preset").value = "custom"; }); });
+applyPreset("sleep");
+
+// ---- 亂數：跟 make_data.py 的 mulberry32 一行一行對應 ----
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = Math.imul(a ^ (a >>> 15), a | 1) >>> 0;
+    t = (((t + (Math.imul(t ^ (t >>> 7), t | 61) >>> 0)) >>> 0) ^ t) >>> 0;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function normal(rnd){ var s = 0.0; for (var i = 0; i < 12; i++) s += rnd(); return s - 6.0; }
+function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+
+function makeCsv(c){
+  var rnd = mulberry32(c.seed), width = Math.max(2, String(c.n).length), lines = [];
+  lines.push("# 練習資料：電腦用亂數產生（make_data.py，種子 " + c.seed + "，" + c.n + " 筆），不是真的調查，不能當研究證據。");
+  lines.push("# PRACTICE DATA generated by make_data.py (seed=" + c.seed + ", n=" + c.n + ") - NOT a real survey.");
+  lines.push("id," + c.xcol + "," + c.ycol);
+  for (var i = 1; i <= c.n; i++){
+    var x = clamp(c.xmean + c.xsd * normal(rnd), c.xmin, c.xmax);
+    var xk = Math.floor(x * 10 + 0.5);
+    var y = c.ybase + c.yslope * (xk / 10) + c.ynoise * normal(rnd);
+    var yk = clamp(Math.floor(y + 0.5), c.ymin, c.ymax);
+    var id = String(i); while (id.length < width) id = "0" + id;
+    lines.push("P" + id + "," + Math.floor(xk / 10) + "." + (xk % 10) + "," + yk);
+  }
+  return "\ufeff" + lines.join("\n") + "\n";
+}
+
+// ---- 數字：跟 analyze.py 一行一行對應 ----
+function fmt(x, d){
+  var s = String(x);
+  if (/e/i.test(s)) s = Math.abs(x) < 1e-6 ? (x < 0 ? "-0" : "0") : x.toFixed(20);
+  var neg = s.charAt(0) === "-"; if (neg) s = s.slice(1);
+  var parts = s.split("."), ip = parts[0], fp = parts[1] || "";
+  while (fp.length < d + 1) fp += "0";
+  var n = BigInt(ip + fp.slice(0, d));
+  if (Number(fp.charAt(d)) >= 5) n += 1n;
+  var str = n.toString(); while (str.length < d + 1) str = "0" + str;
+  var res = d > 0 ? str.slice(0, str.length - d) + "." + str.slice(str.length - d) : str;
+  return (neg ? "-" : "") + res;
+}
+function lgamma(z){
+  var g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+    -176.61503916999185, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  z -= 1; var x = c[0];
+  for (var i = 1; i < g + 2; i++) x += c[i] / (z + i);
+  var t = z + g + 0.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+function betacf(a, b, x){
+  var fpmin = 1e-300, qab = a + b, qap = a + 1, qam = a - 1, c = 1.0, d = 1 - qab * x / qap;
+  if (Math.abs(d) < fpmin) d = fpmin;
+  d = 1 / d; var h = d;
+  for (var m = 1; m < 301; m++){
+    var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < fpmin) d = fpmin;
+    c = 1 + aa / c; if (Math.abs(c) < fpmin) c = fpmin;
+    d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < fpmin) d = fpmin;
+    c = 1 + aa / c; if (Math.abs(c) < fpmin) c = fpmin;
+    d = 1 / d; var delta = d * c; h *= delta;
+    if (Math.abs(delta - 1) < 3e-16) break;
+  }
+  return h;
+}
+function betai(a, b, x){
+  if (x <= 0) return 0.0; if (x >= 1) return 1.0;
+  var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+  return 1 - bt * betacf(b, a, 1 - x) / b;
+}
+var Z975 = 1.959963984540054;
+function readRows(text, c){
+  var lines = text.replace(/\ufeff/g, "").split(/\r?\n/).filter(function(l){ return l.trim() && l.charAt(0) !== "#"; });
+  var head = lines[0].split(",").map(function(h){ return h.trim(); });
+  var ix = head.indexOf(c.xcol), iy = head.indexOf(c.ycol), xs = [], ys = [];
+  for (var k = 1; k < lines.length; k++){
+    var cells = lines[k].split(",").map(function(v){ return v.trim(); });
+    xs.push(parseFloat(cells[ix])); ys.push(parseFloat(cells[iy]));
+  }
+  return {xs: xs, ys: ys};
+}
+function stats(xs, ys){
+  var n = xs.length, sx = 0, sy = 0, i;
+  for (i = 0; i < n; i++) sx += xs[i];
+  for (i = 0; i < n; i++) sy += ys[i];
+  var mx = sx / n, my = sy / n, sxx = 0, syy = 0, sxy = 0;
+  for (i = 0; i < n; i++) sxx += (xs[i] - mx) * (xs[i] - mx);
+  for (i = 0; i < n; i++) syy += (ys[i] - my) * (ys[i] - my);
+  for (i = 0; i < n; i++) sxy += (xs[i] - mx) * (ys[i] - my);
+  var r = sxy / Math.sqrt(sxx * syy), df = n - 2, t = r * Math.sqrt(df / (1 - r * r));
+  var p = betai(df / 2, 0.5, df / (df + t * t));
+  var z = 0.5 * Math.log((1 + r) / (1 - r)), se = 1 / Math.sqrt(n - 3), slope = sxy / sxx;
+  return {n: n, mx: mx, my: my, sdx: Math.sqrt(sxx / (n - 1)), sdy: Math.sqrt(syy / (n - 1)),
+    minx: Math.min.apply(null, xs), maxx: Math.max.apply(null, xs), miny: Math.min.apply(null, ys), maxy: Math.max.apply(null, ys),
+    r: r, t: t, df: df, p: p, rlo: Math.tanh(z - Z975 * se), rhi: Math.tanh(z + Z975 * se), slope: slope, icpt: my - slope * mx};
+}
+function pstr(p){ return p < 0.0005 ? "< 0.001" : "= " + fmt(p, 3); }
+function numbersTex(s, c){
+  var rows = [
+    ["Seed", String(c.seed), "練習資料的種子"], ["Ntotal", String(s.n), "人數"],
+    ["XName", c.xname, "第一個變項的名字"], ["XUnit", c.xunit, "第一個變項的單位"],
+    ["YName", c.yname, "第二個變項的名字"], ["YUnit", c.yunit, "第二個變項的單位"],
+    ["XMean", fmt(s.mx, 2), "第一個變項的平均"], ["XSD", fmt(s.sdx, 2), "第一個變項的標準差"],
+    ["XMin", fmt(s.minx, 1), "第一個變項的最小值"], ["XMax", fmt(s.maxx, 1), "第一個變項的最大值"],
+    ["YMean", fmt(s.my, 1), "第二個變項的平均"], ["YSD", fmt(s.sdy, 1), "第二個變項的標準差"],
+    ["YMin", fmt(s.miny, 0), "第二個變項的最小值"], ["YMax", fmt(s.maxy, 0), "第二個變項的最大值"],
+    ["Rval", fmt(s.r, 2), "皮爾森相關係數 r"],
+    ["Rlow", fmt(s.rlo, 2), "r 的 95% 信賴區間下限"], ["Rhigh", fmt(s.rhi, 2), "r 的 95% 信賴區間上限"],
+    ["Tval", fmt(s.t, 2), "t 值"], ["DF", String(s.df), "自由度"],
+    ["Pval", pstr(s.p), "p 值（含 = 或 <）"],
+    ["Rsq", fmt(s.r * s.r * 100, 1), "r 平方（百分比）：第二個變項的差異有多少跟第一個變項一起變"],
+    ["Slope", fmt(s.slope, 2), "迴歸斜率：第一個變項每多 1 單位，第二個變項平均多幾單位"],
+    ["Intercept", fmt(s.icpt, 1), "迴歸截距"]
+  ];
+  var out = ["% numbers.tex：analyze.py 從資料算出來的，不要手改；要改就改資料或 analyze.py，再跑 build。",
+             "% 論文裡的結果數字一律用這些代號，不准自己打數字。"];
+  rows.forEach(function(r){ out.push("\\newcommand{\\" + r[0] + "}{" + r[1] + "}% " + r[2]); });
+  return out.join("\n") + "\n";
+}
+function table1Tex(s, c){
+  return ["% table1.tex：analyze.py 產生，不要手改。", "\\begin{tabular}{lrrrr}", "\\toprule",
+    "變項 & 平均 & 標準差 & 最小 & 最大 \\\\", "\\midrule",
+    c.xname + "（" + c.xunit + "） & " + fmt(s.mx, 2) + " & " + fmt(s.sdx, 2) + " & " + fmt(s.minx, 1) + " & " + fmt(s.maxx, 1) + " \\\\",
+    c.yname + "（" + c.yunit + "） & " + fmt(s.my, 1) + " & " + fmt(s.sdy, 1) + " & " + fmt(s.miny, 0) + " & " + fmt(s.maxy, 0) + " \\\\",
+    "\\bottomrule", "\\end{tabular}"].join("\n") + "\n";
+}
+
+// ---- 圖 1：照 fig1.gp 的樣子畫（英文字、Y 軸從設定的最小畫到最大，不截斷） ----
+function niceStep(range, target){
+  var raw = range / target, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * mag;
+}
+function drawFig(xs, ys, s, c){
+  var W = 1500, H = 1000, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var g = cv.getContext("2d"), L = 170, R = 60, T = 110, B = 150, pw = W - L - R, ph = H - T - B;
+  var span = (s.maxx - s.minx) || 1, x0 = s.minx - span * 0.05, x1 = s.maxx + span * 0.05, y0 = c.ymin, y1 = c.ymax;
+  var X = function(v){ return L + (v - x0) / (x1 - x0) * pw; }, Y = function(v){ return T + ph - (v - y0) / (y1 - y0) * ph; };
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  g.font = "26px Arial, sans-serif"; g.fillStyle = "#000"; g.strokeStyle = "#d0d0d0"; g.lineWidth = 1;
+  var xs0 = niceStep(x1 - x0, 8), ys0 = niceStep(y1 - y0, 6), v;
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (v = Math.ceil(x0 / xs0) * xs0; v <= x1 + 1e-9; v += xs0){
+    g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke();
+    g.fillText(String(+v.toFixed(6)), X(v), T + ph + 12);
+  }
+  g.textAlign = "right"; g.textBaseline = "middle";
+  for (v = Math.ceil(y0 / ys0) * ys0; v <= y1 + 1e-9; v += ys0){
+    g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(L + pw, Y(v)); g.stroke();
+    g.fillText(String(+v.toFixed(6)), L - 12, Y(v));
+  }
+  g.strokeStyle = "#000"; g.lineWidth = 2; g.strokeRect(L, T, pw, ph);
+  g.textAlign = "center"; g.textBaseline = "alphabetic";
+  g.fillText("PRACTICE DATA, not a real survey (n = " + s.n + ")", L + pw / 2, T - 30);
+  g.fillText(c.xlab, L + pw / 2, H - 40);
+  g.save(); g.translate(50, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText(c.ylab, 0, 0); g.restore();
+  g.save(); g.beginPath(); g.rect(L, T, pw, ph); g.clip();
+  g.fillStyle = "#1f6f8b";
+  for (var i = 0; i < xs.length; i++){ g.beginPath(); g.arc(X(xs[i]), Y(ys[i]), 11, 0, 2 * Math.PI); g.fill(); }
+  g.strokeStyle = "#d55e00"; g.lineWidth = 6; g.beginPath();
+  g.moveTo(X(s.minx), Y(s.icpt + s.slope * s.minx)); g.lineTo(X(s.maxx), Y(s.icpt + s.slope * s.maxx)); g.stroke();
+  g.restore();
+  return cv.toDataURL("image/png");
+}
+
+// ---- 讀設定、檢查 ----
+var BAD = /[%&#_$\\{}~^]/;
+function readConfig(){
+  var c = {}, errs = [];
+  FIELDS.forEach(function(f){ c[f] = $(f).value.trim(); });
+  c.seed = Number($("seed").value.trim()); c.n = Number($("n").value.trim());
+  if (!/^\d+$/.test($("seed").value.trim()) || c.seed > 4294967295) errs.push("種子請用 0 到 4294967295 之間的整數");
+  if (!/^\d+$/.test($("n").value.trim()) || c.n < 20 || c.n > 200) errs.push("人數請設在 20 到 200 之間");
+  ["xcol","ycol"].forEach(function(f){ if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(c[f])) errs.push("欄名只能用英文字母、數字、底線，開頭要是字母"); });
+  if (c.xcol === c.ycol) errs.push("兩個欄名不能一樣");
+  ["xname","xunit","yname","yunit","xlab","ylab"].forEach(function(f){
+    if (!c[f]) errs.push("名稱、單位、軸標都要填");
+    else if (BAD.test(c[f]) || /'/.test(c[f])) errs.push("名稱、單位、軸標裡不要有 % & # _ $ \\ { } ~ ^ ' 這些符號（LaTeX 會出錯）");
+  });
+  ["xmean","xsd","xmin","xmax","ybase","yslope","ynoise","ymin","ymax"].forEach(function(f){
+    if (!/^-?\d+(\.\d+)?$/.test(c[f])) errs.push("數字欄只能填數字（可以有小數點、負號）"); c[f] = parseFloat(c[f]);
+  });
+  if (!(c.xmin >= 0)) errs.push("第一個變項的最小不能小於 0");
+  if (!(c.xmin < c.xmax)) errs.push("第一個變項的最小要比最大小");
+  if (!(c.ymin < c.ymax) || c.ymin !== Math.floor(c.ymin) || c.ymax !== Math.floor(c.ymax)) errs.push("第二個變項的最小、最大要是整數，而且最小比最大小");
+  if (!(c.xsd > 0) || !(c.ynoise >= 0)) errs.push("分散程度要大於 0、隨機差異不能是負的");
+  return {c: c, errs: errs.filter(function(e, i, a){ return a.indexOf(e) === i; })};
+}
+var files = {};
+function run(){
+  var rc = readConfig();
+  if (rc.errs.length){ $("msg").innerHTML = '<span class="err">' + rc.errs.join("；") + "</span>"; return null; }
+  var c = rc.c, csv = makeCsv(c), d = readRows(csv, c);
+  var sx = d.xs.reduce(function(m, v){ return Math.max(m, v); }, -Infinity) - d.xs.reduce(function(m, v){ return Math.min(m, v); }, Infinity);
+  var sy = d.ys.reduce(function(m, v){ return Math.max(m, v); }, -Infinity) - d.ys.reduce(function(m, v){ return Math.min(m, v); }, Infinity);
+  if (!(sx > 0) || !(sy > 0)){ $("msg").innerHTML = '<span class="err">做出來的資料每個人都一樣，算不出相關：把分散程度、隨機差異調大一點</span>'; return null; }
+  var s = stats(d.xs, d.ys);
+  files = {csv: csv, numbers: numbersTex(s, c), table1: table1Tex(s, c), fig: drawFig(d.xs, d.ys, s, c)};
+  $("csv").textContent = csv.replace(/^\ufeff/, "");
+  $("numbers").textContent = files.numbers; $("table1").textContent = files.table1; $("fig").src = files.fig;
+  $("summary").innerHTML = "做好了 <b>" + s.n + "</b> 筆練習資料（種子 " + c.seed + "）。r = <b>" + fmt(s.r, 2) + "</b>，p " + pstr(s.p) +
+    "，斜率 " + fmt(s.slope, 2) + "（你設定的是 " + c.yslope + "：抽出來的資料不會剛好等於設定，這就是抽樣誤差）。";
+  $("msg").textContent = "已更新（" + new Date().toLocaleTimeString("zh-TW") + "）";
+  $("result").hidden = false;
+  return files;
+}
+$("go").addEventListener("click", run);
+var NAMES = {csv: ["practice_data.csv", "text/csv;charset=utf-8"], numbers: ["numbers.tex", "text/plain;charset=utf-8"],
+             table1: ["table1.tex", "text/plain;charset=utf-8"], fig: ["fig1.png", "image/png"]};
+document.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-dl],button[data-copy]"); if (!b) return;
+  if (b.dataset.dl){
+    var k = b.dataset.dl, a = document.createElement("a");
+    a.href = k === "fig" ? files.fig : URL.createObjectURL(new Blob([files[k]], {type: NAMES[k][1]}));
+    a.download = NAMES[k][0]; document.body.appendChild(a); a.click(); a.remove();
+  } else {
+    var t = files[b.dataset.copy].replace(/^\ufeff/, ""), done = function(ok){ b.textContent = ok ? "已複製" : "請手動選取"; setTimeout(function(){ b.textContent = "複製"; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); });
+    else { try { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); ta.remove(); done(ok); } catch (x) { done(false); } }
+  }
+});
+window.W13Tool = {makeCsv: makeCsv, readRows: readRows, stats: stats, numbersTex: numbersTex, table1Tex: table1Tex, run: run};
+})();
+</script>
+</body>
+</html>
