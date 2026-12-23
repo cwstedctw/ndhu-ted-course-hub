@@ -109,8 +109,8 @@
    "systemId": "115204538",
    "credits": 3,
    "description": {
-    "zh": "人工智慧概論：動手做，也要會檢查\n這是給各科系學生的 AI 通識課，不需要程式背景。學生用 AI 做出真的東西，同時學會檢查 AI 給的結果。\n上半學期：請 AI 生圖並判斷好壞、用 AI 做一個網頁小工具並用 Git 與 GitHub 存版本、拿自己的例子訓練模型，以及讓 AI Agent 做一件小事、由你決定批准什麼。下半學期：看文件裡藏的指令怎麼把 AI 帶走、參加 Kaggle 資料競賽、看懂語言模型怎麼運作，最後自己訓練一個模型。\n帳號與工具：第 3 週上課前要備好四樣——GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、Antigravity（要用個人 Gmail，學校信箱不能用）；之後還會用到 Kaggle 這類免費帳號。課程會用到 Git 與命令列，課堂上一步一步帶。不需要付費方案。\n全學期沒有紙筆考試：期中專題（第 9 週）與期末專題（個人作品，第 15–16 週以英語上台當場示範），題目都自訂。\n本班全英語授課（EMI），所有任務、期限、評分標準與安全警語都提供繁體中文說明。",
-    "en": "Introduction to Artificial Intelligence: Learn AI by Making and Checking\nThis general-education course is for students from any major. No programming background is needed. You learn AI by using it to make real things and by checking what it gives you.\nIn the first half, you ask AI for images and judge the results, build a small web tool with AI and keep its versions with Git and GitHub, train a model with your own examples, and let an AI agent do a small task while you decide what to approve. In the second half, you see how hidden instructions in a file can mislead AI, join a data competition on Kaggle, learn how a language model works, and train a model yourself.\nAccounts and tools: before the Week 3 class, set up four things: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and Antigravity (it needs a personal Gmail; school accounts do not work). Later we also use free accounts such as Kaggle. You will use Git and the command line; we go through them step by step in class. No paid plan is needed.\nThere is no written exam: a midterm project (Week 9) and an individual final project with a live demo in English (Weeks 15-16), both on topics you choose.\nTaught in English (EMI). Tasks, deadlines, rubrics, and safety notices are also given in Traditional Chinese."
+    "zh": "人工智慧概論：動手做，也要會檢查\n這是給各科系學生的 AI 通識課，不需要程式背景。學生用 AI 做出真的東西，同時學會檢查 AI 給的結果。\n上半學期：請 AI 生圖並判斷好壞、用 AI 做一個網頁小工具並用 Git 與 GitHub 存版本、拿自己的例子訓練模型，以及讓 AI Agent 做一件小事、由你決定批准什麼。下半學期：看文件裡藏的指令怎麼把 AI 帶走、參加 Kaggle 資料競賽、看懂語言模型怎麼運作，最後自己訓練一個模型。\n帳號與工具：第 3 週上課前要備好四樣——GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、AI 寫程式工具 Antigravity（要用個人 Gmail，學校信箱不能用）；之後還會用到 Kaggle 這類免費帳號。課程會用到 Git 與命令列，課堂上一步一步帶。不需要付費方案。\n全學期沒有紙筆考試：期中專題（第 9 週）與期末專題（個人作品，第 15–16 週以英語上台當場示範），題目都自訂。\n本班全英語授課（EMI），所有任務、期限、評分標準與安全警語都提供繁體中文說明。",
+    "en": "Introduction to Artificial Intelligence: Learn AI by Making and Checking\nThis general-education course is for students from any major. No programming background is needed. You learn AI by using it to make real things and by checking what it gives you.\nIn the first half, you ask AI for images and judge the results, build a small web tool with AI and keep its versions with Git and GitHub, train a model with your own examples, and let an AI agent do a small task while you decide what to approve. In the second half, you see how hidden instructions in a file can mislead AI, join a data competition on Kaggle, learn how a language model works, and train a model yourself.\nAccounts and tools: before the Week 3 class, set up four things: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and the AI coding tool Antigravity (personal Gmail, not a school account). Later we also use free accounts such as Kaggle. You will use Git and the command line; we go through them step by step in class. No paid plan is needed.\nThere is no written exam: a midterm project (Week 9) and an individual final project with a live demo in English (Weeks 15-16), both on topics you choose.\nTaught in English (EMI). Tasks, deadlines, rubrics, and safety notices are also given in Traditional Chinese."
    },
    "weeks": [
     {
@@ -133,11 +133,11 @@
      "kind": "noclass",
      "title": {
       "zh": "停課（和平紀念日補假）",
-      "en": "No class: Peace Memorial Day (make-up holiday)"
+      "en": "No class: Peace Memorial Day (holiday observed)"
      },
      "body": {
-      "zh": "本週停課。請用這週把課前四樣辦好（GitHub 帳號、Student Pack、ChatGPT 桌面版、Antigravity）；卡住的，第 3 週帶裝置來現場一起處理。",
-      "en": "No class this week. Use the week to finish the four set-up items (GitHub account, Student Pack, ChatGPT desktop app, Antigravity). If you get stuck, bring your device to Week 3 and we will fix it together."
+      "zh": "本週停課。請用這週把課前四樣辦好（GitHub 帳號、Student Pack、ChatGPT 桌面版、AI 寫程式工具 Antigravity）；卡住的，第 3 週帶裝置來現場一起處理。",
+      "en": "No class this week. Use the week to finish the four set-up items (GitHub account, Student Pack, ChatGPT desktop app, the AI coding tool Antigravity). If you get stuck, bring your device to Week 3 and we will fix it together."
      },
      "remark": "No class／停課"
     },
@@ -412,11 +412,11 @@
    },
    "links": {
     "emi": true,
-    "raw": "Course website (course information; the 115-2 course page will be added here): https://cwstedctw.github.io/ndhu-ted-course-hub/\nWeekly materials and assignments: e-Learning.\n課程網（課程資訊；115-2 課程頁建好後放在這裡）：https://cwstedctw.github.io/ndhu-ted-course-hub/\n每週教材與作業：e學苑。"
+    "raw": "Course website (course information): https://cwstedctw.github.io/ndhu-ted-course-hub/\nWeekly materials and assignments: e-Learning.\n課程網（課程資訊）：https://cwstedctw.github.io/ndhu-ted-course-hub/\n每週教材與作業：e學苑。"
    },
    "bringAndRules": {
     "emi": true,
-    "raw": "Bring a laptop if you can. You may also use the classroom computers, but they reset every time they restart, so push your work to GitHub or save it to the cloud. Set up four things before the Week 3 class: a GitHub account, the GitHub Student Developer Pack (apply with your NDHU email; review takes time, so apply early), the ChatGPT desktop app, and Antigravity (needs a personal Gmail). Steps are posted on e-Learning. AI tools change fast, so the instructor may switch to similar tools when needed. Students may use AI for learning and creation, but must be able to explain their own process, verify outputs, and follow academic integrity, privacy, and copyright rules.\n建議自備筆記型電腦；也可以用教室電腦，但教室電腦每次重開機都會還原，作品要推上 GitHub 或存到雲端。第 3 週上課前要備好四樣：GitHub 帳號、GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）、ChatGPT 桌面版、Antigravity（要用個人 Gmail）；步驟公告在 e學苑。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可以用 AI 協助學習與創作，但要能說明自己的操作流程、驗證輸出結果，並遵守學術誠信、隱私與著作權規範。"
+    "raw": "Bring a laptop if you can. You may also use the classroom computers, but they reset every time they restart, so push your work to GitHub or save it to the cloud. Set up four things before the Week 3 class: a GitHub account, the GitHub Student Developer Pack (apply with your NDHU email; review takes time, so apply early), the ChatGPT desktop app, and the AI coding tool Antigravity (needs a personal Gmail). Steps are posted on e-Learning. AI tools change fast, so the instructor may switch to similar tools when needed. Students may use AI for learning and creation, but must be able to explain their own process, verify outputs, and follow academic integrity, privacy, and copyright rules.\n建議自備筆記型電腦；也可以用教室電腦，但教室電腦每次重開機都會還原，作品要推上 GitHub 或存到雲端。第 3 週上課前要備好四樣：GitHub 帳號、GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）、ChatGPT 桌面版、AI 寫程式工具 Antigravity（要用個人 Gmail）；步驟公告在 e學苑。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可以用 AI 協助學習與創作，但要能說明自己的操作流程、驗證輸出結果，並遵守學術誠信、隱私與著作權規範。"
    },
    "dayZh": "週一",
    "periodsOnly": "4–6",
@@ -436,8 +436,8 @@
       "en": "The ChatGPT desktop app"
      },
      {
-      "zh": "Antigravity（要用個人 Gmail，學校帳號不行）",
-      "en": "Antigravity (needs a personal Gmail, not your school account)"
+      "zh": "AI 寫程式工具 Antigravity（要用個人 Gmail，學校帳號不行）",
+      "en": "Antigravity, an AI coding tool (needs a personal Gmail, not your school account)"
      }
     ],
     "where": {
@@ -467,8 +467,8 @@
    "systemId": "115244857",
    "credits": 3,
    "description": {
-    "zh": "人工智慧概論：動手做，也要會檢查\n這是給各科系學生的 AI 通識課，不需要程式背景。學生用 AI 做出真的東西，同時學會檢查 AI 給的結果。\n上半學期：請 AI 生圖並判斷好壞、用 AI 做一個網頁小工具並用版本控制（Git）與 GitHub 存版本、拿自己的例子訓練模型，以及讓 AI 代理（AI Agent）做一件小事、由你決定批准什麼。下半學期：看文件裡藏的指令怎麼把 AI 帶走、參加 Kaggle 資料競賽、一步一步看懂語言模型（language model）怎麼運作，最後自己訓練一個模型。\n帳號與工具：第 3 週上課前要備好四樣——GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、Antigravity（要用個人 Gmail，學校信箱不能用）；之後還會用到 Kaggle 這類免費帳號。課程會用到 Git 與命令列（command line），課堂上一步一步帶。不需要付費方案。\n全學期沒有紙筆考試：期中專題（第 9 週）與期末專題（個人作品，第 15–16 週上台當場示範），題目都自訂。\n本班中文授課，關鍵技術名詞附英文。",
-    "en": "Introduction to Artificial Intelligence: Learn AI by Making and Checking\nThis general-education course is for students from any major. No programming background is needed. You learn AI by using it to make real things and by checking what it gives you.\nIn the first half, you ask AI for images and judge the results, build a small web tool with AI and keep its versions with Git (version control) and GitHub, train a model with your own examples, and let an AI agent do a small task while you decide what to approve. In the second half, you see how hidden instructions in a file can mislead AI, join a data competition on Kaggle, learn step by step how a language model works, and train a model yourself.\nAccounts and tools: before the Week 3 class, set up four things: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and Antigravity (it needs a personal Gmail; school accounts do not work). Later we also use free accounts such as Kaggle. You will use Git and the command line; we go through them step by step in class. No paid plan is needed.\nThere is no written exam: a midterm project (Week 9) and an individual final project with a live demo (Weeks 15-16), both on topics you choose.\nTaught in Chinese; key technical terms are also given in English."
+    "zh": "人工智慧概論：動手做，也要會檢查\n這是給各科系學生的 AI 通識課，不需要程式背景。學生用 AI 做出真的東西，同時學會檢查 AI 給的結果。\n上半學期：請 AI 生圖並判斷好壞、用 AI 做一個網頁小工具並用版本控制（Git）與 GitHub 存版本、拿自己的例子訓練模型，以及讓 AI 代理（AI Agent）做一件小事、由你決定批准什麼。下半學期：看文件裡藏的指令怎麼把 AI 帶走、參加 Kaggle 資料競賽、一步一步看懂語言模型（language model）怎麼運作，最後自己訓練一個模型。\n帳號與工具：第 3 週上課前要備好四樣——GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、AI 寫程式工具 Antigravity（要用個人 Gmail，學校信箱不能用）；之後還會用到 Kaggle 這類免費帳號。課程會用到 Git 與命令列（command line），課堂上一步一步帶。不需要付費方案。\n全學期沒有紙筆考試：期中專題（第 9 週）與期末專題（個人作品，第 15–16 週上台當場示範），題目都自訂。\n本班中文授課，關鍵技術名詞附英文。",
+    "en": "Introduction to Artificial Intelligence: Learn AI by Making and Checking\nThis general-education course is for students from any major. No programming background is needed. You learn AI by using it to make real things and by checking what it gives you.\nIn the first half, you ask AI for images and judge the results, build a small web tool with AI and keep its versions with Git (version control) and GitHub, train a model with your own examples, and let an AI agent do a small task while you decide what to approve. In the second half, you see how hidden instructions in a file can mislead AI, join a data competition on Kaggle, learn step by step how a language model works, and train a model yourself.\nAccounts and tools: before the Week 3 class, set up four things: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and the AI coding tool Antigravity (personal Gmail, not a school account). Later we also use free accounts such as Kaggle. You will use Git and the command line; we go through them step by step in class. No paid plan is needed.\nThere is no written exam: a midterm project (Week 9) and an individual final project with a live demo (Weeks 15-16), both on topics you choose.\nTaught in Chinese; key technical terms are also given in English."
    },
    "weeks": [
     {
@@ -491,11 +491,11 @@
      "kind": "noclass",
      "title": {
       "zh": "停課（和平紀念日補假）",
-      "en": "No class: Peace Memorial Day (make-up holiday)"
+      "en": "No class: Peace Memorial Day (holiday observed)"
      },
      "body": {
-      "zh": "本週停課。請用這週把課前四樣辦好（GitHub 帳號、Student Pack、ChatGPT 桌面版、Antigravity）；卡住的，第 3 週帶裝置來現場一起處理。",
-      "en": "No class this week. Use the week to finish the four set-up items (GitHub account, Student Pack, ChatGPT desktop app, Antigravity). If you get stuck, bring your device to Week 3 and we will fix it together."
+      "zh": "本週停課。請用這週把課前四樣辦好（GitHub 帳號、Student Pack、ChatGPT 桌面版、AI 寫程式工具 Antigravity）；卡住的，第 3 週帶裝置來現場一起處理。",
+      "en": "No class this week. Use the week to finish the four set-up items (GitHub account, Student Pack, ChatGPT desktop app, the AI coding tool Antigravity). If you get stuck, bring your device to Week 3 and we will fix it together."
      },
      "remark": "停課"
     },
@@ -772,13 +772,13 @@
    },
    "links": {
     "emi": false,
-    "zh": "課程網（課程資訊；115-2 課程頁建好後放在這裡）：https://cwstedctw.github.io/ndhu-ted-course-hub/\n每週教材與作業：e學苑。",
-    "en": "Course website (course information; the 115-2 course page will be added here): https://cwstedctw.github.io/ndhu-ted-course-hub/\nWeekly materials and assignments: e-Learning."
+    "zh": "課程網（課程資訊）：https://cwstedctw.github.io/ndhu-ted-course-hub/\n每週教材與作業：e學苑。",
+    "en": "Course website (course information): https://cwstedctw.github.io/ndhu-ted-course-hub/\nWeekly materials and assignments: e-Learning."
    },
    "bringAndRules": {
     "emi": false,
-    "zh": "建議自備筆記型電腦；也可以用教室電腦，但教室電腦每次重開機都會還原，作品要推上 GitHub 或存到雲端。第 3 週上課前要備好四樣：GitHub 帳號、GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）、ChatGPT 桌面版、Antigravity（要用個人 Gmail）；步驟公告在 e學苑。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可以用 AI 協助學習與創作，但要能說明自己的操作流程、驗證輸出結果，並遵守學術誠信、隱私與著作權規範。",
-    "en": "Bring a laptop if you can. You may also use the classroom computers, but they reset every time they restart, so push your work to GitHub or save it to the cloud. Set up four things before the Week 3 class: a GitHub account, the GitHub Student Developer Pack (apply with your NDHU email; review takes time, so apply early), the ChatGPT desktop app, and Antigravity (needs a personal Gmail). Steps are posted on e-Learning. AI tools change fast, so the instructor may switch to similar tools when needed. Students may use AI for learning and creation, but must be able to explain their own process, verify outputs, and follow academic integrity, privacy, and copyright rules."
+    "zh": "建議自備筆記型電腦；也可以用教室電腦，但教室電腦每次重開機都會還原，作品要推上 GitHub 或存到雲端。第 3 週上課前要備好四樣：GitHub 帳號、GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）、ChatGPT 桌面版、AI 寫程式工具 Antigravity（要用個人 Gmail）；步驟公告在 e學苑。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可以用 AI 協助學習與創作，但要能說明自己的操作流程、驗證輸出結果，並遵守學術誠信、隱私與著作權規範。",
+    "en": "Bring a laptop if you can. You may also use the classroom computers, but they reset every time they restart, so push your work to GitHub or save it to the cloud. Set up four things before the Week 3 class: a GitHub account, the GitHub Student Developer Pack (apply with your NDHU email; review takes time, so apply early), the ChatGPT desktop app, and the AI coding tool Antigravity (needs a personal Gmail). Steps are posted on e-Learning. AI tools change fast, so the instructor may switch to similar tools when needed. Students may use AI for learning and creation, but must be able to explain their own process, verify outputs, and follow academic integrity, privacy, and copyright rules."
    },
    "dayZh": "週一",
    "periodsOnly": "8–10",
@@ -798,8 +798,8 @@
       "en": "The ChatGPT desktop app"
      },
      {
-      "zh": "Antigravity（要用個人 Gmail，學校帳號不行）",
-      "en": "Antigravity (needs a personal Gmail, not your school account)"
+      "zh": "AI 寫程式工具 Antigravity（要用個人 Gmail，學校帳號不行）",
+      "en": "Antigravity, an AI coding tool (needs a personal Gmail, not your school account)"
      }
     ],
     "where": {
@@ -853,7 +853,7 @@
      "kind": "noclass",
      "title": {
       "zh": "停課（和平紀念日補假）",
-      "en": "No class - Peace Memorial Day make-up holiday"
+      "en": "No class - Peace Memorial Day (holiday observed)"
      },
      "body": {
       "zh": "第 3 週照進度接續，本週不併課。",
@@ -997,7 +997,7 @@
      },
      "body": {
       "zh": "用 Zotero 收集文獻、匯出 BibTeX 給 LaTeX 用；用 gnuplot 從資料檔畫圖，看 Y 軸範圍怎麼讓圖騙人。這週全部先用手做一遍。",
-      "en": "Collect references with Zotero and export them as BibTeX for LaTeX. Draw a figure from a data file with gnuplot, and see how an axis range can make a chart misleading. Everything is done by hand first."
+      "en": "Collect references with Zotero and export them as BibTeX for LaTeX. Draw a figure from a data file with gnuplot, and see how the Y-axis range can make a chart misleading. Everything is done by hand first."
      },
      "remark": ""
     },
@@ -1136,7 +1136,7 @@
    },
    "bringAndRules": {
     "emi": true,
-    "raw": "Bring a laptop if you can: the report tools in the second half work best on your own computer, and classroom computers are reset after each restart. If you have no laptop, or cannot set up an account because of the provider's rules, tell the instructor as soon as possible. Pre-course setup: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and Antigravity, which needs a personal Gmail account rather than your school account; the checklist is announced in class and on e-Learning. AI tools change fast, so the instructor may substitute equivalent tools. Students may use AI for learning and creation, but must be able to explain their process, verify outputs, check sources and numbers, and reject AI changes when needed, and must comply with academic integrity, privacy, and copyright rules. Class material is limited to your own work, public data, or synthetic data.\n\n建議自備筆記型電腦：下半學期的報告工具裝在自己的電腦上最方便，教室電腦重開機就還原。沒有筆電，或因服務提供者的條件辦不了帳號，請儘早告訴老師。課前準備：GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、Antigravity（要用個人 Gmail，不能用學校帳號），清單於課堂及 e學苑公告。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可用 AI 協助學習與創作，但要能說明流程、驗證輸出、查核來源與數字，必要時退回 AI 的修改，並遵守學術誠信、隱私與著作權規範；課堂素材僅限自己的東西、公開資料或合成資料。"
+    "raw": "Bring a laptop if you can: the report tools in the second half work best on your own computer, and classroom computers are reset after each restart. If you have no laptop, or cannot set up an account because of the provider's rules, tell the instructor as soon as possible. Pre-course setup: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and the AI coding tool Antigravity, which needs a personal Gmail account rather than your school account; the checklist is announced in class and on e-Learning. AI tools change fast, so the instructor may substitute equivalent tools. Students may use AI for learning and creation, but must be able to explain their process, verify outputs, check sources and numbers, and reject AI changes when needed, and must comply with academic integrity, privacy, and copyright rules. Class material is limited to your own work, public data, or synthetic data.\n\n建議自備筆記型電腦：下半學期的報告工具裝在自己的電腦上最方便，教室電腦重開機就還原。沒有筆電，或因服務提供者的條件辦不了帳號，請儘早告訴老師。課前準備：GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、AI 寫程式工具 Antigravity（要用個人 Gmail，不能用學校帳號），清單於課堂及 e學苑公告。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可用 AI 協助學習與創作，但要能說明流程、驗證輸出、查核來源與數字，必要時退回 AI 的修改，並遵守學術誠信、隱私與著作權規範；課堂素材僅限自己的東西、公開資料或合成資料。"
    },
    "dayZh": "週一",
    "periodsOnly": "11–12",
@@ -1156,8 +1156,8 @@
       "en": "The ChatGPT desktop app"
      },
      {
-      "zh": "Antigravity（要用個人 Gmail，學校帳號不行）",
-      "en": "Antigravity (needs a personal Gmail, not your school account)"
+      "zh": "AI 寫程式工具 Antigravity（要用個人 Gmail，學校帳號不行）",
+      "en": "Antigravity, an AI coding tool (needs a personal Gmail, not your school account)"
      }
     ],
     "where": {
@@ -1323,11 +1323,11 @@
      "kind": "noclass",
      "title": {
       "zh": "停課（勞動節補假）",
-      "en": "No class: Labor Day (make-up holiday)"
+      "en": "No class: Labor Day (holiday observed)"
      },
      "body": {
       "zh": "勞動節補假，本週不上課。",
-      "en": "Labor Day make-up holiday; no class this week."
+      "en": "Labor Day (holiday observed); no class this week."
      },
      "remark": "停課"
     },

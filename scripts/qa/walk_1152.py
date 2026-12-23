@@ -137,6 +137,7 @@ def content_kept(b):
             for tb in ('weeks', 'about', 'grading', 'rules', 'refs'):
                 t.go(f'/courses/{slug}/?t={tb}&lang={l}'); s += norm(g.locator('main').text_content())
             want = [title(w, l) for w in c['weeks']] + [body(w, l) for w in c['weeks']] + [c['tagline'][l], c['description'][l]]
+            want.append(('科目代碼 ' if l == 'zh' else 'Course code ') + c['code'])
             want += [x for q in c['grading'] for x in (q['label'][l], q['meaning'][l], f"{q['pct']}%")]
             if c['prep']: want += [i[l] for i in c['prep']['items']] + [c['prep']['where'][l]]
             for f in ('gradingNote', 'textbook', 'links', 'bringAndRules'):
