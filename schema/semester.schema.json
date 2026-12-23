@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hub.ndhu-ted/schema/semester.schema.json",
+  "title": "content/1152/courses.json — 新版課程網一個學期一個檔（lib/s1152/ 讀它）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["semester", "semesterLabel", "site", "calendar", "rooms", "talks", "worksEn", "courses"],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "bi": {
+      "description": "中英一對，兩個都要有字：外籍生的頁面不准默默掉回中文",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": { "zh": { "$ref": "#/$defs/text" }, "en": { "$ref": "#/$defs/text" } }
+    },
+    "prose": {
+      "description": "教學計畫的長文。全英課的原文本來就中英混排，整段放 raw；中文課分成 zh、en 兩份",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["emi", "raw"], "properties": { "emi": { "const": true }, "raw": { "$ref": "#/$defs/text" } } },
+        { "type": "object", "additionalProperties": false, "required": ["emi", "zh", "en"], "properties": { "emi": { "const": false }, "zh": { "$ref": "#/$defs/text" }, "en": { "$ref": "#/$defs/text" } } }
+      ]
+    },
+    "date": { "type": "string", "format": "date" }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "semester": { "$ref": "_defs.schema.json#/$defs/semester" },
+    "semesterLabel": { "$ref": "#/$defs/bi" },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "teacher", "enrollUrl", "elearnUrl"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "teacher": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "nameEn", "title", "titleEn", "office", "contact", "contactEn"],
+          "properties": {
+            "name": { "$ref": "#/$defs/text" }, "nameEn": { "$ref": "#/$defs/text" },
+            "title": { "$ref": "#/$defs/text" }, "titleEn": { "$ref": "#/$defs/text" },
+            "office": { "$ref": "#/$defs/text" },
+            "contact": { "$ref": "#/$defs/text" }, "contactEn": { "$ref": "#/$defs/text" }
+          }
+        },
+        "enrollUrl": { "type": "string", "pattern": "^https://" },
+        "elearnUrl": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semesterStart", "weekOne", "midtermWeek", "finalWeek", "lastClassDay", "note"],
+      "properties": {
+        "semesterStart": { "$ref": "#/$defs/date" },
+        "weekOne": { "type": "object", "additionalProperties": false, "required": ["mon", "fri"], "properties": { "mon": { "$ref": "#/$defs/date" }, "fri": { "$ref": "#/$defs/date" } } },
+        "midtermWeek": { "type": "integer" }, "finalWeek": { "type": "integer" },
+        "lastClassDay": { "$ref": "#/$defs/date" },
+        "note": { "type": "string" }
+      }
+    },
+    "rooms": { "type": "object", "additionalProperties": { "$ref": "#/$defs/bi" } },
+    "talks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["courseSlug", "status", "topicsEn"],
+      "properties": {
+        "courseSlug": { "$ref": "#/$defs/text" },
+        "status": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } },
+        "topicsEn": { "description": "中文講題 → 英文講題。講題公布時一起填", "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "worksEn": {
+      "description": "作品圖檔名 → 英文介紹（中文在 content/showcase/）",
+      "type": "object",
+      "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["title", "summary"], "properties": { "group": { "$ref": "#/$defs/text" }, "title": { "$ref": "#/$defs/text" }, "summary": { "$ref": "#/$defs/text" } } }
+    },
+    "courses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "courseKey", "name", "section", "nameEn", "short", "mapShort", "weekday", "dayZh", "periodsOnly", "time", "room", "capacity", "emi", "code", "systemId", "credits", "tagline", "description", "weeks", "grading", "gradingNote", "textbook", "links", "bringAndRules", "prep"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^\\d{5}-[a-z0-9-]+$" },
+          "courseKey": { "$ref": "#/$defs/text" },
+          "name": { "$ref": "#/$defs/text" }, "nameEn": { "$ref": "#/$defs/text" },
+          "section": { "type": ["string", "null"] },
+          "short": { "$ref": "#/$defs/text" }, "mapShort": { "$ref": "#/$defs/text" },
+          "weekday": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "dayZh": { "$ref": "#/$defs/text" }, "periodsOnly": { "$ref": "#/$defs/text" },
+          "time": { "type": "string", "pattern": "^\\d\\d:\\d\\d–\\d\\d:\\d\\d$" },
+          "room": { "$ref": "#/$defs/text" },
+          "capacity": { "type": "integer", "minimum": 1 }, "credits": { "type": "integer", "minimum": 1 },
+          "emi": { "type": "boolean" },
+          "code": { "$ref": "#/$defs/text" }, "systemId": { "$ref": "#/$defs/text" },
+          "tagline": { "$ref": "#/$defs/bi" }, "description": { "$ref": "#/$defs/bi" },
+          "weeks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["n", "date", "kind", "title", "body", "remark"],
+              "properties": {
+                "n": { "type": "integer", "minimum": 1 },
+                "date": { "$ref": "#/$defs/date" },
+                "kind": { "enum": ["class", "noclass", "midterm", "final"] },
+                "title": { "$ref": "#/$defs/bi" }, "body": { "$ref": "#/$defs/bi" },
+                "remark": { "type": "string" }
+              }
+            }
+          },
+          "grading": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "pct", "label", "meaning"],
+              "properties": { "key": { "$ref": "#/$defs/text" }, "pct": { "type": "integer", "minimum": 0, "maximum": 100 }, "label": { "$ref": "#/$defs/bi" }, "meaning": { "$ref": "#/$defs/bi" } }
+            }
+          },
+          "gradingNote": { "$ref": "#/$defs/prose" }, "textbook": { "$ref": "#/$defs/prose" },
+          "links": { "$ref": "#/$defs/prose" }, "bringAndRules": { "$ref": "#/$defs/prose" },
+          "prep": {
+            "description": "第幾週上課前要先備好的東西；沒有就 null",
+            "oneOf": [
+              { "type": "null" },
+              { "type": "object", "additionalProperties": false, "required": ["dueWeek", "items", "where"], "properties": { "dueWeek": { "description": "課綱寫明的期限；沒寫就 null，頁面不替它說哪一週", "type": ["integer", "null"] }, "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/bi" } }, "where": { "$ref": "#/$defs/bi" } } }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

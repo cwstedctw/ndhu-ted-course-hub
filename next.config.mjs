@@ -8,6 +8,8 @@ const basePath = process.env.BASE_PATH || '';
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
+  // 新舊兩套外框（app/(v1)、app/(s1152)）各有自己的 layout，404 要另外指定用哪一套：app/global-not-found.js
+  experimental: { globalNotFound: true },
   images: {
     unoptimized: true,
   },

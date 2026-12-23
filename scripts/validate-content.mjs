@@ -31,6 +31,9 @@
  *           （首頁字標與卡片牆同一個學期，別半套切換）；courses（列出的那批）每門 course.json
  *           的 semester 必須＝courses.json.semester。unlisted（建頁不列出：籌備中／封存）
  *           的學期可以不同，同學期只警告。#4／#5／#6 都把 unlisted 一起算。
+ *       #22 新版學期檔（2026-12-23，content/1152/courses.json）：currentSemester 只能是有頁面的學期；
+ *           每週日期對得上行事曆、配分總和 100、教室有英文、演講場次日期對得上課程週次、
+ *           十二場海報與學長姐作品的圖與英文都在；公布講題時英文講題要一起填。缺一條就 FAIL。
  *
  *   警告（印出但不擋建置）：
  *       #15 引用圖檔（/images/…）在 public/ 找不到——bootstrap 期先警告，圖檔管線
@@ -748,6 +751,56 @@ function checkImageRefs(file, node, jsonPath) {
 for (const { file, data } of allParsed) {
   checkPendingShapes(file, data, "");
   checkImageRefs(file, data, "");
+}
+
+/* ── 規則 #22：新版學期檔 content/<學期>/courses.json（lib/s1152/ 讀它） ── */
+
+const semPath = path.join(CONTENT_DIR, "1152", "courses.json");
+const sem = readContentFile(semPath);
+if (sem && validateAgainst(semPath, sem, "semester.schema.json")) {
+  const R = "#22 新版學期檔";
+  const bad = (msg) => fail(semPath, R, msg);
+  if (![siteSemester, sem.semester].includes(site?.currentSemester)) {
+    fail(sitePath, R, `currentSemester「${site?.currentSemester}」沒有對應的頁面（只有 ${siteSemester}、${sem.semester}）`);
+  }
+  const day = (iso, plus) => new Date(Date.parse(iso) + plus * 86400000).toISOString().slice(0, 10);
+  const slugs = new Set();
+  for (const c of sem.courses) {
+    if (slugs.has(c.slug)) bad(`slug「${c.slug}」重複`);
+    slugs.add(c.slug);
+    if (!c.slug.startsWith(`${sem.semester.replace("-", "0")}-`)) bad(`${c.slug} 不是 ${sem.semester} 的網址`);
+    c.weeks.forEach((w, i) => {
+      const want = day(sem.calendar.weekOne.mon, i * 7 + c.weekday - 1);
+      if (w.n !== i + 1) bad(`${c.slug} 第 ${i + 1} 筆的週次寫成 ${w.n}`);
+      if (w.date !== want) bad(`${c.slug} 第 ${w.n} 週日期是 ${w.date}，照行事曆應為 ${want}`);
+    });
+    if (c.weeks.length !== sem.courses[0].weeks.length) bad(`${c.slug} 有 ${c.weeks.length} 週，跟別班不一樣`);
+    const sum = c.grading.reduce((a, g) => a + g.pct, 0);
+    if (sum !== 100) bad(`${c.slug} 配分總和 ${sum}，應為 100`);
+    if (!sem.rooms[c.room]) bad(`教室「${c.room}」在 rooms 沒有英文`);
+  }
+  if (!sem.rooms[sem.site.teacher.office]) bad(`研究室「${sem.site.teacher.office}」在 rooms 沒有英文`);
+
+  const lecture = sem.courses.find((c) => c.slug === sem.talks.courseSlug);
+  const semTalksPath = path.join(CONTENT_DIR, "courses", String(sem.talks.courseSlug), "talks.json");
+  const semTalks = existsSync(semTalksPath) ? JSON.parse(readFileSync(semTalksPath, "utf8")) : null;
+  if (!lecture || !semTalks) bad(`演講課「${sem.talks.courseSlug}」找不到課程或 talks.json`);
+  else {
+    for (const t of semTalks.talks ?? []) {
+      const w = lecture.weeks.find((x) => x.date === t.date);
+      if (!w || w.kind === "noclass") fail(semTalksPath, R, `${t.id} 的日期 ${t.date} 不是上課週`);
+      else if (!w.title.zh.includes(`第 ${t.no} 場`)) fail(semTalksPath, R, `${t.id} 排在 ${t.date}，但那一週寫的是「${w.title.zh}」`);
+      const poster = t.poster || `/images/talks/11502-${t.id}-poster.webp`;
+      if (!existsSync(path.join(PUBLIC_DIR, ...poster.split("/").filter(Boolean)))) fail(semTalksPath, R, `${t.id} 的海報 ${poster} 不存在`);
+      if (t.status !== "tba" && t.title && !sem.talks.topicsEn[t.title]) bad(`${t.id} 講題「${t.title}」公布了，talks.topicsEn 還沒有英文`);
+    }
+  }
+  const showcasePath = path.join(CONTENT_DIR, "showcase", "114-2.json");
+  for (const x of JSON.parse(readFileSync(showcasePath, "utf8")).items) {
+    if (!sem.courses.some((c) => c.courseKey === x.courseDir.replace(/^\d{5}-/, ""))) continue;
+    if (!sem.worksEn[x.image.split("/").pop()]) bad(`作品「${x.title}」沒有英文（worksEn）`);
+    if (!existsSync(path.join(PUBLIC_DIR, ...x.image.split("/").filter(Boolean)))) fail(showcasePath, R, `作品圖 ${x.image} 不存在`);
+  }
 }
 
 /* ── 涵蓋檢查：content 下不在驗證清單內的 JSON ────────────────── */

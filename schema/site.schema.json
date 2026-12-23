@@ -4,7 +4,7 @@
   "title": "site.json — 全站設定",
   "type": "object",
   "additionalProperties": false,
-  "required": ["brand", "baseUrl", "scoreUrl", "scoreDemoUrl", "about", "footerCredits", "buildLog"],
+  "required": ["brand", "currentSemester", "baseUrl", "scoreUrl", "scoreDemoUrl", "about", "footerCredits", "buildLog"],
   "properties": {
     "brand": {
       "type": "object",
@@ -26,6 +26,10 @@
           }
         }
       }
+    },
+    "currentSemester": {
+      "description": "現在是哪個學期。改成 115-2 的那天：首頁換成新版、115-1 的課程頁加上「已結束、內容保留」的說明（docs/SEMESTER-SWITCH.md）。brand.semester 是 115-1 舊版頁面自己的學期，不跟著改",
+      "$ref": "_defs.schema.json#/$defs/semester"
     },
     "baseUrl": { "$ref": "_defs.schema.json#/$defs/nullableHttpsUrl" },
     "scoreUrl": { "$ref": "_defs.schema.json#/$defs/scoreV2Url" },

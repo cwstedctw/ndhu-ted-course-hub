@@ -27,6 +27,7 @@ import Ripple from '@/components/course/Ripple';
 import SectionNav from '@/components/course/SectionNav';
 import { asArray, hasText, isPending } from '@/components/course/pending';
 import { makeL, enTree } from '@/lib/i18n';
+import SemesterBanner from '@/components/SemesterBanner';
 
 // 課程頁 /courses/[slug]/（設計書二章 §4.3 一般課程頁；§4.4 演講課變體）
 // 資料組裝：courses.json 以 slug 查 (courseDir, sectionId) → 載 course.json；
@@ -41,7 +42,8 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   // 讀 courses.json 展開路由：courses（本學期各班；AA/AB 各自成頁）＋ unlisted（籌備中／封存）
-  return getCourseIndexEntries().map((c) => ({ slug: c.slug }));
+  // 115-2 的課程頁是新版，自己有檔（app/(s1152)/courses/11502-*/），這裡不重複建
+  return getCourseIndexEntries().filter((c) => !c.slug.startsWith('11502-')).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -292,37 +294,6 @@ export default async function CoursePage({ params }) {
   // 英文班才包一層 lang="en"（根 <html> 是 zh-Hant-TW，不包會讓讀屏器拿中文語音念英文）。
   // 繁中班原樣輸出、DOM 不多一層，其他七個班的版型完全不受影響。
   return L.isEn ? <div lang="en">{body}</div> : body;
-}
-
-/* 換學期橫幅（2026-10-28）：課程學期 ≠ 本站目前學期才出現——
-   past＝封存頁（網址與內容保留備查）、future＝籌備中（講者、時間與教室陸續確認）。
-   本學期的課回 null，DOM 一個字不加。 */
-function SemesterBanner({ phase, courseSemester, currentSemester }) {
-  if (phase !== 'past' && phase !== 'future') return null;
-  const past = phase === 'past';
-  return (
-    <div className={`sem-banner ${past ? 'past' : 'future'}`} role="note">
-      <style>{`
-.sem-banner { font-size: 14px; line-height: 1.7; padding: 10px 0; border-bottom: 1px solid var(--line, #E5DCC3); }
-.sem-banner.past { background: #ECE7D8; color: var(--ink-80, #3B3930); }
-.sem-banner.future { background: var(--gold-tint, #F7EAD1); color: var(--gold-deep, #7A5A1E); }
-.sem-banner a { font-weight: 700; }
-      `}</style>
-      <div className="container">
-        {past ? (
-          <>
-            這是 {courseSemester} 學期的課程頁，課程已結束、內容保留備查。目前學期是 {currentSemester}，
-            <Link href="/courses/">看這學期的開課清單 →</Link>
-          </>
-        ) : (
-          <>
-            這是 {courseSemester} 學期的課程頁，還在籌備：講者、上課時間與教室陸續確認，開學前會更新。
-            目前學期是 {currentSemester}。
-          </>
-        )}
-      </div>
-    </div>
-  );
 }
 
 /* 課程頁 QR：投影或列印時，讓現場的人掃了直接開這一頁。

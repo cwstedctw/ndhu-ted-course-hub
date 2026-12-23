@@ -2,7 +2,8 @@
 // V1 學期下拉只有「115-1」單一選項（不堆 Tab；多學期資料結構列本章未決事項，V2 再議）。
 // 卡片牆與首頁共用 CourseCard；資料一律經 lib/content.js 讀 content/courses.json。
 
-import { getSite, getCourses, getCourseCards, getArchivedCourseCards } from '@/lib/content';
+import { getSite, getCourses, getCourseCards, getArchivedCourseCards, getCurrentSemester, semesterPhase } from '@/lib/content';
+import SemesterBanner from '@/components/SemesterBanner';
 import CourseWall from '@/components/CourseWall';
 import CourseCard from '@/components/CourseCard';
 
@@ -20,7 +21,7 @@ export async function generateMetadata() {
   // title 主詞＝「115-1 開課清單」（全站頁面命名對照表），品牌尾由 layout 的 %s 模板補上
   const pageTitle = `${semester} 開課清單`;
   const fullTitle = `${pageTitle}｜${site.brand.name}`;
-  const description = `本學期開設 ${courses.length} 班：${names.join('、')}。`;
+  const description = `${semesterPhase(semester) === 'current' ? '本' : semester + ' '}學期開設 ${courses.length} 班：${names.join('、')}。`;
   return {
     title: pageTitle,
     description,
@@ -61,11 +62,13 @@ export default async function CoursesPage() {
         }
       `}</style>
 
+      <SemesterBanner phase={semesterPhase(semester)} courseSemester={semester} currentSemester={getCurrentSemester()} page="開課清單" />
+
       {/* 區塊 1：頁標＋學期下拉（V1 僅 115-1 一項）＋資料更新日小字 */}
       <div className="hero courses-hero">
         <div className="container">
           <h1 id="courses-title">{semester} 開課清單</h1>
-          <p className="tag">這學期的 8 班課程總覽——點進卡片看課程介紹、評分方式與平台連結。</p>
+          <p className="tag">{semesterPhase(semester) === 'current' ? '這' : `${semester} `}學期的 8 班課程總覽——點進卡片看課程介紹、評分方式與平台連結。</p>
           <div className="courses-picker">
             <label htmlFor="semester-select">學期</label>
             <select id="semester-select" className="sem-select" defaultValue={semester}>

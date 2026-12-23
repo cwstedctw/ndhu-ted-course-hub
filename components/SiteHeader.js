@@ -6,7 +6,7 @@
 // 「施工日誌」唯 buildLog.enabled 為 true 才渲染（現值 false，待拍板）。
 
 import Link from 'next/link';
-import { getSite } from '@/lib/content';
+import { getSite, getCurrentSemester } from '@/lib/content';
 import NavMenu from './NavMenu';
 
 // 純 <img> 不會自動吃 basePath（next.config.mjs 有註明），手動補前綴
@@ -15,11 +15,13 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export default function SiteHeader() {
   const site = getSite();
   const { brand, buildLog } = site;
+  // 換學期之後「/」是新學期的首頁，這一套頁面（115-1）的字標要回自己的首頁
+  const home = getCurrentSemester() === brand.semester ? '/' : '/1151/';
 
   return (
     <header className="site-head">
       <div className="container bar">
-        <Link className="brand" href="/">
+        <Link className="brand" href={home}>
           {/* 品牌名就在旁邊，圖示不重複報讀 */}
           <img src={`${BASE_PATH}/logo.png`} alt="" width="36" height="36" />
           <span>{brand.name}</span>

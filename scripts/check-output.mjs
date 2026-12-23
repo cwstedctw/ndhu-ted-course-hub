@@ -110,6 +110,14 @@ for (const c of courses) {
   addDirRoute(`/courses/${c.slug}/`);
 }
 
+// 新版學期（app/(s1152)/，2026-12-23）：整學期四個分頁、每週一頁、每班一頁
+const semester1152 = readJson(path.join(CONTENT_DIR, "1152", "courses.json"));
+for (const v of ["", "grading/", "prep/", "projects/"]) addDirRoute(`/1152/${v}`);
+for (const w of semester1152.courses[0].weeks) addDirRoute(`/1152/weeks/${w.n}/`);
+for (const c of semester1152.courses) if (!courses.some((x) => x.slug === c.slug)) addDirRoute(`/courses/${c.slug}/`);
+// 115-1 的首頁：換學期之後「/」換人，這裡要一直都在
+addDirRoute("/1151/");
+
 // lecture-series 課：talks.json 的每一場 + talks/ 轉址殼索引頁
 for (const c of courses) {
   if (!c || c.kind !== "lecture-series" || typeof c.slug !== "string" || typeof c.courseDir !== "string") continue;

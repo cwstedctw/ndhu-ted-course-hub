@@ -1,0 +1,1514 @@
+{
+ "$comment": "115-2 新版課程網的唯一資料檔（lib/s1152/ 讀它）。中文與兩門全英課的英文＝12/02 上傳教務系統的教學計畫；概論 AB 與演講課的英文是我們翻的參考譯文，以中文為準。正式課綱的字要改，先問陳文盛老師，教務系統那份也要一起改。演講課的講者與講題不在這裡，在 content/courses/11502-ai-future/talks.json。",
+ "semester": "115-2",
+ "semesterLabel": {
+  "zh": "115 學年度第 2 學期",
+  "en": "Spring 2027 (115-2)"
+ },
+ "site": {
+  "name": "NDHU TED Course Hub",
+  "teacher": {
+   "name": "陳文盛",
+   "nameEn": "Chen Wen-Sheng",
+   "title": "專案助理教授",
+   "office": "理工二館 C306",
+   "contact": "Microsoft Teams 發訊息（最快）",
+   "titleEn": "Project Assistant Professor",
+   "contactEn": "Message me on Microsoft Teams (fastest)"
+  },
+  "enrollUrl": "https://aa.ndhu.edu.tw/p/406-1004-120908,r4109.php",
+  "elearnUrl": "https://elearn4.ndhu.edu.tw/moodle/"
+ },
+ "calendar": {
+  "semesterStart": "2027-02-22",
+  "weekOne": {
+   "mon": "2027-02-22",
+   "fri": "2027-02-26"
+  },
+  "midtermWeek": 9,
+  "finalWeek": 17,
+  "lastClassDay": "2027-06-18",
+  "note": "停課週已寫在各課 weeks[].kind='noclass'；4/2 那堂另行補課"
+ },
+ "rooms": {
+  "理工二館 E403": {
+   "en": "E403, Science and Engineering Building II",
+   "zh": "理工二館"
+  },
+  "理工二館 ZT 講堂 C101": {
+   "en": "ZT Hall (C101), Science and Engineering Building II",
+   "zh": "理工二館 ZT 講堂"
+  },
+  "理工二館 C306": {
+   "en": "C306, Science and Engineering Building II",
+   "zh": "理工二館"
+  }
+ },
+ "talks": {
+  "courseSlug": "11502-ai-future",
+  "status": {
+   "講者確認後公布": "Speaker to be announced"
+  },
+  "topicsEn": {}
+ },
+ "worksEn": {
+  "1142-ai-intro-01.jpg": {
+   "group": "114-2 Section AA · Individual project",
+   "title": "WCMD: An MCP Server That Lets AI Operate Windows",
+   "summary": "Built their own MCP Server in a week with Roo Code and DeepSeek, letting an AI agent read the screen, recognise UI elements, and drive the mouse and keyboard on its own. The result is published openly on GitHub."
+  },
+  "1142-ai-intro-02.jpg": {
+   "group": "114-2 Section AA · Individual project",
+   "title": "A Feature-Story Website Built with an AI Agent: The Terroir of a Jar of Plum Wine",
+   "summary": "Fed 25 days of brewing journals, photos, and tasting notes to Codex, then had the AI read the files and write the pages—building from scratch the feature-story website that was due for another course, and actually putting it online with a public address."
+  },
+  "1142-ai-intro-03.jpg": {
+   "group": "114-2 Section AB · Individual project",
+   "title": "Gemini as a Thesis-Writing Assistant",
+   "summary": "Brought AI into their own real thesis research: thematic analysis of interview transcripts, translating and keeping track of English-language sources, and APA format checking—plus a one-week working schedule and a first-hand account of what held up and what did not."
+  },
+  "1142-ai-intro-04.jpg": {
+   "group": "114-2 Section AB · Individual project",
+   "title": "Smart Beverage-Shop Inventory Management and AI Forecasting System",
+   "summary": "Interviewed several real bubble-tea shops first, then used Claude to build an inventory and forecasting system from scratch in a week—a Python back end with a web front end—and finally read their own development experience back against theories of human–AI collaboration."
+  },
+  "1142-it-apply-01.jpg": {
+   "group": "114-2 Section AA · Final project",
+   "title": "MIRAGE PRISM: A Community Platform for Sharing FFXIV Glamours",
+   "summary": "A community website that actually went live: the front end is plain (vanilla) JavaScript calling XIVAPI, the database is Supabase, and AI helped write code, debug, and explain. Deployed on GitHub Pages."
+  },
+  "1142-it-apply-02.jpg": {
+   "group": "114-2 Section AA · Final project",
+   "title": "A Nail-Art Online Shop, from Zero to Live",
+   "summary": "Gave precise prompts step by step (exact color codes, a 3×3 product grid, a floating cart in the lower right) so AI generated the whole shop page, then deployed it to a free host with a public URL."
+  },
+  "1142-it-apply-03.jpg": {
+   "group": "114-2 Section AB · Final report",
+   "title": "An Interactive Social-Studies Teaching Platform",
+   "summary": "An interactive teaching website for social studies, built with a zero-dependency design. It runs locally on a .NET HttpListener server, and the finished site is publicly deployed on GitHub Pages."
+  },
+  "1142-it-apply-04.jpg": {
+   "group": "114-2 Section AB · Final report",
+   "title": "A Real-Time Taiwan Stock Dashboard",
+   "summary": "Split the work between two AI agents and built a Taiwan stock dashboard in five days, making their own design calls: rate-limiting API requests to avoid being blocked, storing data in localStorage, and redrawing only the last candle of the candlestick chart."
+  }
+ },
+ "courses": [
+  {
+   "slug": "11502-ai-intro-aa",
+   "courseKey": "ai-intro",
+   "name": "人工智慧概論",
+   "section": "AA",
+   "nameEn": "Introduction to Artificial Intelligence",
+   "weekday": 1,
+   "time": "09:10–12:00",
+   "room": "理工二館 E403",
+   "capacity": 40,
+   "emi": true,
+   "code": "GC__6753AA",
+   "systemId": "115204538",
+   "credits": 3,
+   "description": {
+    "zh": "人工智慧概論：動手做，也要會檢查\n這是給各科系學生的 AI 通識課，不需要程式背景。學生用 AI 做出真的東西，同時學會檢查 AI 給的結果。\n上半學期：請 AI 生圖並判斷好壞、用 AI 做一個網頁小工具並用 Git 與 GitHub 存版本、拿自己的例子訓練模型，以及讓 AI Agent 做一件小事、由你決定批准什麼。下半學期：看文件裡藏的指令怎麼把 AI 帶走、參加 Kaggle 資料競賽、看懂語言模型怎麼運作，最後自己訓練一個模型。\n帳號與工具：第 3 週上課前要備好四樣——GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、Antigravity（要用個人 Gmail，學校信箱不能用）；之後還會用到 Kaggle 這類免費帳號。課程會用到 Git 與命令列，課堂上一步一步帶。不需要付費方案。\n全學期沒有紙筆考試：期中專題（第 9 週）與期末專題（個人作品，第 15–16 週以英語上台當場示範），題目都自訂。\n本班全英語授課（EMI），所有任務、期限、評分標準與安全警語都提供繁體中文說明。",
+    "en": "Introduction to Artificial Intelligence: Learn AI by Making and Checking\nThis general-education course is for students from any major. No programming background is needed. You learn AI by using it to make real things and by checking what it gives you.\nIn the first half, you ask AI for images and judge the results, build a small web tool with AI and keep its versions with Git and GitHub, train a model with your own examples, and let an AI agent do a small task while you decide what to approve. In the second half, you see how hidden instructions in a file can mislead AI, join a data competition on Kaggle, learn how a language model works, and train a model yourself.\nAccounts and tools: before the Week 3 class, set up four things: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and Antigravity (it needs a personal Gmail; school accounts do not work). Later we also use free accounts such as Kaggle. You will use Git and the command line; we go through them step by step in class. No paid plan is needed.\nThere is no written exam: a midterm project (Week 9) and an individual final project with a live demo in English (Weeks 15-16), both on topics you choose.\nTaught in English (EMI). Tasks, deadlines, rubrics, and safety notices are also given in Traditional Chinese."
+   },
+   "weeks": [
+    {
+     "n": 1,
+     "date": "2027-02-22",
+     "kind": "class",
+     "title": {
+      "zh": "課程介紹與修課導覽",
+      "en": "Course Introduction & Orientation"
+     },
+     "body": {
+      "zh": "這門課怎麼上、17 週路線、配分與 AI 使用規則，也說明課前要備好的四樣帳號與工具。這是加退選截止前唯一一堂課，請當天確認自己的裝置與帳號。",
+      "en": "How the course runs, the 17-week plan, grading, and the rules for using AI. We also go through the four accounts and tools to set up before class. This is the only class before add/drop ends, so check your device and accounts today."
+     },
+     "remark": ""
+    },
+    {
+     "n": 2,
+     "date": "2027-03-01",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（和平紀念日補假）",
+      "en": "No class: Peace Memorial Day (make-up holiday)"
+     },
+     "body": {
+      "zh": "本週停課。請用這週把課前四樣辦好（GitHub 帳號、Student Pack、ChatGPT 桌面版、Antigravity）；卡住的，第 3 週帶裝置來現場一起處理。",
+      "en": "No class this week. Use the week to finish the four set-up items (GitHub account, Student Pack, ChatGPT desktop app, Antigravity). If you get stuck, bring your device to Week 3 and we will fix it together."
+     },
+     "remark": "No class／停課"
+    },
+    {
+     "n": 3,
+     "date": "2027-03-08",
+     "kind": "class",
+     "title": {
+      "zh": "提問、圖像與人的判斷",
+      "en": "Prompting, Images, and Human Judgment"
+     },
+     "body": {
+      "zh": "請 AI 生成一張圖，比較換個提示後哪裡不一樣，再自己決定採用、修改或拒絕，並說出理由。",
+      "en": "Ask AI to make an image, compare what changes when you change the prompt, then decide to adopt, revise, or reject it, and say why."
+     },
+     "remark": ""
+    },
+    {
+     "n": 4,
+     "date": "2027-03-15",
+     "kind": "class",
+     "title": {
+      "zh": "第一個網頁小工具與版本安全（Git／GitHub：commit、push、復原）",
+      "en": "Your First Web Tool and Version Safety (Git/GitHub: commit, push, restore)"
+     },
+     "body": {
+      "zh": "用 AI 做出一個網頁小工具，再用 Git 存下版本：提交、推送到 GitHub，改壞了也能回到上一版。",
+      "en": "Make a small web tool with AI, then save its versions with Git: commit, push to GitHub, and go back to an earlier version when something breaks."
+     },
+     "remark": ""
+    },
+    {
+     "n": 5,
+     "date": "2027-03-22",
+     "kind": "class",
+     "title": {
+      "zh": "用例子教 AI：資料、模型與預測",
+      "en": "Teaching AI by Example: Data, Models, and Predictions"
+     },
+     "body": {
+      "zh": "用 Teachable Machine 這類工具，拿自己準備的例子訓練一個分類模型，找出它判錯的例子，只改一個條件再重訓，看結果怎麼變。",
+      "en": "Use a tool like Teachable Machine to train a classifier with your own examples. Find a case it gets wrong, change only one thing, retrain, and see what changes."
+     },
+     "remark": ""
+    },
+    {
+     "n": 6,
+     "date": "2027-03-29",
+     "kind": "class",
+     "title": {
+      "zh": "讓 AI Agent 幫你完成一件小事",
+      "en": "Let an AI Agent Do a Small Task for You"
+     },
+     "body": {
+      "zh": "請 AI Agent 動手做一件校園小事。它動手前，先看懂它打算做什麼，再決定批准或拒絕；做完自己檢查成果。",
+      "en": "An AI agent takes on a small campus task. Before it acts, read what it plans to do and decide to approve or reject it. Then check the result yourself."
+     },
+     "remark": ""
+    },
+    {
+     "n": 7,
+     "date": "2027-04-05",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（民族掃墓節）",
+      "en": "No class: Tomb Sweeping Day"
+     },
+     "body": {
+      "zh": "本週停課（民族掃墓節）。",
+      "en": "No class this week (national holiday)."
+     },
+     "remark": "No class／停課"
+    },
+    {
+     "n": 8,
+     "date": "2027-04-12",
+     "kind": "class",
+     "title": {
+      "zh": "帶一個 AI 小隊：一個目標、一個小隊、一支預告片",
+      "en": "Lead an AI Team: One Goal, One Team, One Trailer"
+     },
+     "body": {
+      "zh": "讓兩個 AI 分工接力，一個帶隊、一個執行，合寫腳本、做出一支約 30 秒的預告片，內容與來源由你把關。課堂最後說明期中專題。",
+      "en": "Two AIs work as a team: one leads, one does the work. Together they write a script and make a trailer of about 30 seconds, while you check the content and sources. The midterm project is explained at the end of class."
+     },
+     "remark": ""
+    },
+    {
+     "n": 9,
+     "date": "2027-04-19",
+     "kind": "midterm",
+     "title": {
+      "zh": "期中專題發表（30%）",
+      "en": "Midterm Project Presentations (30%)"
+     },
+     "body": {
+      "zh": "期中評量，占 30%。題目自訂：用 AI 做出一件能分享給別人的東西，在課堂上發表。繳交內容與評分標準於 e學苑公告。",
+      "en": "Midterm, 30%. You choose the topic: use AI to make one thing you can share with others, and present it in class. What to submit and the rubric are announced on e-Learning."
+     },
+     "remark": "Midterm"
+    },
+    {
+     "n": 10,
+     "date": "2027-04-26",
+     "kind": "class",
+     "title": {
+      "zh": "看不見的指令：文件裡藏的指令與 AI 的弱點",
+      "en": "The Invisible Instruction Game: Hidden Instructions and AI's Weak Spots"
+     },
+     "body": {
+      "zh": "請 AI 處理一份藏了看不見指令的文件，看它怎麼被帶走；學會在相信 AI 的結果之前，先回頭查來源。",
+      "en": "Ask AI to work on a file that hides an instruction you cannot see, and watch how it gets led off track. Learn to check sources before you trust what AI gives you."
+     },
+     "remark": ""
+    },
+    {
+     "n": 11,
+     "date": "2027-05-03",
+     "kind": "class",
+     "title": {
+      "zh": "排行榜遊戲：資料故事與第一次參加資料競賽",
+      "en": "The Leaderboard Game: Data Stories and Your First Data Competition"
+     },
+     "body": {
+      "zh": "全班用 AI 打一場小小的預測比賽，看公開排行榜和隱藏排行榜為什麼不一樣、回頭查 AI 用了哪些資料；接著用命令列參加 Kaggle 的公開比賽。",
+      "en": "The class plays a small prediction game with AI, sees why the public and hidden leaderboards differ, and checks what data AI used. Then you join a public Kaggle competition from the command line."
+     },
+     "remark": ""
+    },
+    {
+     "n": 12,
+     "date": "2027-05-10",
+     "kind": "class",
+     "title": {
+      "zh": "語言模型怎麼運作",
+      "en": "How Language Models Work"
+     },
+     "body": {
+      "zh": "跟著官方互動導覽一步一步看：語言模型怎麼把文字切成詞元、怎麼預測下一個詞元，再到 Colab 自己跑一次。",
+      "en": "Follow an official interactive guide step by step: how a language model splits text into tokens and predicts what comes next. Then run it yourself in Colab."
+     },
+     "remark": ""
+    },
+    {
+     "n": 13,
+     "date": "2027-05-17",
+     "kind": "class",
+     "title": {
+      "zh": "從一條規則到一個模型：自己訓練一個模型",
+      "en": "From One Rule to a Model: Train Your Own Model"
+     },
+     "body": {
+      "zh": "從一條人寫的規則出發，到讓電腦自己從資料找規則：認識決策樹、過度擬合與交叉驗證，自己訓練一個模型、把結果交上 Kaggle。",
+      "en": "Start from one rule written by a person, then let the computer find rules in the data: decision trees, overfitting, and cross-validation. Train a model and submit it to Kaggle."
+     },
+     "remark": ""
+    },
+    {
+     "n": 14,
+     "date": "2027-05-24",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題開題與製作",
+      "en": "Final Project Kick-off and Work Session"
+     },
+     "body": {
+      "zh": "說明期末專題規則。期末專題是個人作品：每人訂好題目，想清楚做給誰用、哪些交給 AI、哪些自己把關，課堂上開始動手，帶著問題來討論。",
+      "en": "The final project rules are explained. The final project is individual work: choose your topic, decide who it is for, which parts AI does and which parts you check, and start building in class. Bring your questions."
+     },
+     "remark": ""
+    },
+    {
+     "n": 15,
+     "date": "2027-05-31",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題發表（一）",
+      "en": "Final Project Presentations (1)"
+     },
+     "body": {
+      "zh": "一部分同學上台發表期末專題並當場示範，其餘同學第 16 週發表。本班以英語發表。上台順序於課堂及 e學苑公告。",
+      "en": "Some students present their final projects with a live demo this week; the others present in Week 16. Presentations are in English. The order is announced in class and on e-Learning."
+     },
+     "remark": ""
+    },
+    {
+     "n": 16,
+     "date": "2027-06-07",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題發表（二）",
+      "en": "Final Project Presentations (2)"
+     },
+     "body": {
+      "zh": "其餘同學上台發表期末專題並當場示範。",
+      "en": "The remaining students present their final projects with a live demo."
+     },
+     "remark": ""
+    },
+    {
+     "n": 17,
+     "date": "2027-06-14",
+     "kind": "final",
+     "title": {
+      "zh": "成績確認與課程總結",
+      "en": "Grade Confirmation and Course Wrap-up"
+     },
+     "body": {
+      "zh": "期末評量週。確認學期成績，回顧這學期。期末專題（占 40%）已於第 15–16 週發表。",
+      "en": "Final assessment week. We confirm your semester grade and look back on the semester. The final project (40%) is presented in Weeks 15-16."
+     },
+     "remark": "Final"
+    }
+   ],
+   "grading": [
+    {
+     "key": "general",
+     "pct": 10,
+     "label": {
+      "zh": "平時成績",
+      "en": "Participation"
+     },
+     "meaning": {
+      "zh": "出缺席與課堂參與",
+      "en": "Attendance & participation"
+     }
+    },
+    {
+     "key": "homework",
+     "pct": 20,
+     "label": {
+      "zh": "作業成績",
+      "en": "Assignments"
+     },
+     "meaning": {
+      "zh": "作業（依進度安排）",
+      "en": "Assignments as scheduled"
+     }
+    },
+    {
+     "key": "midterm",
+     "pct": 30,
+     "label": {
+      "zh": "期中",
+      "en": "Midterm"
+     },
+     "meaning": {
+      "zh": "期中專題（第 9 週發表）",
+      "en": "Midterm project (Week 9)"
+     }
+    },
+    {
+     "key": "final",
+     "pct": 40,
+     "label": {
+      "zh": "期末",
+      "en": "Final"
+     },
+     "meaning": {
+      "zh": "期末專題（個人作品，第 15–16 週上台示範）",
+      "en": "Final project, live demo (Weeks 15–16)"
+     }
+    }
+   ],
+   "gradingNote": {
+    "emi": true,
+    "raw": "No written exam this semester. The \"Midterm Exam\" field (30%) is the midterm project, presented in class in Week 9. The \"Final Exam\" field (40%) is the final project: individual work; everyone presents in English and gives a live demo in Weeks 15-16. Grades are confirmed in Week 17. You choose the topic for both projects. What to submit, the rubric, and detailed weightings are announced in class and on e-Learning when each project is released. General performance (10%) is based on attendance and in-class participation records. Assignments (20%) follow the actual teaching progress and materials; not every week has an assignment, and their content and submission method are announced in class and on e-Learning.\nYou may use AI for assignments and projects, but you must be able to explain how you worked with AI and what you checked, and explain your own work. Do not give AI personal data, other people's work, or media you have no right to use. Using more tools or a paid plan earns no extra marks. If a pre-course account cannot be set up because of the provider's rules (age, account type, review), it does not affect your grade, but tell the instructor as soon as possible. The \"final exam week\" shown by the system is a fixed form label; this course has no written exam.\n全學期不舉行紙筆考試。系統配分表的「期中考成績」欄（30%）即期中專題，第 9 週課堂發表；「期末考成績」欄（40%）即期末專題：個人作品，第 15–16 週每人以英語上台發表並當場示範；第 17 週確認成績。兩個專題題目都自訂；繳交內容、評分標準與細部權重，於題目發布時在課堂及 e學苑公告。平時成績 10% 依出缺席與課堂參與紀錄計算。作業成績 20% 依教學進度與教材安排，不預設每週都有作業，內容與繳交方式於課堂及 e學苑公告。\n作業與專題可以用 AI，但要能說明你怎麼跟 AI 一起做、檢查過什麼，交出去的東西要能自己解釋。不要把個資、別人的作品或沒有授權的素材交給 AI。用了幾種工具、有沒有付費方案，本身不加分。課前帳號如果因為對方的條件（年齡、帳號種類、審核）辦不成，不影響成績，但請儘早告訴老師。系統顯示之「期末考試週」為表單固定標籤，本課無紙筆考試。"
+   },
+   "textbook": {
+    "emi": true,
+    "raw": "No textbook purchase is required. Weekly materials and assignments are posted on e-Learning and the course website.\nOfficial reference sources (read for concepts and examples, not as brand answers):\n1. Anthropic, AI Fluency Framework and AI Fluency for Students (CC BY-NC-SA 4.0) - https://academy.claude.com/all\n2. OpenAI, Review sensitive Codex actions: human approval, untrusted instructions, boundaries - https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration\n3. Google, How LLMs work (with Gemma 4), interactive guide - https://gemma.ai/learn/how-llms-work/\n4. Google, Teachable Machine - https://teachablemachine.withgoogle.com/\n5. Kaggle, Spaceship Titanic (getting-started competition) - https://www.kaggle.com/competitions/spaceship-titanic\nExternal courses are optional extensions only: no certificate, badge, or account screenshot is collected or graded. Product names in this course are examples and may be replaced.\n不需要購買教科書。每週教材與作業公告在 e學苑與課程網。官方參考來源共五筆（網址同上），只當概念與案例，不是指定品牌答案。外部課程一律只是延伸學習：不收證書、不收徽章、不收帳號截圖、不計分。課程裡的產品名稱都只是例子，可能更換。"
+   },
+   "links": {
+    "emi": true,
+    "raw": "Course website (course information; the 115-2 course page will be added here): https://cwstedctw.github.io/ndhu-ted-course-hub/\nWeekly materials and assignments: e-Learning.\n課程網（課程資訊；115-2 課程頁建好後放在這裡）：https://cwstedctw.github.io/ndhu-ted-course-hub/\n每週教材與作業：e學苑。"
+   },
+   "bringAndRules": {
+    "emi": true,
+    "raw": "Bring a laptop if you can. You may also use the classroom computers, but they reset every time they restart, so push your work to GitHub or save it to the cloud. Set up four things before the Week 3 class: a GitHub account, the GitHub Student Developer Pack (apply with your NDHU email; review takes time, so apply early), the ChatGPT desktop app, and Antigravity (needs a personal Gmail). Steps are posted on e-Learning. AI tools change fast, so the instructor may switch to similar tools when needed. Students may use AI for learning and creation, but must be able to explain their own process, verify outputs, and follow academic integrity, privacy, and copyright rules.\n建議自備筆記型電腦；也可以用教室電腦，但教室電腦每次重開機都會還原，作品要推上 GitHub 或存到雲端。第 3 週上課前要備好四樣：GitHub 帳號、GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）、ChatGPT 桌面版、Antigravity（要用個人 Gmail）；步驟公告在 e學苑。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可以用 AI 協助學習與創作，但要能說明自己的操作流程、驗證輸出結果，並遵守學術誠信、隱私與著作權規範。"
+   },
+   "dayZh": "週一",
+   "periodsOnly": "4–6",
+   "prep": {
+    "dueWeek": 3,
+    "items": [
+     {
+      "zh": "GitHub 帳號",
+      "en": "A GitHub account"
+     },
+     {
+      "zh": "GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）",
+      "en": "GitHub Student Developer Pack (apply with your NDHU email; review takes time)"
+     },
+     {
+      "zh": "ChatGPT 桌面版",
+      "en": "The ChatGPT desktop app"
+     },
+     {
+      "zh": "Antigravity（要用個人 Gmail，學校帳號不行）",
+      "en": "Antigravity (needs a personal Gmail, not your school account)"
+     }
+    ],
+    "where": {
+     "zh": "步驟公告在 e學苑",
+     "en": "Steps are posted on e-Learning"
+    }
+   },
+   "short": "Intro to AI AA",
+   "mapShort": "Intro AA",
+   "tagline": {
+    "en": "Hands-on in class: make with AI, then check it",
+    "zh": "課堂動手：用 AI 做出來，再查它對不對"
+   }
+  },
+  {
+   "slug": "11502-ai-intro-ab",
+   "courseKey": "ai-intro",
+   "name": "人工智慧概論",
+   "section": "AB",
+   "nameEn": "Introduction to Artificial Intelligence",
+   "weekday": 1,
+   "time": "13:10–16:00",
+   "room": "理工二館 E403",
+   "capacity": 40,
+   "emi": false,
+   "code": "GC__6753AB",
+   "systemId": "115244857",
+   "credits": 3,
+   "description": {
+    "zh": "人工智慧概論：動手做，也要會檢查\n這是給各科系學生的 AI 通識課，不需要程式背景。學生用 AI 做出真的東西，同時學會檢查 AI 給的結果。\n上半學期：請 AI 生圖並判斷好壞、用 AI 做一個網頁小工具並用版本控制（Git）與 GitHub 存版本、拿自己的例子訓練模型，以及讓 AI 代理（AI Agent）做一件小事、由你決定批准什麼。下半學期：看文件裡藏的指令怎麼把 AI 帶走、參加 Kaggle 資料競賽、一步一步看懂語言模型（language model）怎麼運作，最後自己訓練一個模型。\n帳號與工具：第 3 週上課前要備好四樣——GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、Antigravity（要用個人 Gmail，學校信箱不能用）；之後還會用到 Kaggle 這類免費帳號。課程會用到 Git 與命令列（command line），課堂上一步一步帶。不需要付費方案。\n全學期沒有紙筆考試：期中專題（第 9 週）與期末專題（個人作品，第 15–16 週上台當場示範），題目都自訂。\n本班中文授課，關鍵技術名詞附英文。",
+    "en": "Introduction to Artificial Intelligence: Learn AI by Making and Checking\nThis general-education course is for students from any major. No programming background is needed. You learn AI by using it to make real things and by checking what it gives you.\nIn the first half, you ask AI for images and judge the results, build a small web tool with AI and keep its versions with Git (version control) and GitHub, train a model with your own examples, and let an AI agent do a small task while you decide what to approve. In the second half, you see how hidden instructions in a file can mislead AI, join a data competition on Kaggle, learn step by step how a language model works, and train a model yourself.\nAccounts and tools: before the Week 3 class, set up four things: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and Antigravity (it needs a personal Gmail; school accounts do not work). Later we also use free accounts such as Kaggle. You will use Git and the command line; we go through them step by step in class. No paid plan is needed.\nThere is no written exam: a midterm project (Week 9) and an individual final project with a live demo (Weeks 15-16), both on topics you choose.\nTaught in Chinese; key technical terms are also given in English."
+   },
+   "weeks": [
+    {
+     "n": 1,
+     "date": "2027-02-22",
+     "kind": "class",
+     "title": {
+      "zh": "課程介紹與修課導覽",
+      "en": "Course Introduction & Orientation"
+     },
+     "body": {
+      "zh": "這門課怎麼上、17 週路線、配分與 AI 使用規則，也說明課前要備好的四樣帳號與工具。這是加退選截止前唯一一堂課，請當天確認自己的裝置與帳號。",
+      "en": "How the course runs, the 17-week plan, grading, and the rules for using AI. We also go through the four accounts and tools to set up before class. This is the only class before add/drop ends, so check your device and accounts today."
+     },
+     "remark": ""
+    },
+    {
+     "n": 2,
+     "date": "2027-03-01",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（和平紀念日補假）",
+      "en": "No class: Peace Memorial Day (make-up holiday)"
+     },
+     "body": {
+      "zh": "本週停課。請用這週把課前四樣辦好（GitHub 帳號、Student Pack、ChatGPT 桌面版、Antigravity）；卡住的，第 3 週帶裝置來現場一起處理。",
+      "en": "No class this week. Use the week to finish the four set-up items (GitHub account, Student Pack, ChatGPT desktop app, Antigravity). If you get stuck, bring your device to Week 3 and we will fix it together."
+     },
+     "remark": "停課"
+    },
+    {
+     "n": 3,
+     "date": "2027-03-08",
+     "kind": "class",
+     "title": {
+      "zh": "提問、圖像與人的判斷",
+      "en": "Prompting, Images, and Human Judgment"
+     },
+     "body": {
+      "zh": "請 AI 生成一張圖，比較換個提示（prompt）後哪裡不一樣，再自己決定採用、修改或拒絕，並說出理由。",
+      "en": "Ask AI to make an image, compare what changes when you change the prompt, then decide to adopt, revise, or reject it, and say why."
+     },
+     "remark": ""
+    },
+    {
+     "n": 4,
+     "date": "2027-03-15",
+     "kind": "class",
+     "title": {
+      "zh": "第一個網頁小工具與版本安全（Git／GitHub：commit、push、復原）",
+      "en": "Your First Web Tool and Version Safety (Git/GitHub: commit, push, restore)"
+     },
+     "body": {
+      "zh": "用 AI 做出一個網頁小工具，再用版本控制（Git）存下版本：提交（commit）、推送（push）到 GitHub，改壞了也能回到上一版。",
+      "en": "Make a small web tool with AI, then save its versions with Git (version control): commit, push to GitHub, and go back to an earlier version when something breaks."
+     },
+     "remark": ""
+    },
+    {
+     "n": 5,
+     "date": "2027-03-22",
+     "kind": "class",
+     "title": {
+      "zh": "用例子教 AI：資料、模型與預測",
+      "en": "Teaching AI by Example: Data, Models, and Predictions"
+     },
+     "body": {
+      "zh": "用 Teachable Machine 這類工具，拿自己準備的例子訓練一個分類模型（classifier），找出它判錯的例子，只改一個條件再重訓，看結果怎麼變。",
+      "en": "Use a tool like Teachable Machine to train a classifier with your own examples. Find a case it gets wrong, change only one thing, retrain, and see what changes."
+     },
+     "remark": ""
+    },
+    {
+     "n": 6,
+     "date": "2027-03-29",
+     "kind": "class",
+     "title": {
+      "zh": "讓 AI Agent 幫你完成一件小事",
+      "en": "Let an AI Agent Do a Small Task for You"
+     },
+     "body": {
+      "zh": "請 AI 代理（AI Agent）動手做一件校園小事。它動手前，先看懂它打算做什麼，再決定批准或拒絕；做完自己檢查成果。",
+      "en": "An AI agent takes on a small campus task. Before it acts, read what it plans to do and decide to approve or reject it. Then check the result yourself."
+     },
+     "remark": ""
+    },
+    {
+     "n": 7,
+     "date": "2027-04-05",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（民族掃墓節）",
+      "en": "No class: Tomb Sweeping Day"
+     },
+     "body": {
+      "zh": "本週停課（民族掃墓節）。",
+      "en": "No class this week (national holiday)."
+     },
+     "remark": "停課"
+    },
+    {
+     "n": 8,
+     "date": "2027-04-12",
+     "kind": "class",
+     "title": {
+      "zh": "帶一個 AI 小隊：一個目標、一個小隊、一支預告片",
+      "en": "Lead an AI Team: One Goal, One Team, One Trailer"
+     },
+     "body": {
+      "zh": "讓兩個 AI 分工接力，一個帶隊、一個執行，合寫腳本、做出一支約 30 秒的預告片，內容與來源由你把關。課堂最後說明期中專題。",
+      "en": "Two AIs work as a team: one leads, one does the work. Together they write a script and make a trailer of about 30 seconds, while you check the content and sources. The midterm project is explained at the end of class."
+     },
+     "remark": ""
+    },
+    {
+     "n": 9,
+     "date": "2027-04-19",
+     "kind": "midterm",
+     "title": {
+      "zh": "期中專題發表（30%）",
+      "en": "Midterm Project Presentations (30%)"
+     },
+     "body": {
+      "zh": "期中評量，占 30%。題目自訂：用 AI 做出一件能分享給別人的東西，在課堂上發表。繳交內容與評分標準於 e學苑公告。",
+      "en": "Midterm, 30%. You choose the topic: use AI to make one thing you can share with others, and present it in class. What to submit and the rubric are announced on e-Learning."
+     },
+     "remark": "Midterm"
+    },
+    {
+     "n": 10,
+     "date": "2027-04-26",
+     "kind": "class",
+     "title": {
+      "zh": "看不見的指令：文件裡藏的指令與 AI 的弱點",
+      "en": "The Invisible Instruction Game: Hidden Instructions and AI's Weak Spots"
+     },
+     "body": {
+      "zh": "請 AI 處理一份藏了看不見指令的文件，看它怎麼被帶走（提示注入，prompt injection）；學會在相信 AI 的結果之前，先回頭查來源。",
+      "en": "Ask AI to work on a file that hides an instruction you cannot see, and watch how it gets led off track (prompt injection). Learn to check sources before you trust what AI gives you."
+     },
+     "remark": ""
+    },
+    {
+     "n": 11,
+     "date": "2027-05-03",
+     "kind": "class",
+     "title": {
+      "zh": "排行榜遊戲：資料故事與第一次參加資料競賽",
+      "en": "The Leaderboard Game: Data Stories and Your First Data Competition"
+     },
+     "body": {
+      "zh": "全班用 AI 打一場小小的預測比賽，看公開排行榜和隱藏排行榜（leaderboard）為什麼不一樣、回頭查 AI 用了哪些資料；接著用命令列（command line）參加 Kaggle 的公開比賽。",
+      "en": "The class plays a small prediction game with AI, sees why the public and hidden leaderboards differ, and checks what data AI used. Then you join a public Kaggle competition from the command line."
+     },
+     "remark": ""
+    },
+    {
+     "n": 12,
+     "date": "2027-05-10",
+     "kind": "class",
+     "title": {
+      "zh": "語言模型怎麼運作",
+      "en": "How Language Models Work"
+     },
+     "body": {
+      "zh": "跟著官方互動導覽一步一步看：語言模型（language model）怎麼把文字切成詞元（token）、怎麼預測下一個詞元，再到 Colab 自己跑一次。",
+      "en": "Follow an official interactive guide step by step: how a language model splits text into tokens and predicts the next token. Then run it yourself in Colab."
+     },
+     "remark": ""
+    },
+    {
+     "n": 13,
+     "date": "2027-05-17",
+     "kind": "class",
+     "title": {
+      "zh": "從一條規則到一個模型：自己訓練一個模型",
+      "en": "From One Rule to a Model: Train Your Own Model"
+     },
+     "body": {
+      "zh": "從一條人寫的規則出發，到讓電腦自己從資料找規則：認識決策樹（decision tree）、過度擬合（overfitting）與交叉驗證（cross-validation），自己訓練一個模型、把結果交上 Kaggle。",
+      "en": "Start from one rule written by a person, then let the computer find rules in the data: decision trees, overfitting, and cross-validation. Train a model yourself and submit the result to Kaggle."
+     },
+     "remark": ""
+    },
+    {
+     "n": 14,
+     "date": "2027-05-24",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題開題與製作",
+      "en": "Final Project Kick-off and Work Session"
+     },
+     "body": {
+      "zh": "說明期末專題規則。期末專題是個人作品：每人訂好題目，想清楚做給誰用、哪些交給 AI、哪些自己把關，課堂上開始動手，帶著問題來討論。",
+      "en": "The final project rules are explained. The final project is individual work: choose your topic, decide who it is for, which parts AI does and which parts you check, and start building in class. Bring your questions."
+     },
+     "remark": ""
+    },
+    {
+     "n": 15,
+     "date": "2027-05-31",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題發表（一）",
+      "en": "Final Project Presentations (1)"
+     },
+     "body": {
+      "zh": "一部分同學上台發表期末專題並當場示範，其餘同學第 16 週發表。上台順序於課堂及 e學苑公告。",
+      "en": "Some students present their final projects with a live demo this week; the others present in Week 16. The order is announced in class and on e-Learning."
+     },
+     "remark": ""
+    },
+    {
+     "n": 16,
+     "date": "2027-06-07",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題發表（二）",
+      "en": "Final Project Presentations (2)"
+     },
+     "body": {
+      "zh": "其餘同學上台發表期末專題並當場示範。",
+      "en": "The remaining students present their final projects with a live demo."
+     },
+     "remark": ""
+    },
+    {
+     "n": 17,
+     "date": "2027-06-14",
+     "kind": "final",
+     "title": {
+      "zh": "成績確認與課程總結",
+      "en": "Grade Confirmation and Course Wrap-up"
+     },
+     "body": {
+      "zh": "期末評量週。確認學期成績，回顧這學期。期末專題（占 40%）已於第 15–16 週發表。",
+      "en": "Final assessment week. We confirm your semester grade and look back on the semester. The final project (40%) is presented in Weeks 15-16."
+     },
+     "remark": "Final"
+    }
+   ],
+   "grading": [
+    {
+     "key": "general",
+     "pct": 10,
+     "label": {
+      "zh": "平時成績",
+      "en": "Participation"
+     },
+     "meaning": {
+      "zh": "出缺席與課堂參與",
+      "en": "Attendance & participation"
+     }
+    },
+    {
+     "key": "homework",
+     "pct": 20,
+     "label": {
+      "zh": "作業成績",
+      "en": "Assignments"
+     },
+     "meaning": {
+      "zh": "作業（依進度安排）",
+      "en": "Assignments as scheduled"
+     }
+    },
+    {
+     "key": "midterm",
+     "pct": 30,
+     "label": {
+      "zh": "期中",
+      "en": "Midterm"
+     },
+     "meaning": {
+      "zh": "期中專題（第 9 週發表）",
+      "en": "Midterm project (Week 9)"
+     }
+    },
+    {
+     "key": "final",
+     "pct": 40,
+     "label": {
+      "zh": "期末",
+      "en": "Final"
+     },
+     "meaning": {
+      "zh": "期末專題（個人作品，第 15–16 週上台示範）",
+      "en": "Final project, live demo (Weeks 15–16)"
+     }
+    }
+   ],
+   "gradingNote": {
+    "emi": false,
+    "zh": "全學期不舉行紙筆考試。系統配分表的「期中考成績」欄（30%）即期中專題，第 9 週課堂發表；「期末考成績」欄（40%）即期末專題：個人作品，第 15–16 週每人上台發表並當場示範；第 17 週確認成績。兩個專題題目都自訂；繳交內容、評分標準與細部權重，於題目發布時在課堂及 e學苑公告。平時成績 10% 依出缺席與課堂參與紀錄計算。作業成績 20% 依教學進度與教材安排，不預設每週都有作業，內容與繳交方式於課堂及 e學苑公告。\n作業與專題可以用 AI，但要能說明你怎麼跟 AI 一起做、檢查過什麼，交出去的東西要能自己解釋。不要把個資、別人的作品或沒有授權的素材交給 AI。用了幾種工具、有沒有付費方案，本身不加分。課前帳號如果因為對方的條件（年齡、帳號種類、審核）辦不成，不影響成績，但請儘早告訴老師。系統顯示之「期末考試週」為表單固定標籤，本課無紙筆考試。",
+    "en": "No written exam this semester. The \"Midterm Exam\" field (30%) is the midterm project, presented in class in Week 9. The \"Final Exam\" field (40%) is the final project: individual work; everyone presents and gives a live demo in Weeks 15-16. Grades are confirmed in Week 17. You choose the topic for both projects. What to submit, the rubric, and detailed weightings are announced in class and on e-Learning when each project is released. General performance (10%) is based on attendance and in-class participation records. Assignments (20%) follow the actual teaching progress and materials; not every week has an assignment, and their content and submission method are announced in class and on e-Learning.\nYou may use AI for assignments and projects, but you must be able to explain how you worked with AI and what you checked, and explain your own work. Do not give AI personal data, other people's work, or media you have no right to use. Using more tools or a paid plan earns no extra marks. If a pre-course account cannot be set up because of the provider's rules (age, account type, review), it does not affect your grade, but tell the instructor as soon as possible. The \"final exam week\" shown by the system is a fixed form label; this course has no written exam."
+   },
+   "textbook": {
+    "emi": false,
+    "zh": "不需要購買教科書。每週教材與作業公告在 e學苑與課程網。\n官方參考來源（只當概念與案例，不是指定品牌答案）：\n1. Anthropic，AI Fluency Framework 與 AI Fluency for Students（CC BY-NC-SA 4.0）— https://academy.claude.com/all\n2. OpenAI，Review sensitive Codex actions：人的批准、不可信的指令、邊界 — https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration\n3. Google，How LLMs work (with Gemma 4) 互動導覽 — https://gemma.ai/learn/how-llms-work/\n4. Google，Teachable Machine — https://teachablemachine.withgoogle.com/\n5. Kaggle，Spaceship Titanic（入門比賽）— https://www.kaggle.com/competitions/spaceship-titanic\n外部課程一律只是延伸學習：不收證書、不收徽章、不收帳號截圖、不計分。課程裡的產品名稱都只是例子，可能更換。",
+    "en": "No textbook purchase is required. Weekly materials and assignments are posted on e-Learning and the course website.\nOfficial reference sources (read for concepts and examples, not as brand answers):\n1. Anthropic, AI Fluency Framework and AI Fluency for Students (CC BY-NC-SA 4.0) - https://academy.claude.com/all\n2. OpenAI, Review sensitive Codex actions: human approval, untrusted instructions, boundaries - https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration\n3. Google, How LLMs work (with Gemma 4), interactive guide - https://gemma.ai/learn/how-llms-work/\n4. Google, Teachable Machine - https://teachablemachine.withgoogle.com/\n5. Kaggle, Spaceship Titanic (getting-started competition) - https://www.kaggle.com/competitions/spaceship-titanic\nExternal courses are optional extensions only: no certificate, badge, or account screenshot is collected or graded. Product names in this course are examples and may be replaced."
+   },
+   "links": {
+    "emi": false,
+    "zh": "課程網（課程資訊；115-2 課程頁建好後放在這裡）：https://cwstedctw.github.io/ndhu-ted-course-hub/\n每週教材與作業：e學苑。",
+    "en": "Course website (course information; the 115-2 course page will be added here): https://cwstedctw.github.io/ndhu-ted-course-hub/\nWeekly materials and assignments: e-Learning."
+   },
+   "bringAndRules": {
+    "emi": false,
+    "zh": "建議自備筆記型電腦；也可以用教室電腦，但教室電腦每次重開機都會還原，作品要推上 GitHub 或存到雲端。第 3 週上課前要備好四樣：GitHub 帳號、GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）、ChatGPT 桌面版、Antigravity（要用個人 Gmail）；步驟公告在 e學苑。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可以用 AI 協助學習與創作，但要能說明自己的操作流程、驗證輸出結果，並遵守學術誠信、隱私與著作權規範。",
+    "en": "Bring a laptop if you can. You may also use the classroom computers, but they reset every time they restart, so push your work to GitHub or save it to the cloud. Set up four things before the Week 3 class: a GitHub account, the GitHub Student Developer Pack (apply with your NDHU email; review takes time, so apply early), the ChatGPT desktop app, and Antigravity (needs a personal Gmail). Steps are posted on e-Learning. AI tools change fast, so the instructor may switch to similar tools when needed. Students may use AI for learning and creation, but must be able to explain their own process, verify outputs, and follow academic integrity, privacy, and copyright rules."
+   },
+   "dayZh": "週一",
+   "periodsOnly": "8–10",
+   "prep": {
+    "dueWeek": 3,
+    "items": [
+     {
+      "zh": "GitHub 帳號",
+      "en": "A GitHub account"
+     },
+     {
+      "zh": "GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）",
+      "en": "GitHub Student Developer Pack (apply with your NDHU email; review takes time)"
+     },
+     {
+      "zh": "ChatGPT 桌面版",
+      "en": "The ChatGPT desktop app"
+     },
+     {
+      "zh": "Antigravity（要用個人 Gmail，學校帳號不行）",
+      "en": "Antigravity (needs a personal Gmail, not your school account)"
+     }
+    ],
+    "where": {
+     "zh": "步驟公告在 e學苑",
+     "en": "Steps are posted on e-Learning"
+    }
+   },
+   "short": "Intro to AI AB",
+   "mapShort": "Intro AB",
+   "tagline": {
+    "zh": "課堂動手：用 AI 做出來，再查它對不對",
+    "en": "Hands-on in class: make with AI, then check it"
+   }
+  },
+  {
+   "slug": "11502-it-apply",
+   "courseKey": "it-apply",
+   "name": "資訊科技與應用",
+   "section": null,
+   "nameEn": "Information Technology and its Applications",
+   "weekday": 1,
+   "time": "16:10–18:00",
+   "room": "理工二館 E403",
+   "capacity": 40,
+   "emi": true,
+   "code": "GC__14800",
+   "systemId": "115247245",
+   "credits": 2,
+   "description": {
+    "zh": "資訊科技與應用：運用 AI 的大學數位工作流程\n大學四年你會卡的那些事，用科技解得掉嗎？本課程給各系學生修，不需要資訊背景。不用工具名當入口，用大學生真的會遇到的事當入口：分不出哪個才是最新版、圖表一換順序圖號就全錯、被問「這句哪來的」答不出來、試算表加總算錯、參考文獻沒人查得到。\n課程採問題導向學習（PBL），題目多半自己選，整門課走一條線：文件、來源、資料、報告。上半學期建好有版本紀錄的 repo、排出正式格式的報告、用 AI 做研究報告並回頭查來源、把亂七八糟的表整理成一張看得懂的圖；期中專題用台灣開放資料回答你自己的問題。下半學期做一篇有圖、有引用的小論文：來源導向閱讀、LaTeX、文獻管理與畫圖，先用手做一遍，再讓 AI agent 用同一套工具做；期末專題題目自訂，每人上台當場示範。\nAI 幫你查、寫初稿；來源、數字與圖由你把關。\n全學期不舉行紙筆考試。實際使用的工具與各週安排，依當學期的技術現況與教學進度調整；逐週規劃見進度表。\n本班全英語授課（EMI），所有任務、期限、評分標準與安全警語均提供繁體中文支援。",
+    "en": "Information Technology and its Applications: AI-powered Digital Workflows for University Work\n\nCan technology fix the things that trip you up through four years of university? For students from any department; no IT background needed. It starts from real problems, not tool names: which file is the latest version, figure numbers that break, a sentence with no source, wrong spreadsheet totals, and references nobody can check.\n\nThe course uses problem-based learning (PBL) on topics you choose, along one line: documents, sources, data, and reports. First half: a version-controlled repository, a formal report, an AI research report checked against its sources, and a clear chart from messy tables. The midterm project answers your own question with Taiwan's open data. Second half: a short paper with figures and citations, using source-grounded reading, LaTeX, reference management, and figures, first by hand, then with an AI agent running the same tools. For the final project, every student demonstrates their own topic live.\n\nAI searches and drafts; you check the sources, numbers, and figures.\n\nThere is no written exam. Tools and weekly plans may change with technology and teaching progress.\n\nTaught in English (EMI); Traditional Chinese support is provided for all tasks, deadlines, rubrics, and safety notices."
+   },
+   "weeks": [
+    {
+     "n": 1,
+     "date": "2027-02-22",
+     "kind": "class",
+     "title": {
+      "zh": "課程介紹與修課導覽",
+      "en": "Course Introduction & Orientation"
+     },
+     "body": {
+      "zh": "整學期怎麼走、成績怎麼算、AI 用到什麼程度、課前要備好的四樣帳號與軟體，以及課程網與 e學苑入口。網路加退選 3/2（二）12:30 截止，第 2 週停課，本週是截止前唯一一堂。",
+      "en": "How the semester runs, how grades work, the AI-use rules, the pre-course setup (four accounts and apps), and where to find the course website and e-Learning. Online add/drop closes 3/2 (Tue) 12:30 and Week 2 has no class, so this is the only session before the deadline."
+     },
+     "remark": ""
+    },
+    {
+     "n": 2,
+     "date": "2027-03-01",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（和平紀念日補假）",
+      "en": "No class - Peace Memorial Day make-up holiday"
+     },
+     "body": {
+      "zh": "第 3 週照進度接續，本週不併課。",
+      "en": "The course continues in Week 3 as scheduled; nothing from this week is moved into other weeks."
+     },
+     "remark": "No class／停課"
+    },
+    {
+     "n": 3,
+     "date": "2027-03-08",
+     "kind": "class",
+     "title": {
+      "zh": "「你寫什麼，它給什麼」：AI 生圖、提示與判斷一則 AI 新聞",
+      "en": "What You Write Is What You Get: AI Images, Prompts, and Judging an AI News Story"
+     },
+     "body": {
+      "zh": "用 AI 生圖，比較提示改了哪裡、結果差在哪；再讀一則 AI 新聞，找來源判斷它可信到什麼程度。",
+      "en": "Make an image with AI and compare how a change in your prompt changes the result. Then read an AI news story and decide, with sources, how far it can be trusted."
+     },
+     "remark": ""
+    },
+    {
+     "n": 4,
+     "date": "2027-03-15",
+     "kind": "class",
+     "title": {
+      "zh": "「哪一個才是最新版？」：第一個 repo、commit 與請 AI 做一份簡報",
+      "en": "Which One Is the Latest Version? Your First Repository, Commits, and an AI-made Slide Deck"
+     },
+     "body": {
+      "zh": "在 GitHub 建第一個 repo，用 commit 把每次修改留下來，舊版隨時找得回來；再請 AI agent 做一份簡報，看它改了什麼、決定收哪些。",
+      "en": "Create your first GitHub repository and save each change as a commit, so an old version can always be found again. Then ask an AI agent to make a slide deck, check what it changed, and decide what to keep."
+     },
+     "remark": ""
+    },
+    {
+     "n": 5,
+     "date": "2027-03-22",
+     "kind": "class",
+     "title": {
+      "zh": "「圖表換順序，『見圖 3』就錯了」：結構化文件與正式報告格式",
+      "en": "Move a Figure and \"See Figure 3\" Is Wrong: Structured Documents and Formal Report Format"
+     },
+     "body": {
+      "zh": "在 Word 用標題樣式、自動目錄、圖表標號、交互參照、來源與替代文字，排出正式格式的報告並匯出 PDF；Google 文件可當備援。",
+      "en": "Use heading styles, an automatic table of contents, figure and table captions, cross-references, a cited source, and alt text in Word, then export a PDF. Google Docs is an alternative."
+     },
+     "remark": ""
+    },
+    {
+     "n": 6,
+     "date": "2027-03-29",
+     "kind": "class",
+     "title": {
+      "zh": "深度研究報告：AI 幫你查，你來把關",
+      "en": "Deep Research Report: AI Searches, You Check"
+     },
+     "body": {
+      "zh": "自選題目，用 AI 深度研究工具產出報告，再改成正式 Word 格式；重點句子回到原始來源查證，把 AI 寫錯的地方改對。",
+      "en": "Choose a topic, use an AI deep-research tool to draft a report, and turn it into a formal Word report. Trace key claims back to the original sources and fix what the AI got wrong."
+     },
+     "remark": ""
+    },
+    {
+     "n": 7,
+     "date": "2027-04-05",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（民族掃墓節）",
+      "en": "No class - Tomb-Sweeping Day"
+     },
+     "body": {
+      "zh": "第 8 週照進度接續，本週不併課。",
+      "en": "The course continues in Week 8 as scheduled; nothing from this week is moved into other weeks."
+     },
+     "remark": "No class／停課"
+    },
+    {
+     "n": 8,
+     "date": "2027-04-12",
+     "kind": "class",
+     "title": {
+      "zh": "「三份不一樣的表，併成一張看得懂的圖」：資料整理與圖表",
+      "en": "Three Different Tables, One Chart People Can Read: Organizing Data in a Spreadsheet"
+     },
+     "body": {
+      "zh": "把不同來源的表併在一起，用樞紐分析表彙整，畫一張有標題、單位與來源的圖，並挑幾筆數字回原始資料核對。Excel 或 Google 試算表皆可。",
+      "en": "Combine tables from different sources, summarize them with a pivot table, and make one chart with a title, units, and a source. Check values back against the original data. Excel or Google Sheets."
+     },
+     "remark": ""
+    },
+    {
+     "n": 9,
+     "date": "2027-04-19",
+     "kind": "midterm",
+     "title": {
+      "zh": "期中專題：用台灣開放資料回答你自己的問題",
+      "en": "Midterm Project: Answer Your Own Question with Taiwan's Open Data"
+     },
+     "body": {
+      "zh": "期中評量 30%。自己找台灣開放資料、定問題，整理資料、出圖，課堂上台發表；繳交內容於 e學苑公告。",
+      "en": "Midterm, 30%. Find open data from Taiwan, ask your own question, organize and chart the data, and present what you found in class. What to hand in is announced on e-Learning."
+     },
+     "remark": "Midterm"
+    },
+    {
+     "n": 10,
+     "date": "2027-04-26",
+     "kind": "class",
+     "title": {
+      "zh": "來源導向閱讀：NotebookLM 與讓 AI agent 接上筆記本",
+      "en": "Source-grounded Reading: NotebookLM and Connecting an AI Agent to Your Notebook"
+     },
+     "body": {
+      "zh": "把自己的來源放進 NotebookLM（現稱 Gemini Notebook），拿它的回答回頭對引用的段落；也會看 AI agent 怎麼接上筆記本、幫你加入來源。",
+      "en": "Put your own sources into NotebookLM (now also called Gemini Notebook) and check its answers against the passages it cites. We also look at how an AI agent can connect to the notebook and add sources for you."
+     },
+     "remark": ""
+    },
+    {
+     "n": 11,
+     "date": "2027-05-03",
+     "kind": "class",
+     "title": {
+      "zh": "LaTeX 與報告工具：先用手寫一頁",
+      "en": "LaTeX and Report Tools: Write One Page by Hand First"
+     },
+     "body": {
+      "zh": "先在 Overleaf 手寫、編譯一頁文件，看懂一則錯誤訊息並修好；再讓 AI agent 照一份安裝指引，把 LaTeX、gnuplot、Zotero 裝到電腦上。",
+      "en": "Write and compile a one-page document in Overleaf, then read an error message and fix it. Next, let an AI agent follow a written guide to install LaTeX, gnuplot, and Zotero on your computer."
+     },
+     "remark": ""
+    },
+    {
+     "n": 12,
+     "date": "2027-05-10",
+     "kind": "class",
+     "title": {
+      "zh": "管文獻與畫圖：Zotero 與 gnuplot",
+      "en": "Managing References and Drawing Figures: Zotero and gnuplot"
+     },
+     "body": {
+      "zh": "用 Zotero 收集文獻、匯出 BibTeX 給 LaTeX 用；用 gnuplot 從資料檔畫圖，看 Y 軸範圍怎麼讓圖騙人。這週全部先用手做一遍。",
+      "en": "Collect references with Zotero and export them as BibTeX for LaTeX. Draw a figure from a data file with gnuplot, and see how an axis range can make a chart misleading. Everything is done by hand first."
+     },
+     "remark": ""
+    },
+    {
+     "n": 13,
+     "date": "2027-05-17",
+     "kind": "class",
+     "title": {
+      "zh": "把工具接到 AI 上：從空的資料夾做出一篇小論文",
+      "en": "Connecting the Tools to AI: From an Empty Folder to a Short Paper"
+     },
+     "body": {
+      "zh": "讓 AI agent 用前兩週的工具搜文獻、做練習資料、算數字、畫圖，編出一篇 PDF 小論文；你回頭查文獻的出處，並核對句子跟數字對不對得上。",
+      "en": "An AI agent uses the tools from Weeks 11-12 to search references, make practice data, compute numbers, draw figures, and build a short paper as a PDF. You trace the references back to their sources and check the sentences against the numbers."
+     },
+     "remark": ""
+    },
+    {
+     "n": 14,
+     "date": "2027-05-24",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題開題與製作",
+      "en": "Final Project Proposal and Work Session"
+     },
+     "body": {
+      "zh": "自訂期末題目，想清楚給誰看、哪些部分交給 AI 做，課堂上開始製作。可延續本課先前的作品，帶著進度和問題來討論。",
+      "en": "Choose your own final project topic, decide who it is for and which parts AI will do, and start building in class. You may build on your earlier work in this course. Bring your work and your questions."
+     },
+     "remark": ""
+    },
+    {
+     "n": 15,
+     "date": "2027-05-31",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題發表（一）",
+      "en": "Final Presentations, Round 1"
+     },
+     "body": {
+      "zh": "一部分同學上台報告期末專題並當場示範，其餘同學第 16 週發表；同學的提問幫你找出還要修的地方。",
+      "en": "Some students present their final projects and demonstrate them live this week; the others present in Week 16. Questions from classmates help you find what still needs fixing."
+     },
+     "remark": ""
+    },
+    {
+     "n": 16,
+     "date": "2027-06-07",
+     "kind": "class",
+     "title": {
+      "zh": "期末專題發表（二）",
+      "en": "Final Presentations, Round 2"
+     },
+     "body": {
+      "zh": "其餘同學上台並當場示範；作品連結與簡報依公告繳交。",
+      "en": "The remaining students present and demonstrate live. The project link and slides are submitted as announced."
+     },
+     "remark": ""
+    },
+    {
+     "n": 17,
+     "date": "2027-06-14",
+     "kind": "final",
+     "title": {
+      "zh": "成績確認與課程總結",
+      "en": "Grade Confirmation and Course Wrap-up"
+     },
+     "body": {
+      "zh": "期末評量週。確認學期成績，回顧這學期。期末專題（占 40%）已於第 15、16 週發表。",
+      "en": "Final assessment week. We confirm your semester grade and look back on the semester. The final project (40%) is presented in Weeks 15 and 16."
+     },
+     "remark": "Final"
+    }
+   ],
+   "grading": [
+    {
+     "key": "general",
+     "pct": 10,
+     "label": {
+      "zh": "平時成績",
+      "en": "Participation"
+     },
+     "meaning": {
+      "zh": "出缺席與課堂參與",
+      "en": "Attendance & participation"
+     }
+    },
+    {
+     "key": "homework",
+     "pct": 20,
+     "label": {
+      "zh": "作業成績",
+      "en": "Assignments"
+     },
+     "meaning": {
+      "zh": "作業（依進度安排）",
+      "en": "Assignments as scheduled"
+     }
+    },
+    {
+     "key": "midterm",
+     "pct": 30,
+     "label": {
+      "zh": "期中",
+      "en": "Midterm"
+     },
+     "meaning": {
+      "zh": "期中專題",
+      "en": "Midterm project"
+     }
+    },
+    {
+     "key": "final",
+     "pct": 40,
+     "label": {
+      "zh": "期末",
+      "en": "Final"
+     },
+     "meaning": {
+      "zh": "期末專題",
+      "en": "Final project"
+     }
+    }
+   ],
+   "gradingNote": {
+    "emi": true,
+    "raw": "No written examination this semester. General performance, 10%, is based on attendance and in-class learning records. Assignments, 20%, follow the actual teaching progress and materials; not every week has an assignment, and their content, number, and submission method are announced in class and on e-Learning. The \"Midterm Exam\" field, 30%, is the Week 9 midterm project: answering your own question with open data and presenting it in class. The \"Final Exam\" field, 40%, is the final project and the presentations in Weeks 15 and 16, where each student presents and demonstrates the work live. Grades are confirmed in Week 17. Criteria and detailed weightings for each item are announced when the item is released. Work made with AI tools counts only if you can explain it and have checked its sources and numbers. The \"final exam week\" shown by the system is a fixed form label; this course has no written exam.\n\n全學期不舉行紙筆考試。平時成績 10% 依出缺席與課堂學習紀錄計算。作業成績 20% 依教學進度與教材安排，不預設每週都有作業，內容、次數與繳交方式於課堂及 e學苑公告。「期中考成績」欄 30% 即第 9 週期中專題：用開放資料回答自己的問題，並在課堂發表。「期末考成績」欄 40% 即第 15、16 週期末作品與發表，每人上台當場示範；第 17 週確認成績。各項的評分項目與細部權重，於該題目發布時一併公告。用 AI 工具做的成果，要能說明、並查過來源與數字才算數。系統顯示之「期末考試週」為表單固定標籤，本課無紙筆考試。"
+   },
+   "textbook": {
+    "emi": true,
+    "raw": "No textbook purchase is required. Class materials and the course website are the main sources. Tools used: GitHub (version-controlled repository), Word/Google Docs (structured documents), AI deep-research tools such as Gemini or ChatGPT, Excel/Google Sheets (data and charts), NotebookLM (source-grounded reading), Overleaf/LaTeX, Zotero (reference management), gnuplot (figures), and AI agents such as Antigravity and the ChatGPT desktop app. Product names are examples only; tools may be replaced with suitable alternatives while keeping the course's learning objectives.\n\n不需要購買教科書，以課堂教材與課程網為主。使用工具：GitHub（有版本紀錄的 repo）、Word／Google 文件（結構化文件）、Gemini 或 ChatGPT 這類 AI 深度研究工具、Excel／Google 試算表（資料與圖表）、NotebookLM（來源導向閱讀）、Overleaf／LaTeX、Zotero（文獻管理）、gnuplot（畫圖），以及 Antigravity、ChatGPT 桌面版這類 AI agent。工具名稱只是舉例；工具有變動時改用功能相近的工具，並維持課程學習目標。"
+   },
+   "links": {
+    "emi": true,
+    "raw": "Course website (course information and materials)／課程網：\nhttps://cwstedctw.github.io/ndhu-ted-course-hub/"
+   },
+   "bringAndRules": {
+    "emi": true,
+    "raw": "Bring a laptop if you can: the report tools in the second half work best on your own computer, and classroom computers are reset after each restart. If you have no laptop, or cannot set up an account because of the provider's rules, tell the instructor as soon as possible. Pre-course setup: a GitHub account, the GitHub Student Developer Pack, the ChatGPT desktop app, and Antigravity, which needs a personal Gmail account rather than your school account; the checklist is announced in class and on e-Learning. AI tools change fast, so the instructor may substitute equivalent tools. Students may use AI for learning and creation, but must be able to explain their process, verify outputs, check sources and numbers, and reject AI changes when needed, and must comply with academic integrity, privacy, and copyright rules. Class material is limited to your own work, public data, or synthetic data.\n\n建議自備筆記型電腦：下半學期的報告工具裝在自己的電腦上最方便，教室電腦重開機就還原。沒有筆電，或因服務提供者的條件辦不了帳號，請儘早告訴老師。課前準備：GitHub 帳號、GitHub Student Developer Pack、ChatGPT 桌面版、Antigravity（要用個人 Gmail，不能用學校帳號），清單於課堂及 e學苑公告。AI 工具變化快，教師可依課程需要改用功能相近的替代工具。學生可用 AI 協助學習與創作，但要能說明流程、驗證輸出、查核來源與數字，必要時退回 AI 的修改，並遵守學術誠信、隱私與著作權規範；課堂素材僅限自己的東西、公開資料或合成資料。"
+   },
+   "dayZh": "週一",
+   "periodsOnly": "11–12",
+   "prep": {
+    "dueWeek": null,
+    "items": [
+     {
+      "zh": "GitHub 帳號",
+      "en": "A GitHub account"
+     },
+     {
+      "zh": "GitHub Student Developer Pack（用東華信箱申請，要等審核，請早點送）",
+      "en": "GitHub Student Developer Pack (apply with your NDHU email; review takes time)"
+     },
+     {
+      "zh": "ChatGPT 桌面版",
+      "en": "The ChatGPT desktop app"
+     },
+     {
+      "zh": "Antigravity（要用個人 Gmail，學校帳號不行）",
+      "en": "Antigravity (needs a personal Gmail, not your school account)"
+     }
+    ],
+    "where": {
+     "zh": "步驟公告在 e學苑",
+     "en": "Steps are posted on e-Learning"
+    }
+   },
+   "short": "IT and its Applications",
+   "mapShort": "IT",
+   "tagline": {
+    "en": "PBL on your own topics; check AI; no written exam.",
+    "zh": "自己選題的問題導向學習（PBL）；學會檢查 AI 給的結果；沒有紙筆考試。"
+   }
+  },
+  {
+   "slug": "11502-ai-future",
+   "courseKey": "ai-future",
+   "name": "AI未來應用與趨勢探索：洄瀾的智慧未來",
+   "section": null,
+   "nameEn": "Exploring Future AI Applications and Trends: Hualien's Smart Future",
+   "weekday": 5,
+   "time": "09:10–12:00",
+   "room": "理工二館 ZT 講堂 C101",
+   "capacity": 70,
+   "emi": false,
+   "code": "GC__68240",
+   "systemId": "115274781",
+   "credits": 3,
+   "description": {
+    "zh": "本課程聚焦「AI、跨域、倫理、法律」四大主軸，結合花蓮在地脈絡，帶領學生認識生成式 AI、機器學習與自駕系統的原理、能力邊界與限制，掌握《人工智慧基本法》七大原則與國際 AI 治理趨勢，並培養負責任且安全使用 AI 的素養。\n\n課程以專家專題演講為主、課堂討論為輔。第一週是課程介紹，第二週起安排 12 場專題演講，邀請不同領域的專家分享 AI 在實務現場的應用與挑戰。講者與講題會陸續確定，並在課程網公告；逐週授課進度只列場次，不預先綁定講者。\n\n演講可能涵蓋的主題方向：AI 倫理與《人工智慧基本法》、國際 AI 治理趨勢、資料治理與 AI 應用法規、產業落地與沙盒法制、智慧醫療（醫病安全、健保資料、偏鄉遠距醫療、原住民族健康資料主權）、AI 與偏鄉公共服務（長照、數位平權）、AI 金融（產業鏈、倫理法制與監理）、AI 智慧交通與城市治理、AI 防災韌性，以及 AI 與在地產業（智慧觀光、智慧農業、原住民族文化保存與地方創生）。實際場次與主題以邀約結果為準。\n\n課程也關注花蓮在地三大特色議題：(1) 地震與防災 AI 法制；(2) 原住民族權益與 AI（含原民傳統智慧財產權、語言保存、數位平權與資料主權）；(3) 偏鄉醫療與智慧觀光法規。\n\n每場演講後繳交一份學習單；期末以分組書面報告與期末成果發表評量學習成果。",
+    "en": "This course focuses on four themes: AI, interdisciplinary practice, ethics, and law. Set in the local context of Hualien, it introduces the principles, capabilities, and limits of generative AI, machine learning, and self-driving systems; covers the seven principles of Taiwan's Artificial Intelligence Basic Act [[《人工智慧基本法》]] and international trends in AI governance; and helps you learn to use AI responsibly and safely.\n\nThe course is built mainly on expert talks, with class discussion as support. Week 1 is the course introduction; from Week 2 there are 12 talks in which experts from different fields share how AI is used in practice and the challenges that come with it. Speakers and titles are confirmed over time and announced on the course website; the weekly schedule lists only the talk numbers and does not assign speakers in advance.\n\nPossible talk topics: AI ethics and the Artificial Intelligence Basic Act; international AI governance trends; data governance and regulations on AI applications; industry adoption and the legal framework for regulatory sandboxes; smart healthcare (patient and clinician safety, National Health Insurance data, telemedicine in remote areas, Indigenous health data sovereignty); AI and public services in remote areas (long-term care, digital equity); AI in finance (the value chain, ethics and law, and regulation); AI for smart transport and city governance; AI for disaster resilience; and AI and local industries (smart tourism, smart agriculture, preserving Indigenous cultures, and regional revitalization). The actual talks and topics depend on which speakers accept our invitations.\n\nThe course also looks at three issues that matter especially in Hualien: (1) earthquakes and the legal framework for AI in disaster prevention; (2) Indigenous rights and AI (including the traditional intellectual property rights of Indigenous peoples, language preservation, digital equity, and data sovereignty); (3) regulations on remote-area healthcare and smart tourism.\n\nAfter each talk you submit one worksheet; at the end of the semester, learning is assessed through a group written report and a final presentation."
+   },
+   "weeks": [
+    {
+     "n": 1,
+     "date": "2027-02-26",
+     "kind": "class",
+     "title": {
+      "zh": "課程介紹、分組與學習單說明",
+      "en": "Course Introduction, Groups, and Worksheets"
+     },
+     "body": {
+      "zh": "說明課程安排（課程介紹、12 場專題演講、期末成果）、評分方式、學習單怎麼寫怎麼交，以及 AI 使用守則；期末分組方式與時程於課堂及 e學苑公告。",
+      "en": "How the course is arranged (introduction, 12 expert talks, final project), how grading works, how to write and submit the worksheets, and the rules for using AI. How groups for the final project are formed, and the timeline, are announced in class and on e-Learning."
+     },
+     "remark": ""
+    },
+    {
+     "n": 2,
+     "date": "2027-03-05",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 1 場）",
+      "en": "Expert Talk 1"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 3,
+     "date": "2027-03-12",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 2 場）",
+      "en": "Expert Talk 2"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 4,
+     "date": "2027-03-19",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 3 場）",
+      "en": "Expert Talk 3"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 5,
+     "date": "2027-03-26",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 4 場）",
+      "en": "Expert Talk 4"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 6,
+     "date": "2027-04-02",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（調整上課，放假）",
+      "en": "No class: spring break (a make-up class will be announced)"
+     },
+     "body": {
+      "zh": "依本校行事曆，4/2 調整上課（放假），本週不上課；補課方式於課堂及 e學苑公告。",
+      "en": "Under the university calendar, Friday, April 2 is part of the spring break, so there is no class this week. How the class is made up is announced in class and on e-Learning."
+     },
+     "remark": "停課，另補課"
+    },
+    {
+     "n": 7,
+     "date": "2027-04-09",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 5 場）",
+      "en": "Expert Talk 5"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 8,
+     "date": "2027-04-16",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 6 場）",
+      "en": "Expert Talk 6"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 9,
+     "date": "2027-04-23",
+     "kind": "midterm",
+     "title": {
+      "zh": "專題演講（第 7 場）",
+      "en": "Expert Talk 7"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。本週為期中評量週，本課無期中考，照常演講。",
+      "en": "The speaker and title are announced on the course website. This is the midterm assessment week; this course has no midterm exam, so the talk goes ahead as usual."
+     },
+     "remark": "Midterm"
+    },
+    {
+     "n": 10,
+     "date": "2027-04-30",
+     "kind": "noclass",
+     "title": {
+      "zh": "停課（勞動節補假）",
+      "en": "No class: Labor Day (make-up holiday)"
+     },
+     "body": {
+      "zh": "勞動節補假，本週不上課。",
+      "en": "Labor Day make-up holiday; no class this week."
+     },
+     "remark": "停課"
+    },
+    {
+     "n": 11,
+     "date": "2027-05-07",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 8 場）",
+      "en": "Expert Talk 8"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 12,
+     "date": "2027-05-14",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 9 場）",
+      "en": "Expert Talk 9"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 13,
+     "date": "2027-05-21",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 10 場）",
+      "en": "Expert Talk 10"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 14,
+     "date": "2027-05-28",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 11 場）",
+      "en": "Expert Talk 11"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。",
+      "en": "The speaker and title are announced on the course website."
+     },
+     "remark": ""
+    },
+    {
+     "n": 15,
+     "date": "2027-06-04",
+     "kind": "class",
+     "title": {
+      "zh": "專題演講（第 12 場）與期末報告準備",
+      "en": "Expert Talk 12 and Final Report Preparation"
+     },
+     "body": {
+      "zh": "講者與講題於課程網公告。本場為最後一場演講，各組確認期末報告主題與發表準備。",
+      "en": "The speaker and title are announced on the course website. This is the last talk; each group confirms its final report topic and prepares its presentation."
+     },
+     "remark": ""
+    },
+    {
+     "n": 16,
+     "date": "2027-06-11",
+     "kind": "class",
+     "title": {
+      "zh": "期末成果發表（一）",
+      "en": "Final Presentations (1)"
+     },
+     "body": {
+      "zh": "各組上台做期末口頭發表，分享報告主題、觀點與跟演講內容的連結；發表順序與時間於課堂及 e學苑公告。",
+      "en": "Groups give their final oral presentations, sharing their report topic, their views, and how these connect to the talks. The order and timing are announced in class and on e-Learning."
+     },
+     "remark": ""
+    },
+    {
+     "n": 17,
+     "date": "2027-06-18",
+     "kind": "final",
+     "title": {
+      "zh": "期末成果發表（二）與課程總結",
+      "en": "Final Presentations (2) and Course Wrap-up"
+     },
+     "body": {
+      "zh": "其餘各組上台發表；課程總結與回饋。分組書面報告的繳交方式與期限於課堂及 e學苑公告。",
+      "en": "The remaining groups present; course wrap-up and feedback. How and when to submit the group written report is announced in class and on e-Learning."
+     },
+     "remark": "Final"
+    }
+   ],
+   "grading": [
+    {
+     "key": "general",
+     "pct": 20,
+     "label": {
+      "zh": "平時成績",
+      "en": "Participation"
+     },
+     "meaning": {
+      "zh": "出席與課堂參與",
+      "en": "Attendance & participation"
+     }
+    },
+    {
+     "key": "homework",
+     "pct": 30,
+     "label": {
+      "zh": "作業成績",
+      "en": "Assignments"
+     },
+     "meaning": {
+      "zh": "演講學習單（每場一份）",
+      "en": "Talk worksheets (one per talk)"
+     }
+    },
+    {
+     "key": "midterm",
+     "pct": 0,
+     "label": {
+      "zh": "期中",
+      "en": "Midterm"
+     },
+     "meaning": {
+      "zh": "本課無期中考",
+      "en": "No midterm exam in this course"
+     }
+    },
+    {
+     "key": "final",
+     "pct": 50,
+     "label": {
+      "zh": "期末",
+      "en": "Final"
+     },
+     "meaning": {
+      "zh": "期末成果：分組書面報告＋口頭發表",
+      "en": "Final project: group written report + oral presentation"
+     }
+    }
+   ],
+   "gradingNote": {
+    "emi": false,
+    "zh": "出席與課堂參與：20%（「平時成績」欄即此項；每週簽到、課堂提問與討論）\n演講學習單：30%（「作業成績」欄即此項；每場演講一份，繳交方式與期限於課堂及 e學苑公告）\n期末成果：50%（「期末考成績」欄即此項；含兩部分：分組書面報告＋期末成果口頭發表，發表排在第 16、17 週。主題自訂，與本學期任一場演講主題相關即可；分組方式、評分方式與繳交細節於課堂及 e學苑公告）\n「期中考成績」欄為 0%，本課無期中考；「期末考成績」欄即期末成果，本課無紙筆考試。",
+    "en": "Attendance and participation: 20% (this is the \"General Performance\" field: weekly sign-in, questions and discussion in class)\nTalk worksheets: 30% (this is the \"Homework and/or Assignments\" field: one per talk; how and when to submit is announced in class and on e-Learning)\nFinal project: 50% (this is the \"Final Exam\" field, in two parts: a group written report and a final oral presentation; the presentations are in Weeks 16 and 17. You choose the topic, as long as it relates to any talk this semester; grouping, grading, and submission details are announced in class and on e-Learning)\nThe \"Midterm Exam\" field is 0%: this course has no midterm exam. The \"Final Exam\" field is the final project; this course has no written exam."
+   },
+   "textbook": {
+    "emi": false,
+    "zh": "主要教材：《AI來了 LAW變了》。\n補充法規與文件：《人工智慧基本法》、歐盟 AI Act 摘要、OECD AI 原則；各場講者的補充講義（若有）由 e學苑提供。",
+    "en": "The main textbook is in Chinese [[《AI來了 LAW變了》]]. Its title roughly means \"AI Is Here, and the Law Has Changed\".\nSupplementary laws and documents: Taiwan's Artificial Intelligence Basic Act [[《人工智慧基本法》]], a summary of the EU AI Act, and the OECD AI Principles. Speakers' supplementary handouts (if any) are provided on e-Learning."
+   },
+   "links": {
+    "emi": false,
+    "zh": "課程網（講者、講題、海報與課程資訊陸續公告）：https://cwstedctw.github.io/ndhu-ted-course-hub/\n全國法規資料庫（人工智慧基本法）：https://law.moj.gov.tw\nOECD AI Policy Observatory：https://oecd.ai",
+    "en": "Course website (speakers, titles, posters, and course information are posted as they are confirmed): https://cwstedctw.github.io/ndhu-ted-course-hub/\nLaws & Regulations Database of The Republic of China (Taiwan), for the Artificial Intelligence Basic Act [[全國法規資料庫（人工智慧基本法）]]: https://law.moj.gov.tw\nOECD AI Policy Observatory: https://oecd.ai"
+   },
+   "bringAndRules": {
+    "emi": false,
+    "zh": "上課教室：理工二館 ZT 講堂 C101。授課語言：中文；先備條件：無。\nAI 使用守則：寫學習單與期末報告時用到 AI，要做到三件事——內容你自己能解釋、事實與引用自己查證過、用了 AI 要揭露。\n演講日期如因講者行程或天候調整，以課程網與 e學苑公告為準。",
+    "en": "Classroom: ZT Hall (C101), Science and Engineering Building II [[理工二館 ZT 講堂]]. Language of instruction: Chinese. Prerequisites: none.\nAI rules: if you use AI for the worksheets or the final report, do three things: be able to explain the content yourself, check the facts and citations yourself, and disclose that you used AI.\nIf a talk date changes because of a speaker's schedule or the weather, follow the latest announcements on the course website and e-Learning."
+   },
+   "dayZh": "週五",
+   "periodsOnly": "4–6",
+   "prep": null,
+   "short": "AI Future Talks",
+   "mapShort": "Talks",
+   "tagline": {
+    "zh": "12場跨域專題演講為主，搭配學習單與分組期末報告",
+    "en": "12 interdisciplinary expert talks, with worksheets and a group final report"
+   }
+  }
+ ]
+}

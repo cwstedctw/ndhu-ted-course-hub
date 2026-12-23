@@ -3,7 +3,8 @@
 // 公告過濾發生在 build 時（SSG）——validUntil 過期即不出 HTML；公告異動要重新 build。
 // title／description 沿用 layout 的預設（＝§4.1 SEO 規格），此處同值補 og 標籤（IA 章 §3 通則）。
 
-import { getSite, getAnnouncements, getCourses, getCourseCards } from '@/lib/content';
+import { getSite, getAnnouncements, getCourses, getCourseCards, getCurrentSemester, semesterPhase } from '@/lib/content';
+import SemesterBanner from '@/components/SemesterBanner';
 import CourseWall from '@/components/CourseWall';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -147,6 +148,8 @@ export default async function HomePage() {
         href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/bg/valley-hero.webp`}
         fetchPriority="high"
       />
+      <SemesterBanner phase={semesterPhase(semester)} courseSemester={semester} currentSemester={getCurrentSemester()} page="首頁" />
+
       {/* 區塊 1：品牌 hero（立霧水彩溪谷全景＝影片同款畫風；globals §11-1），只掛首頁 */}
       <div className="hero hero-scene">
         <div className="container">
