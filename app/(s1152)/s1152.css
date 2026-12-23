@@ -51,7 +51,6 @@ img{max-width:100%;height:auto;display:block}
   .foot{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.langs,.head nav,.skip{display:none}}
 /* 三層同一張臉：定案海報「洄瀾日出」（r4-wailan）的夜色。太陽色只給「現在」與演講場次 */
 :root{color-scheme:dark;--bg:#0b1e33;--ink:#f3efe6;--muted:#bfcedb;--water:#8fb8d6;--sun:#f7b23b;--dark:#0b1e33;--rule:rgba(243,239,230,.3);--hair:rgba(243,239,230,.15);--blk:#17324e;--focus:#f7b23b;--r:24px}
 .brand .num{color:var(--sun)}
@@ -317,3 +316,12 @@ footer{margin-top:56px;border-top:1px solid var(--rule)}
 
 /* 建置時畫好的是預設語言；要換別種語言時先遮住再換，不閃（components/s1152/App.js 的 GUARD） */
 .wait :is(header,main,footer){visibility:hidden}
+
+/* ── 列印：白底深字、同一週不拆到兩頁、裝飾不印 ── */
+@media print{
+  :root{color-scheme:light;--bg:#fff;--ink:#111;--muted:#444;--water:#1d5478;--sun:#8a5200;--dark:#fff;--rule:rgba(0,0,0,.45);--hair:rgba(0,0,0,.2);--blk:#eef2f5}
+  .langs,.head nav,.skip,.band,.strip,.picks,.steps,.tabs,.sem .go{display:none}
+  .sem tr,.les,.cw,.works li,.tposter,.gr>div{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .mark.solid{color:var(--sun)}
+}

@@ -27,6 +27,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not path.startswith(self.base + '/'):
             self.send_error(404)
             return None
+        # 少了最後的斜線：跟 GitHub Pages 一樣，帶著子路徑轉過去
+        if (OUT / path[len(self.base) + 1:]).is_dir() and not path.endswith('/'):
+            self.send_response(301)
+            self.send_header('Location', path + '/' + self.path[len(path):])
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return None
         self.path = self.path[len(self.base):]
         return super().send_head()
 

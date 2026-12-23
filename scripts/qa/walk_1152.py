@@ -1,7 +1,7 @@
 """115-2 新版課程網：像真人一樣走一輪。首頁 → 一週 → 一門課 → 往上回；捲動不會跑掉；課綱內容一句沒少。
 
 用法：先 npm run build，再 python scripts/qa/walk_1152.py（約一分鐘）。退出碼 1＝有一項不過。
-四段各開一個瀏覽器同時跑，互不相依。預期內容直接從 content/1152/courses.json 算，不看畫面程式怎麼寫。
+五段各開一個瀏覽器同時跑，互不相依。預期內容直接從 content/1152/courses.json 算，不看畫面程式怎麼寫。
 """
 import json
 import re
@@ -26,7 +26,7 @@ def ok(name, cond):
 
 def off(w, l):  # 停課那幾週，標籤已經寫了「停課」，標題只留原因
     t = w['title'][l]
-    return re.sub(r'^停課（(.+)）$', r'\1', t) if l == 'zh' else re.sub(r'^No class\s*[:-]\s*', '', t)
+    return re.sub(r'^停課（(.+)）$', r'\1', t) if l == 'zh' else re.sub(r'^No class\s*[:-]\s*(.)', lambda m: m[1].upper(), t)
 
 
 title = lambda w, l: off(w, l) if w['kind'] == 'noclass' else w['title'][l]
@@ -141,6 +141,10 @@ def content_kept(b):
                 m = c[f]; want += [x for x in m['raw'].split('\n') if bool(re.search(r'[\u3400-\u9fff]', x)) == (l == 'zh')] if m['emi'] else [m[l]]
             miss = [x[:40] for q in want for x in q.split('\n') if x.strip() and norm(x) not in s]
             ok(f'課程頁 {slug} {l} 內容都在 {miss}', not miss)
+        t.go(f'/courses/11502-ai-future/?t=weeks&lang={l}')
+        blank = g.evaluate("[...document.querySelectorAll('.cw')].filter(e=>e.querySelector('.body').textContent.trim().length<8).map(e=>e.querySelector('b.num').textContent)")
+        ok(f'演講課 {l} 十七週打開都有字（講者未定也要寫未定） {blank}', not blank)
+    t.go('/1152/?lang=zh'); ok('首頁第 6 週有寫演講課另補課', '另補課' in g.inner_text('#w6'))
     return t.err
 
 
@@ -222,6 +226,48 @@ def phone(b):
     return t.err + pc.err
 
 
+def history_and_slow(b):
+    """上一頁／下一頁時，網址、內容、語言要說同一件事；程式下載不到也要看得到內容"""
+    errs = []
+    for loc in ('zh-TW', 'en-US'):
+        t = Tab(b, viewport={'width': 1280, 'height': 800}, locale=loc)
+        g = t.p
+
+        def same(name):
+            g.wait_for_timeout(350)
+            u = g.url
+            m, l = re.search(r'/weeks/(\d+)/', u), re.search(r'lang=(\w+)', u)
+            h = g.locator('h1').first.inner_text()
+            mode = g.evaluate('document.documentElement.dataset.mode')
+            ok(f'{loc} {name}：網址、內容、語言一致', (not m or m[1] in re.findall(r'\d+', h)) and l and l[1] == mode and ('Week' in h or 'Intro' in h) == (mode != 'zh'))
+
+        t.go(f'/1152/?lang=zh&{MID}')
+        t.nav(lambda: g.locator('#w9 th a').click())
+        g.locator('[data-step="1"]').click()
+        g.locator('[data-step="1"]').click()
+        g.locator('a[href="#contact"]').first.click()
+        g.locator('[data-lang="en"]').click()
+        g.locator('[data-step="-1"]').click()
+        same('換週')
+        g.go_back(); same('換週後按上一頁')
+        g.go_forward(); same('換週後按下一頁')
+        g.go_back(); g.go_back(); same('再上一頁回整學期')
+        t.go('/courses/11502-ai-intro-aa/?lang=zh')
+        t.nav(lambda: g.locator('.tabs a').nth(2).click())
+        g.locator('[data-lang="en"]').click()
+        t.nav(lambda: g.locator('.tabs a').nth(4).click())
+        g.go_back(); same('課程頁換分頁後上一頁')
+        g.go_back(); same('課程頁換分頁後再上一頁')
+        errs += t.err
+        t = Tab(b, locale=loc)
+        t.p.route('**/*.js*', lambda r: r.abort())
+        for q in ('/1152/', '/courses/11502-ai-intro-aa/?t=grading'):
+            t.p.goto(U + q)
+            t.p.wait_for_timeout(1200)
+            ok(f'{loc} {q} 程式下載失敗也看得到內容', t.p.evaluate("getComputedStyle(document.querySelector('main')).visibility") == 'visible' and len(t.p.inner_text('main')) > 300)
+    return errs
+
+
 def run(f):
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -234,8 +280,8 @@ def run(f):
 
 
 U = start()
-with ThreadPoolExecutor(4) as ex:
-    err = [x for r in ex.map(run, (three_levels, content_kept, static_side, phone)) for x in r]
+with ThreadPoolExecutor(5) as ex:
+    err = [x for r in ex.map(run, (three_levels, content_kept, static_side, phone, history_and_slow)) for x in r]
 bad = [n for k, n in R if not k]
 print(f'{len(R)} 項，{len(bad)} 項不過；程式錯誤 {len(err)}')
 for x in bad + err:
