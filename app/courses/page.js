@@ -2,8 +2,9 @@
 // V1 學期下拉只有「115-1」單一選項（不堆 Tab；多學期資料結構列本章未決事項，V2 再議）。
 // 卡片牆與首頁共用 CourseCard；資料一律經 lib/content.js 讀 content/courses.json。
 
-import { getSite, getCourses, getCourseCards } from '@/lib/content';
+import { getSite, getCourses, getCourseCards, getArchivedCourseCards } from '@/lib/content';
 import CourseWall from '@/components/CourseWall';
+import CourseCard from '@/components/CourseCard';
 
 function sortedCourses(index) {
   return [...(index.courses || [])].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
@@ -37,6 +38,10 @@ export default async function CoursesPage() {
   const semester = index.semester || site.brand.semester;
   // 牆面卡片走 getCourseCards（索引筆＋timeShort 節次短版）；metadata 仍用純索引即可
   const courses = [...getCourseCards()].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  // 歷屆課程（2026-10-28 換學期工程）：courses.json unlisted 裡學期早於目前學期的課，依學期分組。
+  // 一筆都沒有（115-1 當下）＝整區不出，DOM 不變。
+  const archived = getArchivedCourseCards();
+  const archivedSemesters = [...new Set(archived.map((c) => c.semester))];
 
   return (
     <>
@@ -80,6 +85,31 @@ export default async function CoursesPage() {
           </p>
         </div>
       </section>
+
+      {/* 區塊 3：歷屆課程——已結束學期的課程頁照常保留（演講場次、海報、教材連結都還看得到；
+          學生成果報告與教育部成果報告會引用）。不掛篩選列，一學期一組卡片。 */}
+      {archived.length > 0 ? (
+        <section id="archived" aria-labelledby="archived-title">
+          <div className="container">
+            <h2 id="archived-title">歷屆課程</h2>
+            <p className="note" style={{ margin: '0 0 12px' }}>
+              已結束學期的課程頁照常保留：演講場次、海報與教材連結都還看得到，選課資訊請看上方本學期清單。
+            </p>
+            {archivedSemesters.map((sem) => (
+              <div key={sem} style={{ marginBottom: 20 }}>
+                <h3 style={{ margin: '0 0 10px', fontSize: 17 }}>{sem} 學期</h3>
+                <ul className="cards">
+                  {archived
+                    .filter((c) => c.semester === sem)
+                    .map((course) => (
+                      <CourseCard key={course.slug} course={course} />
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

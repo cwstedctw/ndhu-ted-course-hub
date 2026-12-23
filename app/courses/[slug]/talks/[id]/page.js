@@ -1,15 +1,16 @@
-// 單場演講詳情頁 /courses/11501-ai-future/talks/[id]/（t01–t12 十二頁全建）
+// 單場演講詳情頁 /courses/[slug]/talks/[id]/（每門演講課 t01–t12 十二頁全建）
 // 依據：詳細設計書 §4.5（區塊規格）、§3.6（talks.json schema）、§5.4（Event JSON-LD 僅 confirmed 產出）
-// 資料一律走 lib/content.js 的 getTalks()，頁面不自己讀檔。
+// 資料一律走 lib/content.js 的 getTalks(courseDir)，頁面不自己讀檔。
+//
+// 2026-10-28 換學期工程（docs/SEMESTER-SWITCH.md）：路由從寫死 11501-ai-future 改成依 courses.json 的 slug——
+// 115-1 的網址 /courses/11501-ai-future/talks/t01/ 一字不變，115-2 的 11502-ai-future 長出同款頁面。
+// 課名、海報牆錨點、QR 路徑都由 slug 對回 course.json／talks.json；courses.json 的 unlisted（籌備中／封存）也建。
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTalks } from '@/lib/content';
+import { getCourseBySlug, getLectureCourses, getTalks, semesterPhase, talkQrPath } from '@/lib/content';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
-const COURSE_SHORT = 'AI未來應用與趨勢探索';
-const COURSE_FULL = 'AI未來應用與趨勢探索：洄瀾的智慧未來';
-const WALL_HREF = '/courses/11501-ai-future/#talks';
 
 const MOE_LABELS = {
   b1_ethics: '倫理法律', b1_rights: '權益尊重', b2_risk: '資安風險',
@@ -18,10 +19,26 @@ const MOE_LABELS = {
 };
 const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 
+/* ── 課程脈絡：slug → courseDir、課名（長／短）、海報牆錨點、學期時相 ── */
+
+function resolveCourse(slug) {
+  const { course, indexEntry } = getCourseBySlug(slug);
+  if ((course?.kind || indexEntry?.kind) !== 'lecture-series') return null;
+  const full = course?.name || indexEntry?.name || '';
+  return {
+    slug,
+    courseDir: indexEntry.courseDir,
+    full,
+    short: full.split('：')[0], // 「AI未來應用與趨勢探索：洄瀾的智慧未來」→ 冒號前那段
+    wallHref: `/courses/${slug}/#talks`,
+    phase: semesterPhase(course?.semester),
+  };
+}
+
 /* ── 資料存取（容錯：getTalks() 可能回整份物件或純陣列） ── */
 
-function listTalks() {
-  const data = getTalks();
+function listTalks(courseDir) {
+  const data = getTalks(courseDir);
   const talks = Array.isArray(data) ? data : data && Array.isArray(data.talks) ? data.talks : [];
   return [...talks].sort((a, b) => talkNo(a) - talkNo(b));
 }
@@ -32,8 +49,8 @@ function talkNo(talk) {
   return digits ? Number(digits) : 0;
 }
 
-function findTalk(id) {
-  const talks = listTalks();
+function findTalk(courseDir, id) {
+  const talks = listTalks(courseDir);
   const index = talks.findIndex((t) => t.id === id);
   if (index === -1) return { talk: null, prev: null, next: null };
   return {
@@ -85,59 +102,71 @@ function buildEventJsonLd(talk) {
   return event;
 }
 
-/* ── 靜態路由：t01–t12 全建（tba 亦建占位詳情頁），其餘 id 落 404 ── */
+/* ── 靜態路由：每門演講課 × t01–t12 全建（tba 亦建占位詳情頁），其餘落 404 ── */
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return listTalks().map((talk) => ({ id: talk.id }));
+  // 每門 kind=lecture-series 的課（含 courses.json 的 unlisted：籌備中／封存）× 它的 t01–t12
+  return getLectureCourses().flatMap((c) =>
+    listTalks(c.courseDir).map((talk) => ({ slug: c.slug, id: talk.id }))
+  );
 }
 
 export async function generateMetadata({ params }) {
-  const { id } = await params;
-  const { talk } = findTalk(id);
-  if (!talk) return { title: `找不到場次｜${COURSE_SHORT}` };
+  const { slug, id } = await params;
+  const ctx = resolveCourse(slug);
+  if (!ctx) return { title: '找不到場次' };
+  const { talk } = findTalk(ctx.courseDir, id);
+  if (!talk) return { title: `找不到場次｜${ctx.short}` };
+
+  // 籌備中的學期（phase=future）：頁面先長出來給人預覽，但不給搜尋引擎收錄——
+  // 「講者確認後公布」的占位頁被收錄只會誤導。本學期與封存學期照常收錄。
+  const robots = ctx.phase === 'future' ? { index: false, follow: false } : null;
+  const withRobots = (meta) => (robots ? { ...meta, robots } : meta);
 
   const no = talkNo(talk);
   if (talk.status === 'tba') {
-    return {
-      title: `第 ${no} 場演講（敬請期待）｜${COURSE_SHORT}`,
-      description: `「${COURSE_FULL}」12 場系列演講第 ${no} 場，講者與講題確認後於本頁公布。`,
-    };
+    return withRobots({
+      title: `第 ${no} 場演講（敬請期待）｜${ctx.short}`,
+      description: `「${ctx.full}」12 場系列演講第 ${no} 場，講者與講題確認後於本頁公布。`,
+    });
   }
   // 講者已敲定、講題還沒回來：別再說「講者確認後公布」，那已經不是事實
   if (!talk.title) {
     const who = talk.speaker?.name ? `講者${talk.speaker.name}` : '講者';
-    return {
-      title: `第 ${no} 場演講（講題公布中）｜${COURSE_SHORT}`,
-      description: `「${COURSE_FULL}」12 場系列演講第 ${no} 場，${who}已確認，講題確認後於本頁公布。`,
-    };
+    return withRobots({
+      title: `第 ${no} 場演講（講題公布中）｜${ctx.short}`,
+      description: `「${ctx.full}」12 場系列演講第 ${no} 場，${who}已確認，講題確認後於本頁公布。`,
+    });
   }
 
   const title = talk.speaker?.name
-    ? `${talk.title}｜${talk.speaker.name}｜${COURSE_SHORT}`
-    : `${talk.title}｜${COURSE_SHORT}`;
+    ? `${talk.title}｜${talk.speaker.name}｜${ctx.short}`
+    : `${talk.title}｜${ctx.short}`;
   const description =
-    squeeze(talk.abstract) || `「${COURSE_FULL}」12 場系列演講第 ${no} 場。`;
+    squeeze(talk.abstract) || `「${ctx.full}」12 場系列演講第 ${no} 場。`;
 
   if (talk.status === 'cancelled') {
     const note = talk.cancelNote || '停課';
-    return {
+    return withRobots({
       title: `【${note}・本場取消】${title}`,
       description: `第 ${no} 場因${note}取消。${description}`,
-    };
+    });
   }
 
   const openGraph = { title, description };
   if (talk.poster) openGraph.images = [`${BASE}${talk.poster}`];
-  return { title, description, openGraph };
+  return withRobots({ title, description, openGraph });
 }
 
 /* ── 頁面 ── */
 
 export default async function TalkDetailPage({ params }) {
-  const { id } = await params;
-  const { talk, prev, next } = findTalk(id);
+  const { slug, id } = await params;
+  const ctx = resolveCourse(slug);
+  if (!ctx) notFound();
+  const { talk, prev, next } = findTalk(ctx.courseDir, id);
   if (!talk) notFound();
 
   const no = talkNo(talk);
@@ -156,9 +185,9 @@ export default async function TalkDetailPage({ params }) {
       ) : null}
 
       <p>
-        <Link className="tdp-back" href={WALL_HREF}>← 回十二場演講</Link>
+        <Link className="tdp-back" href={ctx.wallHref}>← 回十二場演講</Link>
       </p>
-      <p className="tdp-course">{COURSE_FULL}——12 場系列演講</p>
+      <p className="tdp-course">{ctx.full}——12 場系列演講</p>
 
       <header className="tdp-head">
         <p className="tdp-badges">
@@ -318,10 +347,11 @@ export default async function TalkDetailPage({ params }) {
         </section>
       ) : null}
 
+      {/* QR 檔名規則見 lib/content.js talkQrPath：115-1 沿用 talk-tNN.png、其他學期帶 courseDir */}
       <section className="tdp-qr" aria-label="用手機接著看">
         <img
           className="tdp-qr-img"
-          src={`${BASE}/images/qr/talk-${talk.id}.png`}
+          src={`${BASE}${talkQrPath(ctx.courseDir, talk.id)}`}
           alt={`第 ${no} 場頁面的 QR code`}
           width="104"
           height="104"
@@ -335,11 +365,11 @@ export default async function TalkDetailPage({ params }) {
 
       <nav className="tdp-nav" aria-label="場次導覽">
         <span>
-          {prev ? <Link href={`/courses/11501-ai-future/talks/${prev.id}/`}>← 第 {talkNo(prev)} 場</Link> : null}
+          {prev ? <Link href={`/courses/${slug}/talks/${prev.id}/`}>← 第 {talkNo(prev)} 場</Link> : null}
         </span>
-        <Link href={WALL_HREF}>回十二場演講</Link>
+        <Link href={ctx.wallHref}>回十二場演講</Link>
         <span>
-          {next ? <Link href={`/courses/11501-ai-future/talks/${next.id}/`}>第 {talkNo(next)} 場 →</Link> : null}
+          {next ? <Link href={`/courses/${slug}/talks/${next.id}/`}>第 {talkNo(next)} 場 →</Link> : null}
         </span>
       </nav>
     </article>

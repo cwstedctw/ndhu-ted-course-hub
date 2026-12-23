@@ -80,7 +80,12 @@ function readJson(file, { required = true } = {}) {
 }
 
 const coursesIdx = readJson(path.join(CONTENT_DIR, "courses.json"));
-const courses = Array.isArray(coursesIdx?.courses) ? coursesIdx.courses : [];
+// courses（本學期列出）＋ unlisted（建頁不列出：籌備中／封存，2026-10-28 換學期工程）——
+// 兩批的課程頁與場次頁都是「必須存在」的路由
+const courses = [
+  ...(Array.isArray(coursesIdx?.courses) ? coursesIdx.courses : []),
+  ...(Array.isArray(coursesIdx?.unlisted) ? coursesIdx.unlisted : []),
+];
 
 /**
  * 必須存在的路由清單。每筆：

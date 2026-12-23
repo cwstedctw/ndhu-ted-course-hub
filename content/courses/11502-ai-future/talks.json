@@ -1,0 +1,265 @@
+{
+  "courseDir": "11502-ai-future",
+  "moeIndicators": [
+    "b1_ethics",
+    "b1_rights",
+    "b2_risk",
+    "b2_verify",
+    "b3_impact",
+    "b3_account"
+  ],
+  "talks": [
+    {
+      "id": "t01",
+      "no": 1,
+      "status": "tba",
+      "date": "2027-03-05",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t02",
+      "no": 2,
+      "status": "tba",
+      "date": "2027-03-12",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t03",
+      "no": 3,
+      "status": "tba",
+      "date": "2027-03-19",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t04",
+      "no": 4,
+      "status": "tba",
+      "date": "2027-03-26",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t05",
+      "no": 5,
+      "status": "tba",
+      "date": "2027-04-09",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t06",
+      "no": 6,
+      "status": "tba",
+      "date": "2027-04-16",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t07",
+      "no": 7,
+      "status": "tba",
+      "date": "2027-04-23",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t08",
+      "no": 8,
+      "status": "tba",
+      "date": "2027-05-07",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t09",
+      "no": 9,
+      "status": "tba",
+      "date": "2027-05-14",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t10",
+      "no": 10,
+      "status": "tba",
+      "date": "2027-05-21",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t11",
+      "no": 11,
+      "status": "tba",
+      "date": "2027-05-28",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    },
+    {
+      "id": "t12",
+      "no": 12,
+      "status": "tba",
+      "date": "2027-06-04",
+      "time": null,
+      "venue": "理工二館 ZT講堂 C101（待課務確認）",
+      "title": null,
+      "speaker": {
+        "name": null,
+        "title": null,
+        "org": null,
+        "photo": null,
+        "links": null
+      },
+      "abstract": null,
+      "moe": [],
+      "poster": null,
+      "worksheetUrl": null,
+      "materials": []
+    }
+  ]
+}

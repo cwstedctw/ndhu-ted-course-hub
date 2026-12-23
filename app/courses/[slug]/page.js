@@ -1,11 +1,14 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
-  getCourses,
+  getCourseIndexEntries,
   getCourseBySlug,
+  getCurrentSemester,
   getSite,
   getTalks,
   getShowcase,
   getPosterMap,
+  semesterPhase,
 } from '@/lib/content';
 import CourseHero from '@/components/course/CourseHero';
 import TalksWall from '@/components/course/TalksWall';
@@ -30,17 +33,15 @@ import { makeL, enTree } from '@/lib/i18n';
 // AA/AB 兩頁吃同一檔；單班課 sectionId=null → 取 sections[0]（lib/content.js 合約）。
 // 區塊順序＝§4.3 區塊 1–11；kind=lecture-series → hero 之後第一個主區塊＝互動總海報（#talks，
 // 點講者照片進場次頁；2026-08-20 取代原 §4.4 的 12 張海報牆——海報牆只在點擊地圖缺席時回租）。
+// 2026-10-28 換學期工程（docs/SEMESTER-SWITCH.md）：courses.json 的 unlisted（籌備中／封存）也建頁；
+// 課程學期 ≠ 目前學期時加橫幅與學期徽章、關「本週」高亮，籌備中的頁不給搜尋引擎收錄。
+// 本學期的八個班：DOM 一個字不變。
 
 export const dynamicParams = false;
 
-function courseIndexList() {
-  const data = getCourses();
-  return Array.isArray(data) ? data : asArray(data?.courses);
-}
-
 export function generateStaticParams() {
-  // 讀 courses.json 展開 8 條路由（8 個班；AA/AB 各自成頁）
-  return courseIndexList().map((c) => ({ slug: c.slug }));
+  // 讀 courses.json 展開路由：courses（本學期各班；AA/AB 各自成頁）＋ unlisted（籌備中／封存）
+  return getCourseIndexEntries().map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -48,7 +49,8 @@ export async function generateMetadata({ params }) {
   const { course, indexEntry } = getCourseBySlug(slug) || {};
   const site = getSite();
   const brand = site?.brand?.name || 'NDHU TED Course Hub';
-  const semester = site?.brand?.semester || course?.semester || '';
+  // 學期以這門課自己的為準（封存頁、籌備頁的 title 才不會印成本站目前學期）
+  const semester = course?.semester || site?.brand?.semester || '';
   const name = course?.name || indexEntry?.name || '課程';
   const sectionLabel = hasText(indexEntry?.sectionLabel) ? ` ${indexEntry.sectionLabel}` : '';
   const isLecture = (course?.kind || indexEntry?.kind) === 'lecture-series';
@@ -60,10 +62,13 @@ export async function generateMetadata({ params }) {
       : `${name}課程介紹`;
   if (isLecture) description = `${description}・12 場系列演講`;
 
-  return {
+  const meta = {
     title: [`${name}${sectionLabel}`, semester].filter(Boolean).join('｜'),
     description: description.slice(0, 155),
   };
+  // 籌備中的學期先長頁面給人預覽，但不給搜尋引擎收錄（本學期與封存頁照常收錄）
+  if (semesterPhase(course?.semester) === 'future') meta.robots = { index: false, follow: false };
+  return meta;
 }
 
 export default async function CoursePage({ params }) {
@@ -72,6 +77,10 @@ export default async function CoursePage({ params }) {
   if (!resolved || !resolved.course) notFound();
   const { course, section, indexEntry } = resolved;
   const site = getSite();
+
+  // 這門課相對本站目前學期：'current'（本學期）／'past'（封存）／'future'（籌備中）
+  const currentSemester = getCurrentSemester();
+  const phase = semesterPhase(course.semester, currentSemester);
 
   // 班別語言 profile（2026-08-26，工單第 21–22 項）：
   // AA＝en-primary-zh-support（英文為主、繁中並列支援）、AB＝zh-primary-en-terms。
@@ -86,9 +95,10 @@ export default async function CoursePage({ params }) {
   const introPending = !intro || isPending(intro); // intro 整包 pending（骨架課）→ 整塊水波
   const hub = course.hub || {};
 
-  // AA/AB 兄弟班切換：courses.json 同 courseDir 的另一筆（時間由該班 sections[] 帶出）
+  // AA/AB 兄弟班切換：courses.json 同 courseDir 的另一筆（時間由該班 sections[] 帶出）；
+  // 同一個 courseDir 的兩班一定在同一批（courses 或 unlisted），所以兩批一起找即可
   const siblingEntry = indexEntry
-    ? courseIndexList().find(
+    ? getCourseIndexEntries().find(
         (c) => c.courseDir === indexEntry.courseDir && c.slug !== indexEntry.slug
       )
     : null;
@@ -105,16 +115,16 @@ export default async function CoursePage({ params }) {
       }
     : null;
 
-  // 演講課：12 場資料（talks.json）＋總海報點擊地圖
+  // 演講課：12 場資料（content/courses/<courseDir>/talks.json）＋總海報點擊地圖
   let talks = [];
   if (isLecture) {
-    const data = getTalks();
+    const data = getTalks(indexEntry.courseDir);
     talks = Array.isArray(data) ? data : asArray(data?.talks);
   }
   // 互動總海報（2026-08-20 Ted 拍板）：海報＋點擊地圖都在 → 總海報就是演講區唯一入口，
   // 12 張海報牆不再上課程頁（單場海報都在各自詳情頁）。地圖還沒出（例如下學期
   // 海報未定）→ 自動退回原本的「海報牆＋靜態總海報」兩區。
-  const posterMap = isLecture && hasText(hub.coursePoster) ? getPosterMap() : null;
+  const posterMap = isLecture && hasText(hub.coursePoster) ? getPosterMap(indexEntry.courseDir) : null;
   const interactivePoster = Boolean(posterMap) && talks.length > 0;
 
   // 上學期作品：hub.showcaseRefs → showcase/114-2.json items 對照（refs 空＝整區不出現：首次開課的課沒有上學期作品）
@@ -174,6 +184,7 @@ export default async function CoursePage({ params }) {
 
   const body = (
     <>
+      <SemesterBanner phase={phase} courseSemester={course.semester} currentSemester={currentSemester} />
       <CourseHero
         course={course}
         section={section}
@@ -182,6 +193,7 @@ export default async function CoursePage({ params }) {
         enrollUrl={site?.enrollUrl}
         L={L}
         en={en}
+        semesterPhase={phase}
       />
       <SectionNav items={navItems} navAria={L.c('navAria', '頁內導覽')} />
       {isLecture && !interactivePoster ? <TalksWall talks={talks} courseSlug={slug} /> : null}
@@ -205,13 +217,19 @@ export default async function CoursePage({ params }) {
         <>
           <IntroBento intro={intro} L={L} en={enIntro} />
           <GradingDonut
-            grading={asArray(intro.grading).map((g) =>
-              // 一課兩班的評分說明可分班（course.json grading[].subBySection），
-              // 沒給就用共用 sub——2026-09-02 AB 頁曾把「AA 遇停課併週」印給 AB 學生看。
-              g && typeof g === 'object' && hasText(g.subBySection?.[section?.id])
-                ? { ...g, sub: g.subBySection[section.id] }
-                : g
-            )}
+            grading={
+              // grading 還是 pending 物件（115-2 骨架：教學計畫未送）→ 原樣交給元件畫水波；
+              // 以前這裡一律 asArray()，pending 物件會變成 []、整個區塊消失，頁內導覽的 #grading 就指到空（2026-10-28 抓到）
+              isPending(intro.grading)
+                ? intro.grading
+                : asArray(intro.grading).map((g) =>
+                    // 一課兩班的評分說明可分班（course.json grading[].subBySection），
+                    // 沒給就用共用 sub——2026-09-02 AB 頁曾把「AA 遇停課併週」印給 AB 學生看。
+                    g && typeof g === 'object' && hasText(g.subBySection?.[section?.id])
+                      ? { ...g, sub: g.subBySection[section.id] }
+                      : g
+                  )
+            }
             gradingNote={intro.gradingNote}
             L={L}
             en={enIntro}
@@ -220,7 +238,9 @@ export default async function CoursePage({ params }) {
             weeksSystem={course.weeksSystem}
             phases={intro.phases}
             weeklyPlan={intro.weeklyPlan}
-            weekOneStart={site?.weekOneStart}
+            // site.json 的 weekOneStart 是「本學期」W1 週一；封存頁與籌備頁拿它算「本週」會算錯週，
+            // 所以只有本學期的課開高亮，其他時相傳 null＝休眠
+            weekOneStart={phase === 'current' ? site?.weekOneStart : null}
             weeklyOverrides={section?.weeklyOverrides}
             scheduleNote={section?.scheduleNote}
             scheduleNoteEn={en?.sections?.[section?.id]?.scheduleNote}
@@ -272,6 +292,37 @@ export default async function CoursePage({ params }) {
   // 英文班才包一層 lang="en"（根 <html> 是 zh-Hant-TW，不包會讓讀屏器拿中文語音念英文）。
   // 繁中班原樣輸出、DOM 不多一層，其他七個班的版型完全不受影響。
   return L.isEn ? <div lang="en">{body}</div> : body;
+}
+
+/* 換學期橫幅（2026-10-28）：課程學期 ≠ 本站目前學期才出現——
+   past＝封存頁（網址與內容保留備查）、future＝籌備中（講者、時間與教室陸續確認）。
+   本學期的課回 null，DOM 一個字不加。 */
+function SemesterBanner({ phase, courseSemester, currentSemester }) {
+  if (phase !== 'past' && phase !== 'future') return null;
+  const past = phase === 'past';
+  return (
+    <div className={`sem-banner ${past ? 'past' : 'future'}`} role="note">
+      <style>{`
+.sem-banner { font-size: 14px; line-height: 1.7; padding: 10px 0; border-bottom: 1px solid var(--line, #E5DCC3); }
+.sem-banner.past { background: #ECE7D8; color: var(--ink-80, #3B3930); }
+.sem-banner.future { background: var(--gold-tint, #F7EAD1); color: var(--gold-deep, #7A5A1E); }
+.sem-banner a { font-weight: 700; }
+      `}</style>
+      <div className="container">
+        {past ? (
+          <>
+            這是 {courseSemester} 學期的課程頁，課程已結束、內容保留備查。目前學期是 {currentSemester}，
+            <Link href="/courses/">看這學期的開課清單 →</Link>
+          </>
+        ) : (
+          <>
+            這是 {courseSemester} 學期的課程頁，還在籌備：講者、上課時間與教室陸續確認，開學前會更新。
+            目前學期是 {currentSemester}。
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /* 課程頁 QR：投影或列印時，讓現場的人掃了直接開這一頁。

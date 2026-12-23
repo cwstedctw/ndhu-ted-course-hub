@@ -6,7 +6,8 @@ import { asArray, hasText, withBase } from './pending';
 // 點誰就進誰那場的詳情頁——原本「12 張海報牆＋總海報」兩區同頁太吵，同樣的 12 場出現兩次。
 // 單場海報沒有消失：各自住在 /talks/tXX/ 詳情頁裡。
 //
-// 點擊區座標來自 public/images/courses/11501-ai-future-poster-map.json——
+// 點擊區座標來自 public/images/courses/<courseDir>-poster-map.json（lib/content.js getPosterMap(courseDir)；
+// 2026-10-28 起不綁 11501-ai-future，每門演講課一張）——
 // 與海報同一次渲染由 make_course_poster.py 實量產出（百分比，縮放不走位），別手改。
 // map 或 talks 缺 → 回退成純靜態海報區（下學期海報還沒出時，課程頁會改租 12 張海報牆）。
 //

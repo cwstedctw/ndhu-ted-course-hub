@@ -21,7 +21,8 @@
 - **不用 Tailwind**——全域 CSS 設計 token（`--*` 變數，自原型 styles.css 移植）
 - `output: 'export'`、`trailingSlash: true`、`images.unoptimized: true`
 - `basePath`／`assetPrefix` 吃環境變數 `BASE_PATH`（本機空字串；CI 設 `/ndhu-ted-course-hub`）
-- 共用資料介面＝`lib/content.js`（`getSite()`、`getAnnouncements()`、`getCourses()`、`getCourseBySlug(slug)`、`getTalks()`、`getShowcase()`），頁面一律經它讀 `content/`，不直接 import JSON
+- 共用資料介面＝`lib/content.js`（`getSite()`、`getAnnouncements()`、`getCourses()`、`getCourseIndexEntries()`、`getCourseBySlug(slug)`、`getLectureCourses()`、`getTalks(courseDir)`、`getPosterMap(courseDir)`、`semesterPhase()`、`getShowcase()`），頁面一律經它讀 `content/`，不直接 import JSON
+- 演講課路由不綁學期（2026-10-28）：`app/courses/[slug]/talks/[id]/` 與 `[slug]/talks/` 對每門 `kind=lecture-series` 的課都建（含 `courses.json` 的 `unlisted`），115-1 的網址一字不變；換學期步驟見 `docs/SEMESTER-SWITCH.md`
 
 ### v1 裁決偏離計畫書之註記
 
@@ -62,9 +63,10 @@ npm run build      # 一條龍：validate → ics → decks → next build → s
 content/
   site.json            全站設定（品牌、scoreUrl、頁尾署名、about、buildLog 開關）
   announcements.json   首頁公告
-  courses.json         8 班索引＋ slug→(courseDir, sectionId) 路由對照
-  courses/<課程>/course.json   一課一檔（6 檔）；AA/AB 由 sections[] 建站展開
-  courses/11501-ai-future/talks.json   12 場演講
+  courses.json         課程索引：courses（本學期卡片牆，115-1＝8 班）＋ unlisted（建頁不列出：
+                       下學期籌備中／上學期封存）＋ slug→(courseDir, sectionId) 路由對照
+  courses/<課程>/course.json   一課一檔；AA/AB 由 sections[] 建站展開
+  courses/<演講課>/talks.json  演講課 12 場（11501-ai-future＝115-1；11502-ai-future＝115-2 骨架）
   showcase/114-2.json  上學期精選作品
 ```
 
@@ -110,6 +112,13 @@ JSON Schema 實際住在 **repo 根的 `schema/`**（不在 `content/` 裡）；
 2. **課程介紹簡報**（19 頁 deck）——老師端簡報產線讀**同一份** course.json 產出，供課堂投影。產線與課程私有備忘（internal notes、講者提醒）不在本 repo。
 
 因此：改課程內容**一律改 course.json**，不要在頁面元件裡硬編；也不要為簡報另開第二份內容檔——內容分兩家一定漂移。schema 已保留 `sections[].deckName` 對應各班簡報名。
+
+## 換學期（2026-10-28 起）
+
+一個學期一個課程資料夾（`content/courses/115NN-…/`），`courses.json` 用 `courses`（本學期列出）
+與 `unlisted`（建頁不列出）兩批控制誰上首頁；上學期的課搬進 `unlisted` 就是封存（網址與內容不變），
+下學期的課先放 `unlisted` 就能預先長出頁面與 QR。步驟、時程與只有陳文盛老師能拍板的事，
+全在 **`docs/SEMESTER-SWITCH.md`**；validate 規則 #21 擋「只切一半」。
 
 ## 部署：GitHub Pages
 

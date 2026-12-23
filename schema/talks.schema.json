@@ -11,7 +11,9 @@
   ],
   "properties": {
     "courseDir": {
-      "const": "11501-ai-future"
+      "$comment": "＝所在資料夾名（validate #5 對位）。2026-10-28 起不綁 11501-ai-future：每個學期的演講課一份 talks.json。",
+      "type": "string",
+      "pattern": "^\\d{5}-[a-z0-9]+(-[a-z0-9]+)*$"
     },
     "moeIndicators": {
       "$comment": "上限＝負責任 AI 六面向的個數（2026-07-20 由三指標改六面向時漏改，補上）",
