@@ -1,7 +1,7 @@
 """115-2 新版課程網：像真人一樣走一輪。首頁 → 一週 → 一門課 → 往上回；捲動不會跑掉；課綱內容一句沒少。
 
 用法：先 npm run build，再 python scripts/qa/walk_1152.py（約一分鐘）。退出碼 1＝有一項不過。
-五段各開一個瀏覽器同時跑，互不相依。預期內容直接從 content/1152/courses.json 算，不看畫面程式怎麼寫。
+六段各開一個瀏覽器同時跑，互不相依。預期內容直接從 content/1152/courses.json 算，不看畫面程式怎麼寫。
 """
 import json
 import re
@@ -226,6 +226,23 @@ def phone(b):
     return t.err + pc.err
 
 
+def long_titles(b):
+    """講題還沒公布時十二場都是短句，看不出長講題會不會壓到筆畫；塞真的長度進去量"""
+    long = {'zh': '從 AI for GIS 到 GIS for AI：日本 GeoAI 發展路徑對台灣智慧防災治理轉型之啟示',
+            'en': "From AI for GIS to GIS for AI: What Japan's GeoAI Path Means for Taiwan's Smart Disaster Governance"}
+    errs = []
+    for w in (320, 390, 800, 1280):
+        t = Tab(b, viewport={'width': w, 'height': 900}); g = t.p
+        for l, text in long.items():
+            t.go(f'/courses/11502-ai-future/?t=posters&lang={l}')
+            g.evaluate("t=>document.querySelectorAll('.tp-text>span').forEach((s,i)=>{if(i%3!=1)s.textContent=t})", text)
+            bad = g.evaluate("""()=>[...document.querySelectorAll('.tposter')].filter(e=>{const r=x=>x.getBoundingClientRect(),c=r(e),a=r(e.querySelector('.tp-art')),d=r(e.querySelector('.tp-text b')),s=r(e.querySelector('.tp-text>span'));
+              return d.top<a.bottom-1||s.bottom>c.bottom+1||s.right>c.right+1}).length""")
+            ok(f'海報分頁 {w} 寬 {l}：長講題不壓到筆畫、不超出海報（{bad} 張有問題）', not bad and not g.evaluate('document.documentElement.scrollWidth>innerWidth'))
+        errs += t.err
+    return errs
+
+
 def history_and_slow(b):
     """上一頁／下一頁時，網址、內容、語言要說同一件事；程式下載不到也要看得到內容"""
     errs = []
@@ -280,8 +297,8 @@ def run(f):
 
 
 U = start()
-with ThreadPoolExecutor(5) as ex:
-    err = [x for r in ex.map(run, (three_levels, content_kept, static_side, phone, history_and_slow)) for x in r]
+with ThreadPoolExecutor(6) as ex:
+    err = [x for r in ex.map(run, (three_levels, content_kept, static_side, phone, history_and_slow, long_titles)) for x in r]
 bad = [n for k, n in R if not k]
 print(f'{len(R)} 項，{len(bad)} 項不過；程式錯誤 {len(err)}')
 for x in bad + err:
