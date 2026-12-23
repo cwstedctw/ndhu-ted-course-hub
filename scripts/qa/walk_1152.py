@@ -42,7 +42,9 @@ class Tab:
         self.p.set_default_timeout(6000)
         self.err = []
         self.p.on('pageerror', lambda e: self.err.append(str(e)[:200]))
-        self.p.on('response', lambda r: self.err.append(f'{r.status} {r.url}') if r.status >= 400 else None)
+        # Windows 上建的舊版頁面，預先載入的 __next.….txt 檔名跟網址對不上（SEMESTER-SWITCH.md §6），線上沒有這個問題
+        known = lambda r: sys.platform == 'win32' and '/__next.' in r.url
+        self.p.on('response', lambda r: self.err.append(f'{r.status} {r.url}') if r.status >= 400 and not known(r) else None)
 
     def go(self, q):
         self.p.goto('about:blank')
