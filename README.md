@@ -1,6 +1,6 @@
 # NDHU TED Course Hub
 
-陳文盛老師 115-1 學期課程入口網站：8 班課程頁、演講課互動總海報與單場頁（t01–t12）、作品展、成績查詢跳轉。
+陳文盛老師的課程入口網站。115-1：8 班課程頁、演講課互動總海報與單場頁（t01–t12）、作品展、成績查詢跳轉；115-2：四個班的新版課程網（`/1152/`）。
 純靜態（SSG）、`content/` JSON 驅動、零後端、**零學生個資**。
 
 **repo 位置（2026-08-26 確認）**：`D:\Ted_data\active\ndhu-ted-course-hub`——已搬出 wailan_agent、
@@ -22,7 +22,7 @@
 - `output: 'export'`、`trailingSlash: true`、`images.unoptimized: true`
 - `basePath`／`assetPrefix` 吃環境變數 `BASE_PATH`（本機空字串；CI 設 `/ndhu-ted-course-hub`）
 - 共用資料介面＝`lib/content.js`（`getSite()`、`getAnnouncements()`、`getCourses()`、`getCourseIndexEntries()`、`getCourseBySlug(slug)`、`getLectureCourses()`、`getTalks(courseDir)`、`getPosterMap(courseDir)`、`semesterPhase()`、`getShowcase()`），頁面一律經它讀 `content/`，不直接 import JSON
-- 演講課路由不綁學期（2026-10-28）：`app/courses/[slug]/talks/[id]/` 與 `[slug]/talks/` 對每門 `kind=lecture-series` 的課都建（含 `courses.json` 的 `unlisted`），115-1 的網址一字不變；換學期步驟見 `docs/SEMESTER-SWITCH.md`
+- 演講課路由不綁學期（2026-10-28）：`app/(v1)/courses/[slug]/talks/[id]/` 與 `[slug]/talks/` 對每門 `kind=lecture-series` 的課都建（含 `courses.json` 的 `unlisted`），115-1 的網址一字不變；換學期步驟見 `docs/SEMESTER-SWITCH.md`
 
 ### v1 裁決偏離計畫書之註記
 
@@ -61,7 +61,8 @@ npm run build      # 一條龍：validate → ics → decks → next build → s
 
 ```
 content/
-  site.json            全站設定（品牌、scoreUrl、頁尾署名、about、buildLog 開關）
+  1152/courses.json    115-2 新版的四班資料（中英成對；schema/semester.schema.json）
+  site.json            全站設定（currentSemester＝現在是哪個學期、品牌、scoreUrl、頁尾署名、about、buildLog 開關）
   announcements.json   首頁公告
   courses.json         課程索引：courses（本學期卡片牆，115-1＝8 班）＋ unlisted（建頁不列出：
                        下學期籌備中／上學期封存）＋ slug→(courseDir, sectionId) 路由對照
@@ -113,12 +114,19 @@ JSON Schema 實際住在 **repo 根的 `schema/`**（不在 `content/` 裡）；
 
 因此：改課程內容**一律改 course.json**，不要在頁面元件裡硬編；也不要為簡報另開第二份內容檔——內容分兩家一定漂移。schema 已保留 `sections[].deckName` 對應各班簡報名。
 
-## 換學期（2026-10-28 起）
+## 換學期、115-2 新版
 
-一個學期一個課程資料夾（`content/courses/115NN-…/`），`courses.json` 用 `courses`（本學期列出）
-與 `unlisted`（建頁不列出）兩批控制誰上首頁；上學期的課搬進 `unlisted` 就是封存（網址與內容不變），
-下學期的課先放 `unlisted` 就能預先長出頁面與 QR。步驟、時程與只有陳文盛老師能拍板的事，
-全在 **`docs/SEMESTER-SWITCH.md`**；validate 規則 #21 擋「只切一半」。
+115-2 起改用新版（整學期 → 一週 → 一門課、中英並列），115-1 舊版原樣留著：`app/(v1)/`＝舊版、`app/(s1152)/`＝新版，
+兩套外框互不影響。新版的課程資料只有一份 `content/1152/courses.json`。哪些檔在做什麼、講者確定後改哪裡、
+換學期那天怎麼做，全在 **`docs/SEMESTER-SWITCH.md`**。本檔其餘段落（course.json、langProfile、簡報產線）講的是 115-1 舊版。
+
+動到新版之後，除了 `npm run build`，再跑這兩支（需 Python 的 playwright）：
+
+```bash
+python scripts/qa/walk_1152.py    # 照真人走法點一輪、課綱內容一句沒少
+python scripts/qa/pages_1152.py   # 每頁 × 三語 × 幾種寬度：爆版、對比、漏翻、圖沒載入
+python scripts/qa/serve.py        # 開本機預覽
+```
 
 ## 部署：GitHub Pages
 

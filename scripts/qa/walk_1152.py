@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 D = json.loads((ROOT / 'content/1152/courses.json').read_text(encoding='utf-8'))
 C = {c['slug']: c for c in D['courses']}
 MID = 'today=2027-03-10'
+SWITCHED = json.loads((ROOT / 'content/site.json').read_text(encoding='utf-8'))['currentSemester'] == D['semester']  # 換學期了沒
 R = []
 
 
@@ -166,8 +167,16 @@ def static_side(b):
     hrefs = [a.get_attribute('href') for a in g.locator('.tposter').all()]; ok('第 n 張小圖點開第 n 場的海報', [re.search(r'11502-t(\d\d)-', h).group(1) for h in hrefs] == [f'{i:02d}' for i in range(1, 13)])
     ctx = b.new_context(**PC); g = ctx.new_page(); g.goto(U + '/courses/11502-ai-future/talks/t01/'); g.locator('a[href*="/courses/11502-ai-future/#talks"]').first.click(); g.wait_for_selector('.tposter'); ok('單場演講頁按「回海報牆」回到新課程頁的海報', '11502-ai-future' in g.url)
     for q in ('/1152/', '/courses/11502-it-apply/', '/courses/11502-ai-future/talks/t01/'):
-        ok(f'{q} 換學期前不給搜尋引擎收錄', 'noindex' in (OUT / q.strip('/') / 'index.html').read_text(encoding='utf-8'))
-    ok('115-1 首頁沒有連到 115-2', '1152' not in re.sub(r'<script[\s\S]*?</script>', '', (OUT / 'index.html').read_text(encoding='utf-8')))
+        ok(f'{q} ' + ('開放搜尋引擎收錄' if SWITCHED else '換學期前不給搜尋引擎收錄'), ('noindex' in (OUT / q.strip('/') / 'index.html').read_text(encoding='utf-8')) != SWITCHED)
+    seen = lambda f: re.sub(r'<script[\s\S]*?</script>', '', (OUT / f).read_text(encoding='utf-8'))
+    if SWITCHED:
+        ok('首頁是 115-2 的週次表', 'id="w17"' in seen('index.html'))
+        for f in ('1151/index.html', 'courses/index.html', 'courses/11501-ai-intro-aa/index.html'):
+            ok(f'{f} 有寫「已結束、內容保留」', '課程已結束、內容保留備查' in seen(f))
+        g.goto(U + '/1151/'); g.locator('.sem-banner a').click(); g.wait_for_selector('.sem'); ok('從 115-1 按「看這學期的課程」到新首頁，樣式沒混在一起', g.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(11, 30, 51)' and g.evaluate("getComputedStyle(document.querySelector('.head')).display") == 'flex' and g.locator('.site-head').count() == 0)
+    else:
+        ok('115-1 首頁沒有連到 115-2', '1152' not in seen('index.html'))
+        ok('/1151/ 跟現在的首頁內容一樣', re.sub(r'<link rel="canonical"[^>]*>', '', seen('1151/index.html')).split('<body')[1] == seen('index.html').split('<body')[1])
     return t.err
 
 
