@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 概念頁｜儀器會說謊：取樣、摺返、量化、判決</title>
+<style>
+:root{
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F1F5F4; --ink:#132525; --ink-soft:#3E5656; --mist:#5E7676;
+  --line:#D6E2E1; --teal:#0E7C7B; --teal-tint:#E2F0EF; --gold:#D9A441; --gold-deep:#7A5510; --gold-tint:#FBF0D9;
+  --red:#B4553F; --red-tint:#F7E4DE; --green:#2E7D4F; --green-tint:#DFF1E6; --dark:#062524;
+  --zh:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Heiti TC",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","SF Mono",Menlo,"DejaVu Sans Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+    --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+    --red:#E58B74; --red-tint:#3A2019; --green:#7FD3A0; --green-tint:#173A27; --dark:#041716; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A1A; --surface:#112424; --surface-2:#173030; --ink:#E6F2F2; --ink-soft:#BBD0CF; --mist:#8FA9A8;
+  --line:#26403F; --teal:#5CC8C6; --teal-tint:#123A39; --gold:#E8B85A; --gold-deep:#F3D08A; --gold-tint:#3A2F18;
+  --red:#E58B74; --red-tint:#3A2019; --green:#7FD3A0; --green-tint:#173A27; --dark:#041716; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16.5px;line-height:1.8}
+a{color:var(--teal)}
+code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border-radius:5px;padding:0 4px;overflow-wrap:anywhere;font-variant-ligatures:none}
+header.hero{background:var(--dark);color:#E6F2F2;padding:26px 0 20px}
+header .in,main{max-width:900px;margin:0 auto;padding:0 16px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.25;margin:6px 0 10px}
+.hero p{color:#BFD6D5;margin:6px 0}
+.hero nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.hero nav a{color:#F3D08A}
+main{padding-bottom:80px}
+section.sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:20px 0;scroll-margin-top:12px}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.4;margin:0 0 6px}
+h2 small{display:block;font-size:14px;color:var(--mist);font-weight:600;letter-spacing:.06em}
+.lead{color:var(--ink-soft);margin:2px 0 10px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:15px}
+.ctl label span.n{font-family:var(--mono);font-weight:700;color:var(--teal);min-width:7ch}
+.ctl input[type=range]{flex:1 1 200px;accent-color:var(--teal)}
+canvas{display:block;width:100%;background:var(--surface-2);border-radius:12px;border:1px solid var(--line)}
+.out{font-family:var(--mono);font-size:15px;background:var(--surface-2);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.guess{border:2px dashed var(--gold);border-radius:14px;padding:10px 14px;margin:12px 0;background:var(--gold-tint)}
+.guess b.q{display:block;color:var(--gold-deep)}
+.guess .opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:3px 12px}
+button:hover{border-color:var(--teal)}
+button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.reveal{display:none;margin-top:6px}
+.guess.done .reveal{display:block}
+.right{color:var(--green);font-weight:800}
+.wrong{color:var(--red);font-weight:800}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface-2)}
+.v{display:inline-block;font-weight:800;padding:0 10px;border-radius:8px}
+.PASS{background:var(--green-tint);color:var(--green)}.FAIL{background:var(--red-tint);color:var(--red)}.SKIP{background:var(--gold-tint);color:var(--gold-deep)}
+.note{padding:10px 14px;border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:0 10px 10px 0;margin:10px 0}
+.small{font-size:14.5px;color:var(--mist)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0}
+.toc a{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.toc a b{display:block;color:var(--teal);font-size:13px;letter-spacing:.06em}
+.led{width:56px;height:56px;border-radius:50%;background:#2a3a33;border:3px solid var(--line);transition:background .05s}
+.led.on{background:#39d36b;box-shadow:0 0 18px #39d36b}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer{color:var(--mist);font-size:14px;margin:30px 0}
+@media (max-width:640px){ section.sec{padding:14px 13px} }
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="kicker">AIoT 智慧裝置實作　WEEK 13　互動概念頁</div>
+  <h1>儀器會說謊——<br>除非你懂它怎麼說謊</h1>
+  <p>用攝影機量 LED 閃多快之前，先把八件事弄懂。每一節都有一個會動的東西，和一題「先猜再揭曉」。這一頁不上網、不收集資料；<b>所有動畫都放慢了，不會快速閃爍</b>。</p>
+  <nav><a href="student.html">學生步驟</a><a href="cheatsheet.html">指令小抄</a><a href="deck.html">投影片</a></nav>
+</div></header>
+<main>
+<div class="toc">
+  <a href="#period"><b>1</b>頻率、週期、切換間隔</a>
+  <a href="#sampler"><b>2</b>攝影機是取樣器：fps 與曝光</a>
+  <a href="#alias"><b>3</b>取樣定理與摺返</a>
+  <a href="#quant"><b>4</b>85 毫秒懸案：量化偏差</a>
+  <a href="#headtail"><b>5</b>頭尾平均為什麼準、它怕什麼</a>
+  <a href="#verdict"><b>6</b>PASS、FAIL、SKIP</a>
+  <a href="#rolling"><b>7</b>逐行曝光：一張照片量閃爍</a>
+  <a href="#board"><b>8</b>程式說的 vs 攝影機看到的</a>
+  <a href="#think"><b>9</b>名詞與想一想</a>
+</div>
+
+<section class="sec" id="period">
+  <h2><small>1</small>頻率、週期、切換間隔</h2>
+  <p class="lead"><code>blink.py --ms T</code> 的 T 是<b>切換間隔</b>：每 T 毫秒「亮變暗」或「暗變亮」一次。一亮一暗才是一個<b>週期</b>（2T），所以一秒閃 <b>500 ÷ T</b> 下（頻率，單位 Hz）。</p>
+  <div class="ctl"><label>切換間隔 T <input type="range" id="p-t" min="20" max="1000" step="10" value="300"><span class="n" id="p-tv"></span></label></div>
+  <div class="row"><div class="led" id="p-led" aria-hidden="true"></div><div class="out" id="p-out" style="flex:1 1 260px"></div></div>
+  <canvas id="p-cv" width="860" height="130" aria-label="一秒內的亮暗方波"></canvas>
+  <p class="small">上面那顆燈：T ≥ 200 照真的速度；更快的改成慢動作（不讓畫面快閃）。下面是一秒內的亮暗。</p>
+  <div class="guess" data-ans="5"><b class="q">先猜：T＝100，一秒閃幾下？</b>
+    <div class="opts"><button>2.5</button><button>5</button><button>10</button></div>
+    <div class="reveal">500 ÷ 100＝<b>5 下</b>：100 毫秒亮、100 毫秒暗，一個週期 200 毫秒，一秒 5 個週期。很多人會答 10——那是把「切換次數」當成「閃的次數」。</div></div>
+</section>
+
+<section class="sec" id="sampler">
+  <h2><small>2</small>攝影機是取樣器：每秒幾幀（fps）與曝光</h2>
+  <p class="lead">攝影機不是一直看，而是每 1000 ÷ fps 毫秒拍一張；每一張的快門開一小段時間（曝光），那段時間 LED 亮了多久，這一張就多亮。下面金色方塊＝每一張的快門，圓點＝那一張拍到的亮度。</p>
+  <div class="ctl">
+    <label>LED 切換間隔 <input type="range" id="s-t" min="20" max="300" step="5" value="100"><span class="n" id="s-tv"></span></label>
+    <label>攝影機 fps <input type="range" id="s-f" min="5" max="60" step="1" value="30"><span class="n" id="s-fv"></span></label>
+    <label>曝光（一幀的幾 %） <input type="range" id="s-e" min="5" max="100" step="5" value="50"><span class="n" id="s-ev"></span></label>
+  </div>
+  <div class="row"><button id="s-dark">教室很暗：自動曝光拉到 1/8 秒</button><button id="s-reset">回到 30 fps</button></div>
+  <canvas id="s-cv" width="860" height="220" aria-label="LED 方波與每一幀的快門"></canvas>
+  <div class="out" id="s-out"></div>
+  <div class="guess" data-ans="b"><b class="q">先猜：教室很暗，攝影機自動把每張的曝光拉到 1/8 秒（125 毫秒）。一秒最多拍幾張？</b>
+    <div class="opts"><button data-k="a">還是 30</button><button data-k="b">8</button><button data-k="c">60</button></div>
+    <div class="reveal">每張要開 125 毫秒，一秒最多塞 <b>8 張</b>。arduino-q 的驗收台紀錄就寫過：暗房裡自動曝光會讓 fps 掉到約 8。所以量測前要看「<b>實際量到的 fps</b>」，不是相機說的；能手動曝光就把曝光調短。另一個代價：曝光越長，切換剛好落在快門裡的那一張越常是「半亮」，越難判斷亮還是暗。</div></div>
+</section>
+
+<section class="sec" id="alias">
+  <h2><small>3</small>取樣定理（Nyquist）與摺返（aliasing）</h2>
+  <p class="lead">每秒看 fs 眼，信得過的上限是 <b>fs ÷ 2</b>。比它快的不會消失，而是摺回來，假扮成一個慢的頻率：看起來的頻率＝真的頻率離「fs 的整數倍」多遠。</p>
+  <div class="ctl">
+    <label>LED 真的頻率 <input type="range" id="a-f" min="0.5" max="40" step="0.5" value="29"><span class="n" id="a-fv"></span></label>
+    <label>攝影機 fps <input type="range" id="a-s" min="10" max="60" step="1" value="30"><span class="n" id="a-sv"></span></label>
+  </div>
+  <canvas id="a-cv" width="860" height="280" aria-label="真的頻率對看起來的頻率"></canvas>
+  <div class="out" id="a-out"></div>
+  <div class="row"><canvas id="a-wheel" width="220" height="220" style="width:180px;height:180px" aria-label="被取樣的車輪"></canvas>
+    <p class="small" style="flex:1 1 240px">右邊是一個每秒轉「真的頻率」圈的輪子，<b>只在攝影機拍照的那一瞬間畫出來</b>（而且放慢 20 倍播）。真的頻率接近 fps 時，它看起來轉得很慢、甚至倒轉——電影裡馬車輪倒轉就是這個。</p></div>
+  <div class="guess" data-ans="b"><b class="q">先猜：30 fps 的攝影機看一顆一秒閃 29 下的 LED，它會說閃幾下？</b>
+    <div class="opts"><button data-k="a">29</button><button data-k="b">1</button><button data-k="c">15</button><button data-k="d">0</button></div>
+    <div class="reveal"><b>1 下</b>：29 離 30 差 1。每一眼都比上一眼「晚一點點」，晚到第 30 眼剛好落後一整圈。把滑桿拉到 29、30、31 看看：30 是 0（跟快門同步，輪子停住），31 又是 1。<b>實際量的時候還要更保守</b>：每個亮、暗至少被拍到 2–3 幀才數得準，所以 fps 至少要 2500 ÷ 切換間隔。</div></div>
+</section>
+
+<section class="sec" id="quant">
+  <h2><small>4</small>85 毫秒懸案：量化偏差</h2>
+  <div class="note"><b>真實案件（2026-07-18 開發驗收台時）</b>：指令每 100 ms 切換，錄 4 秒數到 40 次切換＝平均 100 ms，完全正確；程式卻回報「實測 85 ms，誤差 −15.2%，FAIL」。</div>
+  <p class="lead">攝影機只能在「某一幀」看見切換，所以量到的每個間隔都是<b>整數幀</b>。下面用跟 <code>simcam.py</code> 一樣的方法模擬：隨機的開始時間、1 毫秒的時間抖動。</p>
+  <div class="ctl">
+    <label>攝影機 fps <input type="range" id="q-f" min="15" max="60" step="1" value="25"><span class="n" id="q-fv"></span></label>
+    <label>LED 切換間隔 <input type="range" id="q-t" min="50" max="300" step="5" value="100"><span class="n" id="q-tv"></span></label>
+  </div>
+  <div class="row"><button id="q-again">重錄一次（換開始時間）</button></div>
+  <canvas id="q-cv" width="860" height="220" aria-label="切換間隔的分布"></canvas>
+  <div class="out" id="q-out"></div>
+  <div class="guess" data-ans="c"><b class="q">先猜：25 fps（一幀 40 ms）量每 100 ms 切換的 LED。間隔的「中位數」會是多少？</b>
+    <div class="opts"><button data-k="a">100</button><button data-k="b">剛好在 100 附近亂跳</button><button data-k="c">黏在 80 或 120</button></div>
+    <div class="reveal">100 ms＝<b>2.5 幀</b>，量到的只會是 2 幀（80）或 3 幀（120）交錯——直方圖是<b>雙峰</b>。中位數是排序後正中間那個，誰多一個它就黏到誰那邊。這是<b>演算法造成的偏差</b>，不是雜訊：重錄一百次都一樣錯。頭尾平均不會（下一節）。把 fps 拉到 30：100 ms 剛好 3 幀，兩種都對——所以這個 bug 平常藏得很好。</div></div>
+</section>
+
+<section class="sec" id="headtail">
+  <h2><small>5</small>頭尾平均為什麼準、它怕什麼</h2>
+  <p class="lead">頭尾平均＝（最後一次切換 − 第一次）÷（次數 − 1）。每一次切換的時間都有「早一點或晚一點」的誤差（最多半幀）；把所有間隔加起來，中間每一個時間點<b>一加一減抵掉</b>，只剩頭尾兩個，再被 n−1 個間隔平分。下面的直線是真的切換時間，點是攝影機看到的。</p>
+  <div class="row"><button class="on" data-sc="ok">正常</button><button data-sc="miss">漏一拍</button><button data-sc="mix">混到前一段（1000 ms）</button></div>
+  <canvas id="h-cv" width="860" height="200" aria-label="真的切換時間與量到的切換時間"></canvas>
+  <div class="out" id="h-out"></div>
+  <div class="guess" data-ans="a"><b class="q">先猜：「漏一拍」（中間少看到一次切換，多出一個 200 ms 的間隔）時，誰會被騙？</b>
+    <div class="opts"><button data-k="a">頭尾平均</button><button data-k="b">中位數</button><button data-k="c">兩個都不會</button></div>
+    <div class="reveal"><b>頭尾平均</b>：頭尾沒變，次數卻少了一次，分母變小，平均就被拉大。中位數只看正中間，一個離群值動不了它——這就是當初有人選中位數的理由。真實例子：建這份教材時，第一次切錄影段落切錯了一點，1000 ms 那段尾巴混進幾個 100 ms 的間隔，<b>頭尾平均變成 590.9 ms，中位數還是 1000</b>。沒有永遠對的統計量，只有懂它什麼時候會錯的工程師。</div></div>
+</section>
+
+<section class="sec" id="verdict">
+  <h2><small>6</small>通過（PASS）、受測物錯（FAIL）、儀器不夠、跳過（SKIP）</h2>
+  <p class="lead">判決順序跟 <code>judge.py</code> 修好之後一樣：先看儀器夠不夠快（不夠就 SKIP），再看量到的對不對。</p>
+  <div class="ctl">
+    <label>設定切換間隔（ms，0＝應該不亮） <input type="range" id="v-t" min="0" max="500" step="10" value="100"><span class="n" id="v-tv"></span></label>
+    <label>實際量到的 fps <input type="range" id="v-f" min="5" max="60" step="0.01" value="24.96"><span class="n" id="v-fv"></span></label>
+    <label>頭尾平均（ms） <input type="range" id="v-m" min="0" max="600" step="0.5" value="99.5"><span class="n" id="v-mv"></span></label>
+  </div>
+  <div class="row"><button id="v-bug">切換：帶病版本（印一位小數、不留容忍帶）</button></div>
+  <div class="out" id="v-out"></div>
+  <div class="guess" data-ans="c"><b class="q">先猜：fps 實際是 24.96，設定 100 ms（需要 25 fps）。帶病的版本會印什麼？</b>
+    <div class="opts"><button data-k="a">PASS</button><button data-k="b">FAIL</button><button data-k="c">「攝影機 25.0 fps，需要至少 25 fps——跳過」</button></div>
+    <div class="reveal">它拿 24.96 判斷（比 25 小 → SKIP），卻印成 25.0——<b>畫面上的世界跟程式活的世界不一樣</b>。修法：判斷留 0.5 fps 的容忍帶、印兩位小數。更重要的是分類：把 SKIP 誤標成 FAIL，就是把「我量不了」謊報成「你錯了」。</div></div>
+</section>
+
+<section class="sec" id="rolling">
+  <h2><small>7</small>逐行曝光（rolling shutter）：一張照片量閃爍</h2>
+  <p class="lead">多數便宜攝影機一張照片是<b>由上往下一行一行讀</b>的：第 1 行和第 480 行差了十幾毫秒。LED 照亮整片牆、又閃得比「讀完一張」還快時，上面幾行拍到亮、下面幾行拍到暗——照片上就出現<b>橫條紋</b>。條紋一亮一暗的高度（幾行）× 每一行的讀出時間＝閃爍的週期。</p>
+  <div class="ctl">
+    <label>閃爍頻率（Hz） <input type="range" id="r-f" min="50" max="2000" step="10" value="500"><span class="n" id="r-fv"></span></label>
+    <label>每一行讀出時間（微秒） <input type="range" id="r-r" min="10" max="60" step="1" value="30"><span class="n" id="r-rv"></span></label>
+    <label>曝光（毫秒） <input type="range" id="r-e" min="0.1" max="5" step="0.1" value="0.3"><span class="n" id="r-ev"></span></label>
+  </div>
+  <canvas id="r-cv" width="640" height="480" style="max-width:480px" aria-label="模擬的逐行曝光照片"></canvas>
+  <div class="out" id="r-out"></div>
+  <div class="guess" data-ans="b"><b class="q">先猜：曝光拉長到比「一個閃爍週期」還長，條紋會怎樣？</b>
+    <div class="opts"><button data-k="a">更清楚</button><button data-k="b">變淡、甚至消失</button><button data-k="c">不變</button></div>
+    <div class="reveal"><b>變淡、甚至消失</b>：每一行的快門都開了一個以上的週期，每一行都平均到差不多的亮度。所以要拍條紋，曝光要調短（手動曝光）。⚠️ 用你的攝影機拍不拍得出來，老師還沒試過；全域快門（一整張同時拍）的攝影機拍不出條紋。</div></div>
+</section>
+
+<section class="sec" id="board">
+  <h2><small>8</small>程式說的 vs 攝影機看到的</h2>
+  <p class="lead"><code>blink.py</code> 每次寫完 LED 檔案都記下時間，停下來時印「程式自己記的」。老師 11/27 在一塊 UNO Q 上量過（3 秒）：</p>
+  <div class="tw"><table>
+    <tr><th>設定切換間隔</th><th>板子閒著：最短–最長（ms）</th><th>四個核心全忙：最短–最長（ms）</th></tr>
+    <tr><td>100 ms</td><td>99.83–100.16</td><td>95.96–104.04</td></tr>
+    <tr><td>10 ms</td><td>9.81–10.07</td><td>3.08–16.92</td></tr>
+    <tr><td>2 ms</td><td>1.79–2.08</td><td>0.07–8.89</td></tr>
+  </table></div>
+  <canvas id="b-cv" width="860" height="150" aria-label="閒著與忙著的切換間隔範圍"></canvas>
+  <p>兩種情況的頭尾平均都等於設定（到 0.01 ms）：時間表是照「開始時間＋k×間隔」排的，晚一次下一次就早一點。但<b>個別一次</b>，忙起來會差到好幾毫秒——W14、W15 要量延遲時，這就是「抖動」。另外兩個小真相：Linux 核心自己的計時器（<code>blink.py --kernel</code>）設定亮 500、暗 500，讀回來是每 <b>512 ms</b> 切換一次；用 STM32 那顆腦閃會更穩（arduino-q〈STM32 第二顆腦深挖〉：同一顆 LED 跑 STM32 穩、跑 Linux 過橋約 122 Hz 就卡住）——那是延伸，今天不做。</p>
+  <div class="guess" data-ans="b"><b class="q">先猜：「程式自己記的」說每次都準到 0.3 毫秒以內。那還需要攝影機嗎？</b>
+    <div class="opts"><button data-k="a">不用，程式都說了</button><button data-k="b">要</button></div>
+    <div class="reveal"><b>要</b>：程式記的是「我什麼時候寫了檔案」，不是「燈什麼時候真的亮」。中間還有驅動、硬體，甚至燈根本沒接好。驗收要量<b>受測物的物理行為</b>，不能只聽受測物自己說——這也是為什麼量測台要獨立於板子之外。</div></div>
+</section>
+
+<section class="sec" id="think">
+  <h2><small>9</small>名詞與想一想</h2>
+  <div class="tw"><table>
+    <tr><th>名詞</th><th>英文</th><th>一句話</th></tr>
+    <tr><td>每秒幾幀</td><td>fps</td><td>攝影機一秒拍幾張；要看實際量到的</td></tr>
+    <tr><td>取樣定理</td><td>Nyquist</td><td>每秒看 fs 眼，信得過的上限是 fs ÷ 2</td></tr>
+    <tr><td>摺返、混疊</td><td>aliasing</td><td>太快的閃爍摺回來假扮成慢的</td></tr>
+    <tr><td>逐行曝光</td><td>rolling shutter</td><td>一行一行讀，快閃變成橫條紋</td></tr>
+    <tr><td>一行一筆的表格檔</td><td>CSV</td><td>量測台下載的亮度紀錄</td></tr>
+    <tr><td>通過／受測物錯／儀器不夠、跳過</td><td>PASS／FAIL／SKIP</td><td>三種判決；SKIP 不是受測物的錯</td></tr>
+  </table></div>
+  <ol>
+    <li><b>取樣攻擊</b>：如果你想讓一顆亂閃的壞 LED 騙過 30 fps 的驗收台拿到 PASS，你會怎麼閃？驗收台要怎麼防？（提示：換一個 fps 再量一次、取樣時間不要每次都一樣。）</li>
+    <li><b>AI 模型評測也是取樣</b>：一份測試資料集只「看」了世界的一部分；挑哪種指標（像中位數 vs 平均）會不會讓結果好看卻不對？量不了的時候，有沒有誠實寫「SKIP」？</li>
+    <li><b>上週的光感</b>：W12 大腦每秒問一次光線，ESP32 每 2 秒才更新一次。你那份 CSV 的「取樣率」真的是每秒一筆嗎？</li>
+  </ol>
+</section>
+
+<footer>國立東華大學　AIoT 智慧裝置實作（115-1）　W13 互動概念頁。改寫自 arduino-q 講義〈W13 量測的誠實〉與 verify-rig；板上數字是老師 11/27 在一塊 UNO Q 上量的（程式自己記的），攝影機的部分以現場為準。這一頁不上網、不收集資料。</footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function cv(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function clear(c){ var x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height); return x; }
+function median(a){ var s = a.slice().sort(function(x,y){return x-y;}), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; }
+function bind(ids, fn){ ids.forEach(function(id){ $(id).addEventListener("input", fn); }); fn(); }
+
+// 先猜再揭曉
+Array.prototype.forEach.call(document.querySelectorAll(".guess"), function(g){
+  var ans = g.getAttribute("data-ans");
+  Array.prototype.forEach.call(g.querySelectorAll(".opts button"), function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-k") || b.textContent.trim();
+      if (g.classList.contains("done")) return;
+      g.classList.add("done");
+      var p = document.createElement("span");
+      p.className = k === ans ? "right" : "wrong"; p.textContent = k === ans ? "猜對了！" : "沒猜中，看下面：";
+      g.querySelector(".reveal").prepend(p);
+    });
+  });
+});
+
+// 1 頻率
+var pPhase = 0, pLast = performance.now(), pOn = false;
+function drawPeriod(){
+  var T = +$("p-t").value; $("p-tv").textContent = T + " ms";
+  $("p-out").textContent = "一個週期 " + (2 * T) + " ms → 一秒閃 " + (500 / T).toFixed(2) + " 下（" + (500 / T).toFixed(2) + " Hz）";
+  var c = $("p-cv"), x = clear(c), W = c.width, H = c.height;
+  x.strokeStyle = cv("--line"); x.fillStyle = cv("--mist"); x.font = "14px sans-serif";
+  for (var ms = 0; ms <= 1000; ms += 100){ var gx = 20 + ms / 1000 * (W - 40); x.beginPath(); x.moveTo(gx, 10); x.lineTo(gx, H - 24); x.stroke(); x.fillText(ms + "", gx - 10, H - 6); }
+  x.strokeStyle = cv("--teal"); x.lineWidth = 3; x.beginPath();
+  for (var t = 0; t <= 1000; t += 0.5){ var on = Math.floor(t / T) % 2 === 0, y = on ? 20 : H - 34, px = 20 + t / 1000 * (W - 40); if (t) x.lineTo(px, y); else x.moveTo(px, y); }
+  x.stroke(); x.lineWidth = 1;
+}
+function tickLed(now){
+  var T = +$("p-t").value, slow = T < 200 ? 200 / T : 1, dt = (now - pLast) / slow; pLast = now; pPhase += dt;
+  var on = Math.floor(pPhase / T) % 2 === 0;
+  if (on !== pOn){ pOn = on; $("p-led").classList.toggle("on", on); }
+  requestAnimationFrame(tickLed);
+}
+bind(["p-t"], drawPeriod); requestAnimationFrame(tickLed);
+
+// 2 取樣器
+function lit(a, b, T, ph){ function L(t){ var P = 2 * T, x = t - ph, n = Math.floor(x / P), r = x - n * P; return n * T + Math.min(r, T); } return b > a ? (L(b) - L(a)) / (b - a) : 0; }
+function drawSampler(){
+  var T = +$("s-t").value, f = +$("s-f").value, e = +$("s-e").value;
+  $("s-tv").textContent = T + " ms"; $("s-fv").textContent = f + " fps"; $("s-ev").textContent = e + "%";
+  var c = $("s-cv"), x = clear(c), W = c.width, H = c.height, span = 600, X = function(t){ return 20 + t / span * (W - 40); };
+  var frame = 1000 / f, exp = frame * e / 100;
+  x.fillStyle = cv("--gold-tint"); x.strokeStyle = cv("--gold");
+  for (var k = 0; k * frame < span; k++){ x.fillRect(X(k * frame), 14, Math.max(2, X(k * frame + exp) - X(k * frame)), 90); x.strokeRect(X(k * frame), 14, Math.max(2, X(k * frame + exp) - X(k * frame)), 90); }
+  x.strokeStyle = cv("--teal"); x.lineWidth = 3; x.beginPath();
+  for (var t = 0; t <= span; t += 0.5){ var on = Math.floor(t / T) % 2 === 0, y = on ? 24 : 94; if (t) x.lineTo(X(t), y); else x.moveTo(X(t), y); }
+  x.stroke(); x.lineWidth = 1;
+  x.fillStyle = cv("--ink"); x.font = "13px sans-serif"; x.fillText("LED", 2, 60);
+  x.fillText("每一張拍到的亮度", 20, 128);
+  for (k = 0; k * frame < span; k++){ var b = lit(k * frame, k * frame + exp, T, 0); x.fillStyle = cv("--teal"); x.beginPath(); x.arc(X(k * frame + exp / 2), H - 16 - b * 60, 5, 0, 7); x.fill(); }
+  x.fillStyle = cv("--mist"); x.fillText("0–600 ms", W - 80, H - 4);
+  var per = T / frame;
+  $("s-out").textContent = "一幀 " + frame.toFixed(1) + " ms；每個亮（或暗）大約被拍到 " + per.toFixed(2) + " 幀" +
+    (per >= 2.5 ? " → 夠，數得準" : per >= 2 ? " → 勉強（規則要 2–3 幀）" : " → 不夠，會數錯或摺返") +
+    "。要量這個切換間隔，fps 至少 2500 ÷ " + T + " ＝ " + (2500 / T).toFixed(1) + "。";
+}
+bind(["s-t","s-f","s-e"], drawSampler);
+$("s-dark").onclick = function(){ $("s-f").value = 8; $("s-e").value = 100; drawSampler(); };
+$("s-reset").onclick = function(){ $("s-f").value = 30; $("s-e").value = 50; drawSampler(); };
+
+// 3 摺返
+function alias(f, fs){ return Math.abs(f - fs * Math.round(f / fs)); }
+var wheelAng = 0, wheelK = 0, wheelLast = performance.now();
+function drawAlias(){
+  var f = +$("a-f").value, fs = +$("a-s").value;
+  $("a-fv").textContent = f + " Hz"; $("a-sv").textContent = fs + " fps";
+  var c = $("a-cv"), x = clear(c), W = c.width, H = c.height, xm = 40, ym = Math.max(fs / 2, 5) + 3;
+  function X(v){ return 44 + v / xm * (W - 64); } function Y(v){ return H - 30 - v / ym * (H - 50); }
+  x.strokeStyle = cv("--line"); x.fillStyle = cv("--ink-soft"); x.font = "13px sans-serif";
+  for (var g = 0; g <= xm; g += 5){ x.beginPath(); x.moveTo(X(g), Y(0)); x.lineTo(X(g), Y(ym)); x.stroke(); x.fillText(g + "", X(g) - 6, H - 10); }
+  for (var gy = 0; gy <= ym; gy += 5) x.fillText(gy + "", 10, Y(gy) + 4);
+  x.fillText("真的頻率（Hz）→", W - 130, H - 10); x.fillText("看起來（Hz）", 48, 16);
+  x.setLineDash([5, 5]); x.strokeStyle = cv("--mist"); x.beginPath(); x.moveTo(X(0), Y(0)); x.lineTo(X(Math.min(xm, ym)), Y(Math.min(xm, ym))); x.stroke(); x.setLineDash([]);
+  x.strokeStyle = cv("--gold"); x.lineWidth = 3; x.beginPath();
+  for (var v = 0; v <= xm; v += 0.1){ if (v) x.lineTo(X(v), Y(alias(v, fs))); else x.moveTo(X(v), Y(alias(v, fs))); }
+  x.stroke(); x.lineWidth = 1;
+  x.strokeStyle = cv("--red"); x.beginPath(); x.moveTo(X(fs / 2), Y(0)); x.lineTo(X(fs / 2), Y(ym)); x.stroke();
+  x.fillStyle = cv("--red"); x.fillText("fs/2＝" + fs / 2, X(fs / 2) + 4, Y(ym) + 14);
+  x.fillStyle = cv("--teal"); x.beginPath(); x.arc(X(f), Y(alias(f, fs)), 8, 0, 7); x.fill();
+  var a = alias(f, fs);
+  $("a-out").textContent = "真的 " + f + " Hz，攝影機 " + fs + " fps → 看起來 " + a.toFixed(1) + " Hz" +
+    (f <= fs / 2 ? "（在 fs/2 以內，信得過）" : "（超過 fs/2＝" + fs / 2 + "，這是假的頻率）");
+}
+function tickWheel(now){
+  var f = +$("a-f").value, fs = +$("a-s").value;
+  if (now - wheelLast >= 1000 / fs * 20){       // 放慢 20 倍：每一個「拍照瞬間」停 20 倍久
+    wheelLast = now; wheelK++; wheelAng = 2 * Math.PI * f * wheelK / fs;
+    var c = $("a-wheel"), x = clear(c), r = 90; x.save(); x.translate(110, 110);
+    x.strokeStyle = cv("--ink"); x.lineWidth = 4; x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke();
+    for (var s = 0; s < 4; s++){ var ang = wheelAng + s * Math.PI / 2; x.strokeStyle = s ? cv("--mist") : cv("--red"); x.lineWidth = s ? 3 : 6; x.beginPath(); x.moveTo(0, 0); x.lineTo(r * Math.cos(ang), r * Math.sin(ang)); x.stroke(); }
+    x.restore();
+  }
+  requestAnimationFrame(tickWheel);
+}
+bind(["a-f","a-s"], drawAlias); requestAnimationFrame(tickWheel);
+
+// 4 量化偏差（跟 simcam.py＋judge 同一套）
+function gauss(){ var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function shoot(T, fps, sec){
+  var frame = 1000 / fps, exp = frame / 2, ph = Math.random() * 2 * T, t = [], s = [];
+  for (var k = 0; k * frame <= sec * 1000; k++){ var st = k * frame; t.push(st + gauss()); s.push(25 + 175 * lit(st, st + exp, T, ph) + 0.8 * gauss()); }
+  return {t: t, s: s};
+}
+function toggles(t, s){
+  var lo = Math.min.apply(null, s), hi = Math.max.apply(null, s), sp = hi - lo, out = [];
+  if (sp < 8) return out;
+  var br = (s[0] - lo) / sp > 0.5;
+  for (var i = 0; i < s.length; i++){ var n = (s[i] - lo) / sp; if (br && n < 0.35){ br = false; out.push(t[i]); } else if (!br && n > 0.65){ br = true; out.push(t[i]); } }
+  return out;
+}
+function drawQuant(){
+  var fps = +$("q-f").value, T = +$("q-t").value;
+  $("q-fv").textContent = fps + " fps（一幀 " + (1000 / fps).toFixed(1) + " ms）"; $("q-tv").textContent = T + " ms（" + (T * fps / 1000).toFixed(2) + " 幀）";
+  var r = shoot(T, fps, 4), tg = toggles(r.t, r.s), gaps = [];
+  for (var i = 1; i < tg.length; i++) gaps.push(tg[i] - tg[i-1]);
+  var c = $("q-cv"), x = clear(c), W = c.width, H = c.height;
+  if (gaps.length < 2){ $("q-out").textContent = "切換太少（攝影機太慢了，這個組合會 SKIP）"; return; }
+  var bins = {}; gaps.forEach(function(g){ var k = Math.round(g / 5) * 5; bins[k] = (bins[k] || 0) + 1; });
+  var lo = T * 0.4, hi = T * 1.6, top = 0; for (var k in bins) top = Math.max(top, bins[k]);
+  function X(v){ return 30 + (v - lo) / (hi - lo) * (W - 60); }
+  x.fillStyle = cv("--mist"); x.font = "13px sans-serif";
+  for (var g = Math.ceil(lo / 20) * 20; g <= hi; g += 20){ x.fillText(g + "", X(g) - 10, H - 6); }
+  x.fillStyle = cv("--teal");
+  for (k in bins){ var h = bins[k] / top * (H - 60); x.fillRect(X(+k) - 7, H - 24 - h, 14, h); }
+  var med = median(gaps), ht = (tg[tg.length-1] - tg[0]) / (tg.length - 1);
+  [[T, cv("--ink"), "真的 " + T], [med, cv("--red"), "中位數"], [ht, cv("--green"), "頭尾平均"]].forEach(function(m, j){
+    x.strokeStyle = m[1]; x.lineWidth = 2; x.beginPath(); x.moveTo(X(m[0]), 10); x.lineTo(X(m[0]), H - 24); x.stroke();
+    x.fillStyle = m[1]; x.fillText(m[2], X(m[0]) + 4, 18 + j * 16);
+  });
+  x.lineWidth = 1;
+  $("q-out").textContent = "4 秒，切換 " + tg.length + " 次。中位數 " + med.toFixed(1) + " ms（誤差 " + ((med - T) / T * 100).toFixed(1) + "%）；頭尾平均 " + ht.toFixed(1) + " ms（誤差 " + ((ht - T) / T * 100).toFixed(1) + "%）";
+}
+bind(["q-f","q-t"], drawQuant); $("q-again").onclick = drawQuant;
+
+// 5 頭尾平均
+var hScene = "ok";
+function drawHead(){
+  var frame = 40, T = 100, truth = [], seen = [];
+  for (var i = 0; i < 12; i++) truth.push(30 + i * T);
+  truth.forEach(function(t){ seen.push(Math.ceil(t / frame) * frame); });
+  var label = "";
+  if (hScene === "miss"){ seen.splice(6, 1); label = "中間少看到一次"; }
+  if (hScene === "mix"){ seen = [seen[0] - 3000, seen[0] - 2000, seen[0] - 1000].concat(seen); label = "前面混進 3 個 1000 ms 的間隔"; }
+  var gaps = []; for (var j = 1; j < seen.length; j++) gaps.push(seen[j] - seen[j-1]);
+  var med = median(gaps), ht = (seen[seen.length-1] - seen[0]) / (seen.length - 1);
+  var c = $("h-cv"), x = clear(c), W = c.width, H = c.height, t0 = seen[0] - 40, t1 = seen[seen.length-1] + 40;
+  function X(v){ return 20 + (v - t0) / (t1 - t0) * (W - 40); }
+  x.strokeStyle = cv("--mist"); truth.forEach(function(t){ x.beginPath(); x.moveTo(X(t), 30); x.lineTo(X(t), 90); x.stroke(); });
+  x.fillStyle = cv("--teal"); seen.forEach(function(t){ x.beginPath(); x.arc(X(t), 120, 6, 0, 7); x.fill(); });
+  x.strokeStyle = cv("--red"); x.lineWidth = 2; x.beginPath(); x.moveTo(X(seen[0]), 160); x.lineTo(X(seen[seen.length-1]), 160); x.stroke(); x.lineWidth = 1;
+  x.fillStyle = cv("--ink"); x.font = "13px sans-serif"; x.fillText("直線＝真的切換（每 100 ms）；點＝25 fps 攝影機看到的；紅線＝頭尾（只用到兩端）", 20, 20);
+  $("h-out").textContent = (label ? label + "：" : "") + "間隔 " + gaps.length + " 個，中位數 " + med.toFixed(1) + " ms、頭尾平均 " + ht.toFixed(1) + " ms（真的是 100）";
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-sc]"), function(b){
+  b.addEventListener("click", function(){ hScene = b.getAttribute("data-sc"); Array.prototype.forEach.call(document.querySelectorAll("[data-sc]"), function(o){ o.classList.toggle("on", o === b); }); drawHead(); });
+});
+drawHead();
+
+// 6 判決
+var vBug = false;
+function drawVerdict(){
+  var T = +$("v-t").value, f = +$("v-f").value, m = +$("v-m").value;
+  $("v-tv").textContent = T ? T + " ms" : "0（應該不亮）"; $("v-fv").textContent = f.toFixed(2); $("v-mv").textContent = m.toFixed(1);
+  var need = T ? 2500 / T : 0, word, why;
+  if (T === 0){ word = "PASS"; why = "（關燈：看切換次數 < 2 就 PASS；這裡不用頭尾平均）"; }
+  else if (vBug ? f < need : f < need - 0.5){ word = "SKIP"; why = "攝影機 " + (vBug ? f.toFixed(1) : f.toFixed(2)) + " fps，需要至少 " + need.toFixed(0) + " fps — 儀器不夠快，跳過（不是板子的錯）"; }
+  else { var err = (m - T) / T; word = Math.abs(err) <= 0.05 ? "PASS" : "FAIL"; why = "設定 " + T + " ms，實測 " + m.toFixed(1) + " ms（誤差 " + (err >= 0 ? "+" : "") + (err * 100).toFixed(1) + "%，容許 5%）"; }
+  $("v-out").innerHTML = "<span class='v " + word + "'>" + word + "</span>　" + why + (vBug ? "　〔帶病版本〕" : "　〔修好的版本〕");
+}
+bind(["v-t","v-f","v-m"], drawVerdict);
+$("v-bug").onclick = function(){ vBug = !vBug; $("v-bug").classList.toggle("on", vBug); drawVerdict(); };
+
+// 7 逐行曝光
+function drawRolling(){
+  var f = +$("r-f").value, row = +$("r-r").value, e = +$("r-e").value;
+  $("r-fv").textContent = f + " Hz"; $("r-rv").textContent = row + " µs"; $("r-ev").textContent = e.toFixed(1) + " ms";
+  var c = $("r-cv"), x = c.getContext("2d"), W = c.width, H = c.height, T = 1000 / f / 2;
+  for (var r = 0; r < H; r++){
+    var t = r * row / 1000, b = lit(t, t + e, T, 0), g = Math.round(30 + 200 * b);
+    x.fillStyle = "rgb(" + g + "," + g + "," + Math.round(g * 0.9) + ")"; x.fillRect(0, r, W, 1);
+  }
+  var periodRows = 1000 / f / (row / 1000);
+  $("r-out").textContent = "讀完一張要 " + (H * row / 1000).toFixed(1) + " ms；一個閃爍週期 " + (1000 / f).toFixed(2) + " ms＝" + periodRows.toFixed(1) +
+    " 行一組亮暗。反推：頻率＝1 ÷（" + periodRows.toFixed(1) + " 行 × " + row + " µs）＝" + (1e6 / (periodRows * row)).toFixed(0) + " Hz" +
+    (e * f / 1000 >= 1 ? "。曝光比一個週期還長，條紋被平均掉了。" : "。");
+}
+bind(["r-f","r-r","r-e"], drawRolling);
+
+// 8 閒著 vs 忙著
+(function(){
+  var c = $("b-cv"), x = clear(c), W = c.width, H = c.height;
+  var rows = [["100 ms", 100, [99.83, 100.16], [95.96, 104.04]], ["10 ms", 10, [9.81, 10.07], [3.08, 16.92]], ["2 ms", 2, [1.79, 2.08], [0.07, 8.89]]];
+  x.font = "13px sans-serif";
+  rows.forEach(function(r, i){
+    var y = 22 + i * 44, set = r[1];
+    function X(v){ return 160 + (v - set) / 10 * (W - 200) / 2 + (W - 200) / 2; }
+    x.fillStyle = cv("--ink"); x.fillText(r[0], 10, y + 12);
+    x.fillStyle = cv("--teal"); x.fillRect(X(r[2][0]), y, Math.max(3, X(r[2][1]) - X(r[2][0])), 10);
+    x.fillStyle = cv("--red"); x.fillRect(X(r[3][0]), y + 14, Math.max(3, X(r[3][1]) - X(r[3][0])), 10);
+  });
+  x.fillStyle = cv("--teal"); x.fillText("■ 閒著", W - 200, H - 8); x.fillStyle = cv("--red"); x.fillText("■ 四核全忙", W - 130, H - 8);
+  x.fillStyle = cv("--mist"); x.fillText("橫軸：離設定值 −10 到 +10 ms", 160, H - 8);
+})();
+
+// 換主題時重畫
+if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ drawPeriod(); drawSampler(); drawAlias(); drawQuant(); drawHead(); drawVerdict(); drawRolling(); });
+})();
+</script>
+</body>
+</html>

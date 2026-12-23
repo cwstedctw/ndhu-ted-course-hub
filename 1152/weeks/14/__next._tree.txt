@@ -1,0 +1,2 @@
+:HL["/ndhu-ted-course-hub/_next/static/chunks/3-t691g77ittf.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":0,"slots":{"children":{"name":"(s1152)","param":null,"prefetchHints":16,"slots":{"children":{"name":"1152","param":null,"prefetchHints":0,"slots":{"children":{"name":"weeks","param":null,"prefetchHints":0,"slots":{"children":{"name":"n","param":{"type":"d","key":"14","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}}}},"staleTime":300,"buildId":"YN-xz_dMTkb99E3g4gDBF"}

@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[97367,["/ndhu-ted-course-hub/_next/static/chunks/0co0qjmdpy_37.js","/ndhu-ted-course-hub/_next/static/chunks/3rxsc4xc2zpkk.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[null,null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"YN-xz_dMTkb99E3g4gDBF"}
+4:null
